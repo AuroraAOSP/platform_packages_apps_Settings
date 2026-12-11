@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aurora_keymapper_title">实体按键自定义</string>
+    <string name="aurora_keymapper_summary">自由录制任意按键、宏动作、屏幕边缘形变与分阶段触感</string>
+    <string name="aurora_keymapper_enable_title">启用系统级按键映射</string>
+    <string name="aurora_keymapper_enable_summary">底层 system_server 零耗电拦截（无需无障碍服务，息屏可用）</string>
+    <string name="aurora_keymapper_add_rule_title">录制新按键规则</string>
+    <string name="aurora_keymapper_add_rule_summary">按下任意实体键、蓝牙遥控器或外接键盘按键即可一键捕获</string>
+    <string name="aurora_keymapper_lab_title">视觉形变与触感实验室</string>
+    <string name="aurora_keymapper_lab_summary">Edge Bulge 凹陷、Prism 液态玻璃、光条、位置校准与马达波形调教</string>
+    <string name="aurora_keymapper_rules_category">已配置的规则</string>
+    <string name="aurora_keymapper_empty_rules">暂无规则，点击“录制新按键规则”开始创建。</string>
+    <string name="aurora_keymapper_backup_category">配置导出与恢复</string>
+    <string name="aurora_keymapper_export_title">导出配置 (JSON)</string>
+    <string name="aurora_keymapper_export_summary">将全部按键规则、视觉校准与震感参数导出为 JSON</string>
+    <string name="aurora_keymapper_import_title">导入配置 (JSON)</string>
+    <string name="aurora_keymapper_import_summary">从 JSON 备份一键恢复全套按键习惯与手感参数</string>
+    <string name="aurora_keymapper_export_ok">按键配置已导出</string>
+    <string name="aurora_keymapper_import_ok">按键配置已导入</string>
+    <string name="aurora_keymapper_import_invalid">无效的按键配置 JSON 文件</string>
+    <string name="aurora_keymapper_record_title">正在录制物理按键…</string>
+    <string name="aurora_keymapper_record_prompt">请按下单个或多个实体键，完成后点击确定。</string>
+    <string name="aurora_keymapper_pick_gesture">选择触发手势</string>
+    <string name="aurora_keymapper_pick_condition">选择生效条件</string>
+    <string name="aurora_keymapper_pick_action">选择绑定动作</string>
+    <string name="aurora_keymapper_pick_qs_tile">选择快捷设置（QS）磁贴</string>
+    <string name="aurora_keymapper_pick_app">选择应用或应用内快捷方式</string>
+
+    <string name="aurora_keymapper_lab_visual_cat">屏幕边缘按压形变</string>
+    <string name="aurora_keymapper_visual_enabled">启用边缘视觉反馈</string>
+    <string name="aurora_keymapper_visual_style">边缘反馈样式</string>
+    <string name="aurora_keymapper_visual_trigger_mode">触发显示范围</string>
+    <string name="aurora_keymapper_calibrate_key">校准目标按键</string>
+    <string name="aurora_keymapper_calibrate_side">按键所在侧边</string>
+    <string name="aurora_keymapper_calibrate_y">Y 轴物理高度 (%)</string>
+    <string name="aurora_keymapper_depth_dp">形变凹陷深度 (dp)</string>
+    <string name="aurora_keymapper_length_dp">边缘反馈长度 (dp)</string>
+    <string name="aurora_keymapper_damping">回弹阻尼系数 (%)</string>
+    <string name="aurora_keymapper_lab_haptics_cat">分阶段线性马达震感</string>
+    <string name="aurora_keymapper_haptics_enabled">启用自定义按键震感</string>
+    <string name="aurora_keymapper_test_preview">立即试看并试震</string>
+
+    <string name="aurora_alert_slider_tile_label">三态警报滑块</string>
+    <string name="aurora_alert_slider_ring">响铃</string>
+    <string name="aurora_alert_slider_vibrate">振动</string>
+    <string name="aurora_alert_slider_silent">静音</string>
+</resources>

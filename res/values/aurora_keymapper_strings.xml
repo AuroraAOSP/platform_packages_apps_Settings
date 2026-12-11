@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aurora_keymapper_title">Hardware Key Mapping</string>
+    <string name="aurora_keymapper_summary">Record any key, macros, edge deformation, and linear haptics</string>
+    <string name="aurora_keymapper_enable_title">Enable system key mapping</string>
+    <string name="aurora_keymapper_enable_summary">Zero-power interception in system_server (no Accessibility required)</string>
+    <string name="aurora_keymapper_add_rule_title">Record new key rule</string>
+    <string name="aurora_keymapper_add_rule_summary">Press any physical, Bluetooth, or keyboard key to capture</string>
+    <string name="aurora_keymapper_lab_title">Visual &amp; Haptics Tuning Lab</string>
+    <string name="aurora_keymapper_lab_summary">Edge Bulge, Prism Liquid Glass, Light Bar, calibration, and staged haptics</string>
+    <string name="aurora_keymapper_rules_category">Active Rules</string>
+    <string name="aurora_keymapper_empty_rules">No rules yet. Tap "Record new key rule" to create one.</string>
+    <string name="aurora_keymapper_backup_category">Backup &amp; Restore</string>
+    <string name="aurora_keymapper_export_title">Export configuration (JSON)</string>
+    <string name="aurora_keymapper_export_summary">Save all key rules, visual calibration, and haptics to a JSON file</string>
+    <string name="aurora_keymapper_import_title">Import configuration (JSON)</string>
+    <string name="aurora_keymapper_import_summary">Restore key rules and feedback settings from a JSON backup</string>
+    <string name="aurora_keymapper_export_ok">Keymap configuration exported</string>
+    <string name="aurora_keymapper_import_ok">Keymap configuration imported</string>
+    <string name="aurora_keymapper_import_invalid">Invalid keymap JSON file</string>
+    <string name="aurora_keymapper_record_title">Recording physical key…</string>
+    <string name="aurora_keymapper_record_prompt">Press one or more physical keys now, then tap OK.</string>
+    <string name="aurora_keymapper_pick_gesture">Select trigger gesture</string>
+    <string name="aurora_keymapper_pick_condition">Select condition</string>
+    <string name="aurora_keymapper_pick_action">Select action</string>
+    <string name="aurora_keymapper_pick_qs_tile">Select Quick Settings tile</string>
+    <string name="aurora_keymapper_pick_app">Select App or App Shortcut</string>
+
+    <string name="aurora_keymapper_lab_visual_cat">Screen Edge Deformation</string>
+    <string name="aurora_keymapper_visual_enabled">Enable edge press visual feedback</string>
+    <string name="aurora_keymapper_visual_style">Visual style</string>
+    <string name="aurora_keymapper_visual_trigger_mode">Show feedback on</string>
+    <string name="aurora_keymapper_calibrate_key">Calibrate physical key</string>
+    <string name="aurora_keymapper_calibrate_side">Physical edge side</string>
+    <string name="aurora_keymapper_calibrate_y">Vertical position (%)</string>
+    <string name="aurora_keymapper_depth_dp">Bulge depth (dp)</string>
+    <string name="aurora_keymapper_length_dp">Bulge length (dp)</string>
+    <string name="aurora_keymapper_damping">Spring damping (%)</string>
+    <string name="aurora_keymapper_lab_haptics_cat">Staged Linear Haptics</string>
+    <string name="aurora_keymapper_haptics_enabled">Enable custom key haptics</string>
+    <string name="aurora_keymapper_test_preview">Test live visual &amp; haptic preview</string>
+
+    <string name="aurora_alert_slider_tile_label">Alert Slider</string>
+    <string name="aurora_alert_slider_ring">Ring</string>
+    <string name="aurora_alert_slider_vibrate">Vibrate</string>
+    <string name="aurora_alert_slider_silent">Silent</string>
+</resources>
