@@ -93,6 +93,13 @@
         android:title="@*android:string/charging_speed"
         settings:controller="com.android.settings.fuelgauge.ChargingSpeedPreferenceController" />
 
+    <Preference
+        android:key="aurora_thermal_guard"
+        android:title="@string/aurora_thermal_guard_title"
+        android:fragment="com.android.settings.fuelgauge.AuroraThermalGuardSettings"
+        settings:controller="com.android.settings.fuelgauge.AuroraThermalGuardPreferenceController"
+        settings:keywords="@string/aurora_thermal_guard_keywords" />
+
     <com.android.settingslib.widget.FooterPreference
         android:key="power_usage_footer"
         android:title="@string/battery_footer_summary"

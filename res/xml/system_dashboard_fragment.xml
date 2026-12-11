@@ -187,7 +187,17 @@
             android:icon="@drawable/ic_device_diagnostics"
             settings:controller="com.android.settings.system.DeviceDiagnosticsPreferenceController"/>
 
-        <Preference
+        
+    <!-- AuroraAOSP: ksu-grant -->
+    <Preference
+        android:key="aurora_ksu_grant_settings"
+        android:title="@string/aurora_ksu_grant_page_title"
+        android:summary="@string/aurora_ksu_grant_page_summary"
+        android:icon="@drawable/ic_settings_development"
+        android:fragment="com.custom.settings.fragments.AuroraKsuGrantFragment"
+        android:order="90" />
+
+<Preference
             android:key="reset_dashboard"
             android:title="@string/reset_dashboard_title"
             android:icon="@drawable/ic_restore"

@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    android:key="aurora_color_calibration_screen"
+    android:title="@string/aurora_calib_title">
+
+    <SwitchPreferenceCompat
+        android:key="aurora_calib_enabled"
+        android:title="@string/aurora_calib_enable_title"
+        android:summary="@string/aurora_calib_enable_summary"
+        android:persistent="false" />
+
+    <com.android.settings.display.AuroraColorComparePreference
+        android:key="aurora_calib_compare_card"
+        android:persistent="false" />
+
+    <Preference
+        android:key="aurora_calib_preset"
+        android:title="@string/aurora_calib_preset_title"
+        android:summary="@string/aurora_calib_preset_summary"
+        android:persistent="false" />
+
+    <PreferenceCategory
+        android:key="aurora_calib_category_brightness"
+        android:title="@string/aurora_calib_category_brightness">
+
+        <SwitchPreferenceCompat
+            android:key="aurora_calib_brightness_enabled"
+            android:title="@string/aurora_calib_brightness_enable_title"
+            android:summary="@string/aurora_calib_brightness_enable_summary"
+            android:persistent="false" />
+
+        <Preference
+            android:key="aurora_calib_wizard"
+            android:title="@string/aurora_calib_wizard_title"
+            android:summary="@string/aurora_calib_wizard_summary"
+            android:persistent="false" />
+
+        <com.android.settings.display.AuroraColorCurvePreference
+            android:key="aurora_calib_curve_editor"
+            android:persistent="false" />
+
+        <Preference
+            android:key="aurora_calib_curve_reset"
+            android:title="@string/aurora_calib_curve_reset_title"
+            android:summary="@string/aurora_calib_curve_reset_summary"
+            android:persistent="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="aurora_calib_category_hz"
+        android:title="@string/aurora_calib_category_hz">
+
+        <SwitchPreferenceCompat
+            android:key="aurora_calib_hz_enabled"
+            android:title="@string/aurora_calib_hz_enable_title"
+            android:summary="@string/aurora_calib_hz_enable_summary"
+            android:persistent="false" />
+
+        <ListPreference
+            android:key="aurora_calib_hz_ref_selector"
+            android:title="@string/aurora_calib_hz_ref_selector_title"
+            android:persistent="false" />
+
+        <ListPreference
+            android:key="aurora_calib_hz_selector"
+            android:title="@string/aurora_calib_hz_selector_title"
+            android:persistent="false" />
+
+        <SwitchPreferenceCompat
+            android:key="aurora_calib_hz_compare_toggle"
+            android:title="@string/aurora_calib_hz_compare_title"
+            android:summary="@string/aurora_calib_hz_compare_summary"
+            android:persistent="false" />
+
+        <com.android.settingslib.widget.SliderPreference
+            android:key="aurora_calib_hz_r"
+            android:title="@string/aurora_calib_hz_r_title"
+            android:min="50"
+            android:max="100"
+            android:persistent="false" />
+
+        <com.android.settingslib.widget.SliderPreference
+            android:key="aurora_calib_hz_g"
+            android:title="@string/aurora_calib_hz_g_title"
+            android:min="50"
+            android:max="100"
+            android:persistent="false" />
+
+        <com.android.settingslib.widget.SliderPreference
+            android:key="aurora_calib_hz_b"
+            android:title="@string/aurora_calib_hz_b_title"
+            android:min="50"
+            android:max="100"
+            android:persistent="false" />
+
+        <com.android.settingslib.widget.SliderPreference
+            android:key="aurora_calib_hz_cct"
+            android:title="@string/aurora_calib_hz_cct_title"
+            android:min="0"
+            android:max="100"
+            android:persistent="false" />
+
+        <com.android.settingslib.widget.SliderPreference
+            android:key="aurora_calib_hz_tint"
+            android:title="@string/aurora_calib_hz_tint_title"
+            android:min="0"
+            android:max="100"
+            android:persistent="false" />
+
+        <com.android.settingslib.widget.SliderPreference
+            android:key="aurora_calib_hz_sat"
+            android:title="@string/aurora_calib_hz_sat_title"
+            android:min="50"
+            android:max="150"
+            android:persistent="false" />
+
+        <Preference
+            android:key="aurora_calib_hz_copy_all"
+            android:title="@string/aurora_calib_hz_copy_all_title"
+            android:summary="@string/aurora_calib_hz_copy_all_summary"
+            android:persistent="false" />
+
+        <Preference
+            android:key="aurora_calib_hz_reset"
+            android:title="@string/aurora_calib_hz_reset_title"
+            android:summary="@string/aurora_calib_hz_reset_summary"
+            android:persistent="false" />
+    </PreferenceCategory>
+
+</PreferenceScreen>

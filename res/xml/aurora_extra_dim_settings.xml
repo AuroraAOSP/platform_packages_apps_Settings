@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    android:key="aurora_extra_dim_screen"
+    android:title="@string/aurora_extra_dim_title">
+
+    <SwitchPreferenceCompat
+        android:key="aurora_extra_dim_enabled"
+        android:title="@string/aurora_extra_dim_enable_title"
+        android:summary="@string/aurora_extra_dim_enable_summary"
+        android:persistent="false" />
+
+    <com.android.settingslib.widget.SliderPreference
+        android:key="aurora_extra_dim_intensity"
+        android:title="@string/aurora_extra_dim_intensity_title"
+        android:min="0"
+        android:max="95"
+        android:persistent="false" />
+
+    <PreferenceCategory
+        android:key="aurora_extra_dim_category_safety"
+        android:title="@string/aurora_extra_dim_category_safety">
+
+        <com.android.settingslib.widget.SliderPreference
+            android:key="aurora_extra_dim_min_floor"
+            android:title="@string/aurora_extra_dim_min_floor_title"
+            android:min="2"
+            android:max="20"
+            android:persistent="false" />
+
+        <SwitchPreferenceCompat
+            android:key="aurora_extra_dim_reset_on_boot"
+            android:title="@string/aurora_extra_dim_reset_on_boot_title"
+            android:summary="@string/aurora_extra_dim_reset_on_boot_summary"
+            android:persistent="false" />
+
+        <Preference
+            android:key="aurora_extra_dim_status"
+            android:title="@string/aurora_extra_dim_status_title"
+            android:selectable="false"
+            android:persistent="false" />
+
+        <Preference
+            android:key="aurora_extra_dim_reset"
+            android:title="@string/aurora_extra_dim_reset_title"
+            android:summary="@string/aurora_extra_dim_reset_summary"
+            android:persistent="false" />
+    </PreferenceCategory>
+
+</PreferenceScreen>

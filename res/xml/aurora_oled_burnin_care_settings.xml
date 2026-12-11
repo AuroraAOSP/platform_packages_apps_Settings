@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:title="@string/aurora_oled_burnin_care_title">
+
+    <SwitchPreferenceCompat
+        android:key="aurora_oled_burnin_care_enabled"
+        android:title="@string/aurora_oled_burnin_care_enabled_title"
+        android:summary="@string/aurora_oled_burnin_care_enabled_summary"
+        android:persistent="false"
+        settings:controller="com.android.settings.display.AuroraOledBurnInCareEnabledController" />
+
+    <ListPreference
+        android:key="aurora_oled_burnin_care_mode"
+        android:title="@string/aurora_oled_burnin_care_mode_title"
+        android:entries="@array/aurora_oled_burnin_care_mode_entries"
+        android:entryValues="@array/aurora_oled_burnin_care_mode_values"
+        android:persistent="false"
+        settings:controller="com.android.settings.display.AuroraOledBurnInCareModeController" />
+
+    <PreferenceCategory
+        android:key="aurora_oled_burnin_care_guardrails"
+        android:title="@string/aurora_oled_burnin_care_guardrails_category">
+
+        <SwitchPreferenceCompat
+            android:key="aurora_oled_burnin_care_require_charging"
+            android:title="@string/aurora_oled_burnin_care_require_charging_title"
+            android:summary="@string/aurora_oled_burnin_care_require_charging_summary"
+            android:persistent="false"
+            settings:controller="com.android.settings.display.AuroraOledBurnInCareChargingController" />
+
+        <com.android.settingslib.widget.SliderPreference
+            android:key="aurora_oled_burnin_care_min_battery"
+            android:title="@string/aurora_oled_burnin_care_min_battery_title"
+            android:min="30"
+            android:max="95"
+            android:persistent="false"
+            settings:seekBarIncrement="5"
+            settings:textStart="@string/aurora_oled_burnin_care_min_battery_low"
+            settings:textEnd="@string/aurora_oled_burnin_care_min_battery_high"
+            settings:controller="com.android.settings.display.AuroraOledBurnInCareMinBatteryController" />
+
+        <com.android.settingslib.widget.SliderPreference
+            android:key="aurora_oled_burnin_care_max_daily_min"
+            android:title="@string/aurora_oled_burnin_care_daily_limit_title"
+            android:min="5"
+            android:max="60"
+            android:persistent="false"
+            settings:seekBarIncrement="5"
+            settings:textStart="@string/aurora_oled_burnin_care_daily_limit_low"
+            settings:textEnd="@string/aurora_oled_burnin_care_daily_limit_high"
+            settings:controller="com.android.settings.display.AuroraOledBurnInCareDailyLimitController" />
+
+        <com.android.settingslib.widget.SliderPreference
+            android:key="aurora_oled_burnin_care_max_brightness"
+            android:title="@string/aurora_oled_burnin_care_brightness_title"
+            android:min="20"
+            android:max="60"
+            android:persistent="false"
+            settings:seekBarIncrement="5"
+            settings:textStart="@string/aurora_oled_burnin_care_brightness_low"
+            settings:textEnd="@string/aurora_oled_burnin_care_brightness_high"
+            settings:controller="com.android.settings.display.AuroraOledBurnInCareBrightnessController" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="aurora_oled_burnin_care_status_group"
+        android:title="@string/aurora_oled_burnin_care_status_category">
+
+        <com.android.settings.display.AuroraOledHeatmapPreference
+            android:key="aurora_oled_burnin_care_heatmap"
+            android:persistent="false"
+            android:selectable="false" />
+
+        <Preference
+            android:key="aurora_oled_burnin_care_reset"
+            android:title="@string/aurora_oled_burnin_care_reset_title"
+            android:summary="@string/aurora_oled_burnin_care_reset_summary"
+            android:persistent="false" />
+    </PreferenceCategory>
+
+    <com.android.settingslib.widget.FooterPreference
+        android:key="aurora_oled_burnin_care_footer"
+        android:title="@string/aurora_oled_burnin_care_footer"
+        android:selectable="false"
+        settings:searchable="false" />
+</PreferenceScreen>

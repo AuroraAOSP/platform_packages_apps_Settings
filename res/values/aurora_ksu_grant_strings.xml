@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aurora_ksu_grant_category">KernelSU system late-load</string>
+    <string name="aurora_ksu_grant_page_title">KernelSU system late-load</string>
+    <string name="aurora_ksu_grant_page_summary">Master switch, Manager app, optional soft-reboot after grant</string>
+    <string name="aurora_ksu_grant_risk_title">About this root path</string>
+    <string name="aurora_ksu_grant_risk_summary">Uses system init (no CVE, no boot patch): freeze third-party apps → late-load with that Manager\'s own libksud.so → enable selinux_hide → soft-reboot (default). Pick a Manager that ships late-load libksud for this device KMI.</string>
+    <string name="aurora_ksu_grant_enabled_title">Enable system late-load root</string>
+    <string name="aurora_ksu_grant_enabled_summary">When off, boot and Settings will not run ksud late-load</string>
+    <string name="aurora_ksu_manager_title">KernelSU Manager</string>
+    <string name="aurora_ksu_manager_empty">Auto-detect; late-load uses that app\'s libksud.so</string>
+    <string name="aurora_ksu_manager_picker_title">Choose Manager</string>
+    <string name="aurora_ksu_grant_title">Grant + late-load now</string>
+    <string name="aurora_ksu_grant_summary">Freeze apps → Manager libksud late-load → selinux_hide → soft-reboot. Does not patch boot.</string>
+    <string name="aurora_ksu_grant_disabled_toast">System late-load root is turned off</string>
+    <string name="aurora_ksu_soft_reboot_title">Soft-reboot 1s after grant</string>
+    <string name="aurora_ksu_soft_reboot_summary">After module is live, wait 1s then soft-reboot so apps never resume in the grant window (default on)</string>
+    <string name="aurora_ksu_grant_status_title">Last status</string>
+    <string name="search_apps">Search apps</string>
+    <string name="menu_show_overlay">Show overlays</string>
+    <string name="menu_hide_overlay">Hide overlays</string>
+    <string-array name="aurora_ksu_hidden_apps" />
+</resources>

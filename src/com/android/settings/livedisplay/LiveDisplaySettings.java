@@ -309,23 +309,22 @@ public class LiveDisplaySettings extends SettingsPreferenceFragment implements
                 Arrays.asList(
                         R.layout.color_mode_view1,
                         R.layout.color_mode_view2,
-                        R.layout.color_mode_view3));
+                        R.layout.color_mode_view3,
+                        R.layout.color_mode_view4));
     }
 
     void addViewPager(LayoutPreference preview) {
         final ArrayList<Integer> tmpviewPagerList = getViewPagerResource();
         mViewPager = preview.findViewById(R.id.viewpager);
 
-        mViewPagerImages = new View[3];
-        for (int idx = 0; idx < tmpviewPagerList.size(); idx++) {
+        final int count = tmpviewPagerList.size();
+        mViewPagerImages = new View[count];
+        mPageList = new ArrayList<View>(count);
+        for (int idx = 0; idx < count; idx++) {
             mViewPagerImages[idx] =
                     getLayoutInflater().inflate(tmpviewPagerList.get(idx), null /* root */);
+            mPageList.add(mViewPagerImages[idx]);
         }
-
-        mPageList = new ArrayList<View>();
-        mPageList.add(mViewPagerImages[0]);
-        mPageList.add(mViewPagerImages[1]);
-        mPageList.add(mViewPagerImages[2]);
 
         mViewPager.setAdapter(new ColorPagerAdapter(mPageList));
 

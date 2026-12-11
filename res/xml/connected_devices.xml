@@ -76,6 +76,18 @@
           android:title="@string/uwu_more_connection_settings_title"
           settings:allowDividerAbove="true"
           settings:controller="com.android.settings.connecteddevice.AdvancedConnectedDeviceController" />
+
+      <Preference
+          android:key="aurora_kde_connect"
+          android:title="@string/aurora_kde_connect_title"
+          android:summary="@string/aurora_kde_connect_summary"
+          settings:controller="com.android.settings.connecteddevice.CompanionAppPreferenceController" />
+
+      <Preference
+          android:key="aurora_link_to_windows"
+          android:title="@string/aurora_link_to_windows_title"
+          android:summary="@string/aurora_link_to_windows_summary"
+          settings:controller="com.android.settings.connecteddevice.CompanionAppPreferenceController" />
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 
     <com.android.settingslib.widget.UntitledPreferenceCategory

@@ -17,7 +17,7 @@
 package com.android.settings.applications.manageapplications;
 
 import static android.content.pm.PackageManager.INSTALL_ALL_WHITELIST_RESTRICTED_PERMISSIONS;
-import static android.content.pm.PackageManager.INSTALL_FAILED_INVALID_URI;
+import static android.content.pm.PackageManager.INSTALL_SUCCEEDED;
 import static android.content.pm.PackageManager.INSTALL_REASON_USER;
 import static android.os.UserManager.USER_TYPE_PROFILE_CLONE;
 
@@ -35,6 +35,7 @@ import android.util.Log;
 import androidx.fragment.app.FragmentActivity;
 
 import com.android.settings.Utils;
+import com.android.settings.applications.CloneableApps;
 
 import java.util.HashSet;
 
@@ -91,10 +92,13 @@ public class CloneBackend {
      * @param packageName
      * @return error/success code
      */
-    public int installCloneApp(String packageName) {
+    public synchronized int installCloneApp(String packageName) {
+        mCloneUserId = Utils.getCloneUserId(mContext);
+        if (!CloneableApps.installedCandidates(mContext).contains(packageName)) {
+            return ERROR_CLONING_PACKAGE;
+        }
         String userName = "cloneUser";
         UserHandle cloneUserHandle = null;
-        boolean newlyCreated = false;
 
         // Create clone user if not already exists.
         if (mCloneUserId == -1) {
@@ -111,7 +115,6 @@ public class CloneBackend {
 
             if (cloneUserHandle != null) {
                 mCloneUserId = cloneUserHandle.getIdentifier();
-                newlyCreated = true;
                 if (ManageApplications.DEBUG) {
                     Log.d(TAG, "Created clone user " + mCloneUserId);
                 }
@@ -120,40 +123,30 @@ public class CloneBackend {
             }
         }
 
-        if (mCloneUserId > 0) {
-            // If clone user is newly created for the first time, then start this user.
-            if (newlyCreated) {
-                IActivityManager am = ActivityManagerNative.getDefault();
-                try {
-                    am.startProfile(mCloneUserId);
-                } catch (RemoteException e) {
-                    if (ManageApplications.DEBUG) {
-                        Log.e(TAG, "Error starting clone user " + e.getMessage());
-                    }
-                    return ERROR_STARTING_CLONE_USER;
-                }
+        if (mCloneUserId <= 0) {
+            return ERROR_CREATING_CLONE_USER;
+        }
+        // Starting an already running profile is safe and lets a failed start be retried.
+        try {
+            IActivityManager am = ActivityManagerNative.getDefault();
+            if (!am.startProfile(mCloneUserId)) {
+                return ERROR_STARTING_CLONE_USER;
             }
-
-            // Install given app in clone user
-            int res = 0;
-            try {
-                res = AppGlobals.getPackageManager().installExistingPackageAsUser(
-                        packageName, mCloneUserId,
-                        INSTALL_ALL_WHITELIST_RESTRICTED_PERMISSIONS, INSTALL_REASON_USER, null);
-            } catch (RemoteException e) {
-                if (ManageApplications.DEBUG) {
-                    Log.e(TAG, "Error installing package" + packageName + " in clone user."
-                            + e.getMessage());
-                }
+        } catch (RemoteException | SecurityException | IllegalArgumentException e) {
+            Log.w(TAG, "Could not start clone profile", e);
+            return ERROR_STARTING_CLONE_USER;
+        }
+        try {
+            final int result = AppGlobals.getPackageManager().installExistingPackageAsUser(
+                    packageName, mCloneUserId,
+                    INSTALL_ALL_WHITELIST_RESTRICTED_PERMISSIONS, INSTALL_REASON_USER, null);
+            if (result != INSTALL_SUCCEEDED) {
+                Log.w(TAG, "Clone install failed with status " + result);
                 return ERROR_CLONING_PACKAGE;
             }
-
-            if (res == INSTALL_FAILED_INVALID_URI) {
-                if (ManageApplications.DEBUG) {
-                    Log.e(TAG, "Package " + packageName + " doesn't exist.");
-                }
-                return ERROR_CLONING_PACKAGE;
-            }
+        } catch (RemoteException | SecurityException | IllegalArgumentException e) {
+            Log.w(TAG, "Could not install clone", e);
+            return ERROR_CLONING_PACKAGE;
         }
 
         if (ManageApplications.DEBUG) {

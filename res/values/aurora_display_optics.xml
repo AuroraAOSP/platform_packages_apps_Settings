@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common -->
+    <string name="aurora_display_state_off">Off</string>
+    <string name="aurora_display_state_on">On</string>
+
+    <!-- Pseudo-DC Dimming -->
+    <string name="aurora_dc_title">Anti-Flicker (Pseudo-DC Dimming)</string>
+    <string name="aurora_dc_summary">Reduce low-brightness OLED PWM flicker</string>
+    <string name="aurora_dc_enable_title">Use Anti-Flicker Dimming</string>
+    <string name="aurora_dc_enable_summary">Keeps the panel above its low-frequency PWM floor and dims smoothly using SurfaceFlinger hardware color matrix (screenshots stay unaffected)</string>
+    <string name="aurora_dc_mode_title">Dimming backend</string>
+    <string-array name="aurora_dc_mode_entries">
+        <item>Auto (Hardware DC if available, otherwise System CTM)</item>
+        <item>System Color Matrix Pseudo-DC (Universal)</item>
+        <item>Hardware Kernel DC Dimming (Device dependent)</item>
+    </string-array>
+    <string-array name="aurora_dc_mode_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string name="aurora_dc_category_tuning">Pseudo-DC Curve &amp; Threshold</string>
+    <string name="aurora_dc_threshold_title">Activation threshold</string>
+    <string name="aurora_dc_threshold_summary">Lock panel backlight at %1$d%% when brightness drops below this point</string>
+    <string name="aurora_dc_min_scale_title">Minimum visibility floor</string>
+    <string name="aurora_dc_min_scale_summary">Lowest CTM luminance floor: %1$d%% (prevents pitch-black screen)</string>
+    <string name="aurora_dc_gamma_title">Dimming transition gamma</string>
+    <string name="aurora_dc_gamma_summary">Perceptual curve exponent: %1$s</string>
+    <string name="aurora_dc_category_info">Live Telemetry &amp; Reset</string>
+    <string name="aurora_dc_status_title">Active status</string>
+    <string name="aurora_dc_status_summary">Backend: %1$s (%2$s)\nRequested: %3$d%% · Panel: %4$d%% · CTM scale: %5$d%%</string>
+    <string name="aurora_dc_backend_hw">Hardware DC</string>
+    <string name="aurora_dc_backend_ctm">System CTM Pseudo-DC</string>
+    <string name="aurora_dc_hw_supported">HW node detected</string>
+    <string name="aurora_dc_hw_unsupported">Universal CTM mode</string>
+    <string name="aurora_dc_summary_hw_active">Hardware DC active</string>
+    <string name="aurora_dc_summary_ctm_active">System CTM · Threshold %1$d%%</string>
+    <string name="aurora_dc_tile_on">Threshold %1$d%%</string>
+    <string name="aurora_dc_reset_title">Reset Pseudo-DC defaults</string>
+    <string name="aurora_dc_reset_summary">Restore threshold, floor, gamma, and color compensation to defaults</string>
+    <string name="aurora_dc_category_color">Pseudo-DC Color Compensation</string>
+    <string name="aurora_dc_color_blend_title">Fade color compensation with dimming depth</string>
+    <string name="aurora_dc_color_blend_summary">Applies neutral color above the DC threshold and ramps compensation smoothly as brightness lowers</string>
+    <string name="aurora_dc_color_reset_title">Reset Pseudo-DC color compensation</string>
+    <string name="aurora_dc_color_reset_summary">Restore R, G, B, temperature, tint, and saturation to neutral</string>
+
+    <!-- Live A/B Compare -->
+    <string name="aurora_compare_hold_original">Hold for original</string>
+    <string name="aurora_compare_auto_start">0.5s A/B compare</string>
+    <string name="aurora_compare_auto_stop">Stop 0.5s compare</string>
+    <string name="aurora_compare_status_calibrated">Preview: Calibrated</string>
+    <string name="aurora_compare_status_original">Preview: Original (Uncompensated)</string>
+    <string name="aurora_compare_status_hz_ref">0.5s Hz Compare: %1$d Hz (Reference)</string>
+    <string name="aurora_compare_status_hz_target">0.5s Hz Compare: %1$d Hz (Target)</string>
+
+    <!-- Ultra Dim -->
+    <string name="aurora_extra_dim_title">Ultra Dim</string>
+    <string name="aurora_extra_dim_summary">Dim screen beyond the minimum hardware brightness</string>
+    <string name="aurora_extra_dim_enable_title">Enable Ultra Dim</string>
+    <string name="aurora_extra_dim_enable_summary">Uses a smooth perceptual SurfaceFlinger color matrix curve for comfortable dark-room reading; screenshots remain normal</string>
+    <string name="aurora_extra_dim_intensity_title">Dimming intensity</string>
+    <string name="aurora_extra_dim_intensity_summary">Intensity: %1$d%% (higher is darker)</string>
+    <string name="aurora_extra_dim_category_safety">Visibility Guardrails</string>
+    <string name="aurora_extra_dim_min_floor_title">Minimum luminance floor</string>
+    <string name="aurora_extra_dim_min_floor_summary">Never dims below %1$d%% luminance to prevent accidental blackout</string>
+    <string name="aurora_extra_dim_reset_on_boot_title">Turn off automatically after reboot</string>
+    <string name="aurora_extra_dim_reset_on_boot_summary">Recommended so the display stays readable outdoors after restarting</string>
+    <string name="aurora_extra_dim_status_title">Effective luminance</string>
+    <string name="aurora_extra_dim_status_summary">Current Ultra Dim output factor: %1$d%%</string>
+    <string name="aurora_extra_dim_summary_active">Intensity %1$d%%</string>
+    <string name="aurora_extra_dim_reset_title">Reset Ultra Dim defaults</string>
+    <string name="aurora_extra_dim_reset_summary">Restore default intensity and safety floor</string>
+
+    <!-- Screen Color Calibration -->
+    <string name="aurora_calib_title">Screen Color Calibration</string>
+    <string name="aurora_calib_summary">Refresh-rate &amp; brightness-curve RGB calibration</string>
+    <string name="aurora_calib_enable_title">Enable Screen Color Calibration</string>
+    <string name="aurora_calib_enable_summary">Real-time SurfaceFlinger color calibration by display refresh rate and brightness curve</string>
+    <string name="aurora_calib_summary_both">Refresh rate + Brightness curve</string>
+    <string name="aurora_calib_summary_hz_only">Refresh rate calibration active</string>
+    <string name="aurora_calib_summary_brightness_only">Brightness curve active</string>
+    <string name="aurora_calib_preset_title">Quick presets</string>
+    <string name="aurora_calib_preset_summary">Apply curated OLED calibration curves or restore neutral</string>
+    <string name="aurora_calib_preset_neutral">Standard (Neutral / Reset all)</string>
+    <string name="aurora_calib_preset_anti_green">OLED Low-Brightness Anti-Green Tint</string>
+    <string name="aurora_calib_preset_warm_night">Warm Eye-Care Curve</string>
+    <string name="aurora_calib_preset_cinema">Cinema Natural</string>
+
+    <string name="aurora_calib_category_brightness">Brightness Color Calibration (Curve)</string>
+    <string name="aurora_calib_brightness_enable_title">Enable brightness color curve</string>
+    <string name="aurora_calib_brightness_enable_summary">Smooth Fritsch-Carlson monotone cubic spline across brightness levels</string>
+    <string name="aurora_calib_channel_r">R Red</string>
+    <string name="aurora_calib_channel_g">G Green</string>
+    <string name="aurora_calib_channel_b">B Blue</string>
+    <string name="aurora_calib_channel_all">RGB All</string>
+    <string name="aurora_calib_curve_readout">Current brightness %1$d%%  ·  Curve gain R %2$d%% / G %3$d%% / B %4$d%%</string>
+    <string name="aurora_calib_curve_reset_title">Reset brightness curve</string>
+    <string name="aurora_calib_curve_reset_summary">Flatten R, G, B curves back to 100%%</string>
+
+    <string name="aurora_calib_category_hz">Refresh-Rate Color Calibration</string>
+    <string name="aurora_calib_hz_enable_title">Enable refresh-rate calibration</string>
+    <string name="aurora_calib_hz_enable_summary">Automatically switches or interpolates color profile when display refresh rate changes</string>
+    <string name="aurora_calib_hz_selector_title">Target refresh rate</string>
+    <string name="aurora_calib_hz_ref_selector_title">Reference refresh rate (for 0.5s compare)</string>
+    <string name="aurora_calib_hz_compare_title">0.5s Refresh-Rate A/B Compare</string>
+    <string name="aurora_calib_hz_compare_summary">Alternates between reference and target refresh rate every 0.5s so you can match white balance visually</string>
+    <string name="aurora_calib_wizard_title">Scientific Multi-Brightness Calibration</string>
+    <string name="aurora_calib_wizard_summary">Calibrate RGB at multiple brightness anchors and fit a smooth log-luminance curve automatically</string>
+    <string name="aurora_calib_wizard_summary_count">%1$d brightness calibration points recorded · Tap to refine &amp; refit</string>
+    <string name="aurora_calib_wizard_status">Testing brightness: %1$d%%\nRecorded anchors: %2$s</string>
+    <string name="aurora_calib_wizard_record_point">Record this brightness</string>
+    <string name="aurora_calib_wizard_fit_apply">Fit scientific curve &amp; apply</string>
+    <string name="aurora_calib_hz_entry">%1$d Hz</string>
+    <string name="aurora_calib_hz_entry_current">%1$d Hz (Active)</string>
+    <string name="aurora_calib_hz_r_title">Red gain</string>
+    <string name="aurora_calib_hz_g_title">Green gain</string>
+    <string name="aurora_calib_hz_b_title">Blue gain</string>
+    <string name="aurora_calib_hz_cct_title">Color temperature (Cool ↔ Warm)</string>
+    <string name="aurora_calib_hz_tint_title">Green / Magenta tint (Anti-Green ↔ Green)</string>
+    <string name="aurora_calib_hz_sat_title">Saturation</string>
+    <string name="aurora_calib_neutral_value">Neutral (0)</string>
+    <string name="aurora_calib_hz_copy_all_title">Copy profile to all refresh rates</string>
+    <string name="aurora_calib_hz_copy_all_summary">Apply this refresh rate\'s RGB/Tint/Saturation settings to every supported rate</string>
+    <string name="aurora_calib_hz_reset_title">Reset this refresh rate</string>
+    <string name="aurora_calib_hz_reset_summary">Restore neutral color profile for the selected refresh rate</string>
+</resources>

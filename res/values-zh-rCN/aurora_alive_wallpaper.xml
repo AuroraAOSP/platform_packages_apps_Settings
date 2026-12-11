@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aurora_alive_openalive_studio_title">OpenAlive 壁纸与个性化中心</string>
+    <string name="aurora_alive_openalive_studio_summary">完整定制魅族 Alive 三段式相框/动态壁纸、Vivo AI 抠图/光栅/液态/闪卡、小米超级壁纸落地点预览与 Flyme 息屏通知光效</string>
+    <string name="aurora_alive_wallpaper_title">Alive 壁纸效果</string>
+    <string name="aurora_alive_wallpaper_category">静态壁纸</string>
+    <string name="aurora_alive_wallpaper_description">在锁屏、亮屏、解锁与桌面操作时为当前静态壁纸叠加转场、陀螺仪/重力感应和触摸涟漪。静止或黑屏时自动停止传感器与帧提交。</string>
+    <string name="aurora_alive_wallpaper_sensitivity_title">动效灵敏度</string>
+    <string name="aurora_alive_wallpaper_sensitivity_default">默认 (0)</string>
+    <string name="aurora_alive_wallpaper_sensitivity_disabled">开启壁纸效果后可调</string>
+    <string name="aurora_alive_wallpaper_reset_sensitivity_title">恢复默认灵敏度</string>
+    <string name="aurora_alive_wallpaper_reset_sensitivity_summary">将感应与交互响应恢复为默认值 (0)</string>
+    <string name="aurora_alive_wallpaper_aod_motion_title">息屏保持动态效果</string>
+    <string name="aurora_alive_wallpaper_aod_motion_summary">可见息屏壁纸下保留倾斜感应，设备静止或黑屏时自动暂停</string>
+    <string name="aurora_alive_wallpaper_aod_motion_unavailable">需先开启「始终显示」的息屏壁纸并选择 Alive 效果</string>
+    <string-array name="aurora_alive_wallpaper_entries">
+        <item>关闭</item>
+        <item>启航</item>
+        <item>留光相框</item>
+        <item>星月</item>
+        <item>轻启</item>
+        <item>山脉</item>
+        <item>银河</item>
+        <item>液态</item>
+        <item>光栅</item>
+        <item>闪卡</item>
+        <item>极光</item>
+        <item>视差</item>
+        <item>大漠</item>
+        <item>远海</item>
+        <item>浪流</item>
+        <item>深潜</item>
+        <item>涟漪</item>
+        <item>气泡</item>
+        <item>立体深度 V4</item>
+        <item>立体深度 V5</item>
+        <item>立体深度 V6</item>
+        <item>小米 · 月球</item>
+        <item>小米 · 雪山</item>
+        <item>小米 · 几何</item>
+        <item>小米 · 土星环</item>
+        <item>小米 · 地球</item>
+        <item>小米 · 火星</item>
+    </string-array>
+    <string name="aurora_alive_landing_title">3D 场景落地点</string>
+    <string-array name="aurora_alive_landing_entries">
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+    </string-array>
+    <string name="aurora_alive_settings_title">Alive 壁纸</string>
+    <string name="aurora_alive_settings_summary">Alive 壁纸效果、息屏显示与 OpenAlive 壁纸中心</string>
+    <string name="aurora_alive_effects_category">静态壁纸效果</string>
+    <string name="aurora_alive_aod_category">息屏显示</string>
+    <string name="aurora_alive_aod_wallpaper_title">息屏显示壁纸</string>
+    <string name="aurora_alive_aod_wallpaper_summary">在息屏显示中渲染 Alive 壁纸</string>
+    <string name="aurora_alive_aod_wallpaper_needs_aod">请先开启息屏显示</string>
+    <string name="aurora_alive_aod_clock_title">Alive 息屏时钟</string>
+    <string name="aurora_alive_aod_clock_summary">使用 Alive 壁纸时显示 OpenAlive 样式息屏时钟</string>
+    <string name="aurora_alive_notification_title">息屏通知光效</string>
+    <string name="aurora_alive_notification_summary">新通知到达时的呼吸光环、边缘光效与短暂亮屏脉冲</string>
+    <string name="aurora_alive_openalive_category">OpenAlive</string>
+    <string name="aurora_alive_flyme_title">魅族 Alive 壁纸库</string>
+    <string name="aurora_alive_flyme_summary">浏览并应用魅族三段式动态壁纸</string>
+    <string name="aurora_alive_flyme_editor_title">魅族相框编辑器</string>
+    <string name="aurora_alive_flyme_editor_summary">自定义魅族三段式照片壁纸、相框裁切与时钟</string>
+    <string name="aurora_alive_vivo_title">Vivo Alive 壁纸库</string>
+    <string name="aurora_alive_vivo_summary">AI 抠图、光栅、液态与闪卡壁纸</string>
+    <string name="aurora_alive_xiaomi_title">小米超级壁纸库</string>
+    <string name="aurora_alive_xiaomi_summary">月球、雪山、几何、土星、地球、火星及落地点预览</string>
+    <string name="aurora_alive_xiaomi_desktop_title">小米桌面动效</string>
+    <string name="aurora_alive_xiaomi_desktop_summary">小米超级壁纸的滑动幅度与跟手度</string>
+    <string name="aurora_aod_auto_brightness_title">根据环境光自动调节息屏亮度</string>
+    <string name="aurora_aod_auto_brightness_summary">按当前环境光下桌面亮度的设定比例显示息屏，超时后平滑过渡至低亮常亮或熄屏</string>
+    <string name="aurora_aod_dim_percent_title">息屏亮度比例</string>
+    <string name="aurora_aod_dim_percent_summary">当前环境光对应桌面亮度的 %1$s（默认 33%%）</string>
+    <string name="aurora_aod_dim_percent_disabled">请先开启「根据环境光自动调节息屏亮度」</string>
+    <string name="aurora_aod_active_timeout_title">息屏高亮停留时间</string>
+    <string name="aurora_aod_active_timeout_value">%1$d 秒</string>
+    <string name="aurora_aod_lift_to_show_title">抬起手机显示息屏</string>
+    <string name="aurora_aod_lift_to_show_summary">抬起时平滑亮起至息屏目标亮度，无操作超时后过渡回常亮或熄屏</string>
+</resources>

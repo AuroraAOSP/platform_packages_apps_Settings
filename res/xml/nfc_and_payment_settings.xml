@@ -31,6 +31,13 @@
         settings:lottie_rawRes="@drawable/nfc_detection_point"
         settings:controller="com.android.settings.nfc.NfcDetectionPointController"/>
 
+    <SwitchPreferenceCompat
+        android:key="aurora_nfc_sounds_enabled"
+        android:title="@string/aurora_nfc_sounds_title"
+        android:summary="@string/aurora_nfc_sounds_summary"
+        android:persistent="false"
+        settings:controller="com.android.settings.aurora.AuroraTogglePreferenceController" />
+
     <PreferenceCategory
         android:key="nfc_payment_category"
         android:title="@string/nfc_payment_settings_title">

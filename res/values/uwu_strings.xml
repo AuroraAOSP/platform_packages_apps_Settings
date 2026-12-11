@@ -17,13 +17,15 @@
 <resources>
     <string name="uwu_settings_ext_title">uwuAOSP Plus!</string>
     <string name="uwu_settings_ext_summary">uwuAOSP features and tools</string>
+    <string name="aurora_settings_title">AuroraAOSP</string>
+    <string name="aurora_settings_summary">AuroraAOSP features, Prism &amp; lockscreen customization</string>
     <string name="uwu_more_connection_settings_title">More connection settings</string>
     <string name="uwu_more_connection_settings_summary">NFC, Cast, printing and other connection options</string>
     <string name="uwu_more_connection_settings_purpose" translatable="false">Manage connection options for services and devices other than Bluetooth</string>
     <!-- About phone custom UI labels -->
     <string name="about_phone_unknown">Unknown</string>
     <string name="about_phone_more_info">More device information</string>
-    <string name="about_phone_rom_version_label">uwuAOSP version</string>
+    <string name="about_phone_rom_version_label">AuroraAOSP version</string>
     <string name="about_phone_storage_summary">%1$s / %2$s</string>
     <string name="about_phone_resolution_value">%1$d × %2$d</string>
     <string name="about_phone_chipset_label">Chipset</string>

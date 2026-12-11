@@ -17,4 +17,6 @@
 <resources>
     <color name="homepage_uwu_settings_ext_foreground">#3D008F</color>
     <color name="homepage_uwu_settings_ext_background">#EADAFD</color>
+    <color name="homepage_aurora_settings_foreground">#00513B</color>
+    <color name="homepage_aurora_settings_background">#C2F5E3</color>
 </resources>

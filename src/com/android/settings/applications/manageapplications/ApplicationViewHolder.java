@@ -276,7 +276,7 @@ public class ApplicationViewHolder extends RecyclerView.ViewHolder {
                                 mAddIcon.setVisibility(View.VISIBLE);
 
                                 if (res != CloneBackend.SUCCESS) {
-                                    setSummary(null);
+                                    setSummary(R.string.aurora_clone_install_failed);
                                     return;
                                 }
 

@@ -206,7 +206,7 @@ open class AmbientDisplayAlwaysOnPreferenceScreen(context: Context) :
         const val PROP_AWARE_AVAILABLE = "ro.vendor.aware_available"
 
         private val Context.isAmbientWallpaperOptionsAvailable: Boolean
-            get() = resources.getBoolean(config_dozeSupportsAodWallpaper)
+            get() = AuroraAliveSettingsObserver.supportsAodWallpaper(this)
 
         private val Context.isAmbientInactivityDetectionAvailable: Boolean
             get() =

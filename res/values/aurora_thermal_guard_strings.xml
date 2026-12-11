@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 AuroraAOSP
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="aurora_thermal_guard_title">Thermal runaway protection</string>
+    <string name="aurora_thermal_guard_keywords">overheat,temperature,thermal,shutdown,charging,protection</string>
+    <string name="aurora_thermal_guard_enable_title">Enable rapid temperature protection</string>
+    <string name="aurora_thermal_guard_snooze_title">Ignore cooldown duration</string>
+    <string name="aurora_thermal_guard_charging_title">Charging overheat protection</string>
+    <string name="aurora_thermal_guard_charging_summary">Allow normal fast-charge warm-up, while catching sustained high-temperature heat buildup (such as charging under a blanket or in a bag)</string>
+    <string name="aurora_thermal_guard_status_title">Protection status</string>
+    <string name="aurora_thermal_guard_status_monitoring">Monitoring device temperature</string>
+    <string name="aurora_thermal_guard_status_disabled">Protection is turned off</string>
+    <string name="aurora_thermal_guard_status_snoozed">Snoozed (%1$d min remaining) — tap to resume monitoring now</string>
+    <string name="aurora_thermal_guard_summary_disabled">Off</string>
+    <string name="aurora_thermal_guard_summary_snoozed">Snoozed (%1$d min remaining)</string>
+    <string name="aurora_thermal_guard_summary_enabled">On · %1$d min cooldown after ignore</string>
+    <string name="aurora_thermal_guard_footer">Monitors multi-sensor temperature and heating rate to prevent unattended overheating in pockets, bags, or under blankets. Alerts are suppressed while you are actively using the phone. If an alert is ignored for 1 minute, a 60-second shutdown countdown begins and will not cancel automatically even if temperature stops rising. Hardware critical thermal shutdown remains active regardless of this setting.</string>
+
+    <string-array name="aurora_thermal_guard_snooze_entries">
+        <item>10 minutes</item>
+        <item>15 minutes</item>
+        <item>30 minutes</item>
+        <item>1 hour</item>
+        <item>2 hours</item>
+    </string-array>
+    <string-array name="aurora_thermal_guard_snooze_values" translatable="false">
+        <item>10</item>
+        <item>15</item>
+        <item>30</item>
+        <item>60</item>
+        <item>120</item>
+    </string-array>
+</resources>

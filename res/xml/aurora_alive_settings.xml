@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:title="@string/aurora_alive_settings_title">
+
+    <PreferenceCategory
+        android:key="aurora_alive_aod_category"
+        android:title="@string/aurora_alive_aod_category">
+
+        <SwitchPreferenceCompat
+            android:key="aurora_alive_aod_wallpaper"
+            android:title="@string/aurora_alive_aod_wallpaper_title"
+            android:persistent="false"
+            settings:controller="com.android.settings.display.AuroraAliveAodWallpaperPreferenceController"/>
+
+        <SwitchPreferenceCompat
+            android:key="aurora_alive_aod_clock"
+            android:title="@string/aurora_alive_aod_clock_title"
+            android:persistent="false"
+            settings:controller="com.android.settings.display.AuroraAliveAodClockPreferenceController"/>
+
+        <SwitchPreferenceCompat
+            android:key="aurora_aod_auto_brightness"
+            android:title="@string/aurora_aod_auto_brightness_title"
+            android:summary="@string/aurora_aod_auto_brightness_summary"
+            android:persistent="false"
+            settings:controller="com.android.settings.display.AuroraAodAutoBrightnessPreferenceController"/>
+
+        <com.android.settingslib.widget.SliderPreference
+            android:key="aurora_aod_dim_percent"
+            android:title="@string/aurora_aod_dim_percent_title"
+            android:min="10"
+            android:max="80"
+            android:persistent="false"
+            settings:seekBarIncrement="1"
+            settings:textStart="@string/aurora_aod_dim_percent_low"
+            settings:textEnd="@string/aurora_aod_dim_percent_high"
+            settings:controller="com.android.settings.display.AuroraAodDimPercentPreferenceController"/>
+
+        <com.android.settingslib.widget.SliderPreference
+            android:key="aurora_aod_active_timeout_sec"
+            android:title="@string/aurora_aod_active_timeout_title"
+            android:min="3"
+            android:max="60"
+            android:persistent="false"
+            settings:seekBarIncrement="1"
+            settings:textStart="@string/aurora_aod_active_timeout_low"
+            settings:textEnd="@string/aurora_aod_active_timeout_high"
+            settings:controller="com.android.settings.display.AuroraAodActiveTimeoutPreferenceController"/>
+
+        <SwitchPreferenceCompat
+            android:key="aurora_aod_lift_to_show"
+            android:title="@string/aurora_aod_lift_to_show_title"
+            android:summary="@string/aurora_aod_lift_to_show_summary"
+            android:persistent="false"
+            settings:controller="com.android.settings.display.AuroraAodLiftToShowPreferenceController"/>
+
+        <Preference
+            android:key="aurora_alive_notification_effects"
+            android:title="@string/aurora_alive_notification_title"
+            android:summary="@string/aurora_alive_notification_summary"
+            android:persistent="false">
+            <intent
+                android:targetPackage="org.aliveclean"
+                android:targetClass="org.aliveclean.NotificationSettingsActivity" />
+        </Preference>
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="aurora_alive_openalive_category"
+        android:title="@string/aurora_alive_openalive_category">
+
+        <Preference
+            android:key="aurora_alive_openalive_studio"
+            android:title="@string/aurora_alive_openalive_studio_title"
+            android:summary="@string/aurora_alive_openalive_studio_summary"
+            android:persistent="false">
+            <intent
+                android:targetPackage="org.aliveclean"
+                android:targetClass="org.aliveclean.HomeActivity" />
+        </Preference>
+
+        <Preference
+            android:key="aurora_alive_flyme_library"
+            android:title="@string/aurora_alive_flyme_title"
+            android:summary="@string/aurora_alive_flyme_summary"
+            android:persistent="false">
+            <intent
+                android:targetPackage="org.aliveclean"
+                android:targetClass="org.aliveclean.DynamicLibraryActivity" />
+        </Preference>
+
+        <Preference
+            android:key="aurora_alive_flyme_editor"
+            android:title="@string/aurora_alive_flyme_editor_title"
+            android:summary="@string/aurora_alive_flyme_editor_summary"
+            android:persistent="false">
+            <intent
+                android:targetPackage="org.aliveclean"
+                android:targetClass="org.aliveclean.MainActivity" />
+        </Preference>
+
+        <Preference
+            android:key="aurora_alive_vivo_library"
+            android:title="@string/aurora_alive_vivo_title"
+            android:summary="@string/aurora_alive_vivo_summary"
+            android:persistent="false">
+            <intent
+                android:targetPackage="org.aliveclean"
+                android:targetClass="org.aliveclean.VivoLibraryActivity" />
+        </Preference>
+
+        <Preference
+            android:key="aurora_alive_xiaomi_library"
+            android:title="@string/aurora_alive_xiaomi_title"
+            android:summary="@string/aurora_alive_xiaomi_summary"
+            android:persistent="false">
+            <intent
+                android:targetPackage="org.aliveclean"
+                android:targetClass="org.aliveclean.XiaomiLibraryActivity" />
+        </Preference>
+
+        <Preference
+            android:key="aurora_alive_xiaomi_desktop"
+            android:title="@string/aurora_alive_xiaomi_desktop_title"
+            android:summary="@string/aurora_alive_xiaomi_desktop_summary"
+            android:persistent="false">
+            <intent
+                android:targetPackage="org.aliveclean"
+                android:targetClass="org.aliveclean.XiaomiDesktopSettingsActivity" />
+        </Preference>
+
+    </PreferenceCategory>
+</PreferenceScreen>

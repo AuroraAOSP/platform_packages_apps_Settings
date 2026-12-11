@@ -61,6 +61,22 @@
     </PreferenceCategory>
 
     <PreferenceCategory
+        android:order="-126"
+        android:key="top_level_aurora_category"
+        android:layout="@layout/settingslib_untitled_preference_category">
+        <com.android.settings.widget.HomepagePreference
+            android:icon="@drawable/ic_homepage_aurora_settings"
+            android:key="top_level_aurora_settings"
+            android:summary="@string/aurora_settings_summary"
+            android:title="@string/aurora_settings_title">
+            <intent
+                android:action="android.intent.action.MAIN"
+                android:targetPackage="org.uwuaosp.settingsext"
+                android:targetClass="org.uwuaosp.settingsext.AuroraSettingsActivity" />
+        </com.android.settings.widget.HomepagePreference>
+    </PreferenceCategory>
+
+    <PreferenceCategory
         android:order="-125"
         android:key="top_level_uwu_category"
         android:layout="@layout/settingslib_untitled_preference_category">

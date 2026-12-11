@@ -11,6 +11,7 @@ import android.app.Activity
 import android.app.AlertDialog as FrameworkAlertDialog
 import android.content.Context
 import android.content.ContextWrapper
+import android.content.Intent
 import android.text.InputType
 import android.widget.EditText
 import android.content.res.Configuration
@@ -25,8 +26,10 @@ import android.provider.Settings
 import android.text.format.Formatter
 import android.widget.ImageView
 import android.widget.Toast
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -139,113 +142,104 @@ fun AboutPhoneHeaderPage() {
     }
 }
 
-// ─── header card ────────────────────────────────────────────────────────────
+// ─── header card (AuroraAOSP style) ─────────────────────────────────────────
+
+@Composable
+private fun aboutCardColor(context: Context): Color =
+    if (isNightMode(context)) {
+        MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.66f)
+    } else {
+        MaterialTheme.colorScheme.surfaceBright.copy(alpha = 0.74f)
+    }
+
+@Composable
+private fun aboutCardBorder(context: Context): BorderStroke =
+    BorderStroke(
+        1.dp,
+        MaterialTheme.colorScheme.outlineVariant.copy(
+            alpha = if (isNightMode(context)) 0.35f else 0.42f
+        ),
+    )
 
 @Composable
 private fun HeaderCard(context: Context) {
-    val beanHostContext = LocalView.current.context
-    val beanLifecycle = LocalLifecycleOwner.current.lifecycle
-    DisposableEffect(beanHostContext, beanLifecycle) {
-        val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_PAUSE || event == Lifecycle.Event.ON_STOP
-                    || event == Lifecycle.Event.ON_DESTROY) {
-                BeanRain.dismiss(beanHostContext)
-            }
-        }
-        beanLifecycle.addObserver(observer)
-        onDispose {
-            beanLifecycle.removeObserver(observer)
-            BeanRain.dismiss(beanHostContext)
-        }
-    }
-    val wallpaper = AboutHeaderWallpaper.rememberDrawable(context, context.findActivity()?.window)
-    val blurRadius = with(LocalDensity.current) {
-        (if (isNightMode(context)) 8.dp else 14.dp).toPx()
-    }
+    val isDark = isNightMode(context)
+    val cardColor = aboutCardColor(context)
+    val subtitle = headerSubtitle(context)
+    val version = romVersion().ifEmpty { "Android ${Build.VERSION.RELEASE}" }
+
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .height(184.dp)
             .clip(RoundedCornerShape(32.dp))
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh),
+            .background(cardColor)
+            .border(
+                aboutCardBorder(context),
+                RoundedCornerShape(32.dp),
+            )
+            .clickable {
+                runCatching {
+                    context.startActivity(
+                        Intent("android.settings.SYSTEM_UPDATE_SETTINGS").apply {
+                            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        }
+                    )
+                }
+            },
+        contentAlignment = Alignment.Center,
     ) {
-        AndroidView(
-            factory = { viewContext ->
-                ImageView(viewContext).apply {
-                    scaleType = ImageView.ScaleType.CENTER_CROP
-                }
-            },
-            update = { view ->
-                view.setImageDrawable(wallpaper)
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                    view.setRenderEffect(
-                        RenderEffect.createBlurEffect(
-                            blurRadius, blurRadius, Shader.TileMode.CLAMP)
-                    )
-                }
-            },
-            modifier = Modifier.fillMaxSize(),
-        )
-
-        Box(
-            Modifier
-                .fillMaxSize()
-                .background(
-                    Brush.horizontalGradient(
-                        0f to Color.Black.copy(alpha = 0.20f),
-                        0.62f to Color.Black.copy(alpha = 0.08f),
-                        1f to Color.Black.copy(alpha = 0.14f),
-                    )
-                )
-        )
-
-        val subtitleColor =
-            if (isNightMode(context)) Color.White.copy(alpha = 0.92f)
-            else Color.White.copy(alpha = 0.88f)
-
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = 20.dp),
-            contentAlignment = Alignment.CenterStart,
+                .background(
+                    Brush.radialGradient(
+                        0f to Color(0xFF3DFFBD).copy(alpha = if (isDark) 0.16f else 0.10f),
+                        0.55f to Color(0xFF8C4DF2).copy(alpha = if (isDark) 0.10f else 0.05f),
+                        1f to Color.Transparent,
+                    )
+                )
+        )
+
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 20.dp, vertical = 16.dp)
+                .semantics(mergeDescendants = true) {},
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
         ) {
-            Column(
+            AboutPhoneAuroraLogo(
+                contentDescription = "AuroraAOSP",
                 modifier = Modifier
-                    .widthIn(max = 300.dp)
-                    .semantics(mergeDescendants = true) {},
+                    .fillMaxWidth()
+                    .padding(horizontal = 8.dp),
+            )
+            Spacer(Modifier.height(10.dp))
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "uwuAOSP",
-                    modifier = Modifier.clickable {
-                        if (beanLifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
-                            BeanRain.tap(beanHostContext)
-                        }
-                    },
-                    style = MaterialTheme.typography.headlineLarge.copy(
-                        brush = Brush.horizontalGradient(
-                            listOf(
-                                Color(0xFF8DE3FD),
-                                Color(0xFF92D8FC),
-                                Color(0xFF97CEFB),
-                                Color(0xFF9BC3FB),
-                                Color(0xFFA6CBFC),
-                                Color(0xFFB1D3FC),
-                                Color(0xFFBCDBFD),
-                            )
-                        ),
-                        fontWeight = FontWeight.Bold,
-                        letterSpacing = (-0.8).sp,
-                    ),
-                    maxLines = 1,
-                )
-                Spacer(Modifier.height(2.dp))
-                Text(
-                    text = headerSubtitle(context),
-                    color = subtitleColor,
-                    style = MaterialTheme.typography.titleMedium,
+                    text = subtitle,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(50))
+                        .background(MaterialTheme.colorScheme.secondaryContainer)
+                        .padding(horizontal = 10.dp, vertical = 3.dp),
+                ) {
+                    Text(
+                        text = version,
+                        color = MaterialTheme.colorScheme.onSecondaryContainer,
+                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Medium),
+                        maxLines = 1,
+                    )
+                }
             }
         }
     }
@@ -339,7 +333,8 @@ private fun VersionStrip(context: Context) {
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(28.dp))
-            .background(MaterialTheme.colorScheme.surfaceBright),
+            .background(aboutCardColor(context))
+            .border(aboutCardBorder(context), RoundedCornerShape(28.dp)),
     ) {
         Column(modifier = Modifier.padding(8.dp)) {
             StripItem(
@@ -411,7 +406,8 @@ private fun DetailsGrid(context: Context) {
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(28.dp))
-            .background(MaterialTheme.colorScheme.surfaceBright),
+            .background(aboutCardColor(context))
+            .border(aboutCardBorder(context), RoundedCornerShape(28.dp)),
     ) {
         BoxWithConstraints(Modifier.padding(8.dp)) {
             if (maxWidth < 320.dp) {
@@ -587,7 +583,8 @@ private fun BuildNumberRow(context: Context) {
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(20.dp))
-            .background(MaterialTheme.colorScheme.surfaceBright)
+            .background(aboutCardColor(context))
+            .border(aboutCardBorder(context), RoundedCornerShape(20.dp))
             .semantics(mergeDescendants = true) {}
             .clickable { controller.handlePreferenceTreeClick(preference) },
     ) {
@@ -641,7 +638,8 @@ private fun MoreInfoRow(context: Context) {
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(32.dp))
-            .background(MaterialTheme.colorScheme.surfaceBright)
+            .background(aboutCardColor(context))
+            .border(aboutCardBorder(context), RoundedCornerShape(32.dp))
             .semantics(mergeDescendants = true) {}
             .heightIn(min = 64.dp)
             .clickable { launchMoreDeviceInfo(context) },
@@ -679,11 +677,13 @@ private fun Card(
     onClick: (() -> Unit)? = null,
     content: @Composable (() -> Unit)? = null,
 ) {
+    val context = LocalContext.current
     Box(
         modifier = modifier
             .heightIn(min = 160.dp)
             .clip(RoundedCornerShape(28.dp))
-            .background(MaterialTheme.colorScheme.surfaceBright)
+            .background(aboutCardColor(context))
+            .border(aboutCardBorder(context), RoundedCornerShape(28.dp))
             .then(
                 if (onClick != null) {
                     Modifier
@@ -889,7 +889,8 @@ private fun preferredDeviceLabel(context: Context): String =
     ).ifEmpty { nonEmpty(Build.MODEL, context) }
 
 private fun romVersion(): String =
-    SystemProperties.get("ro.uwu.release")
+    SystemProperties.get("ro.aurora.release")
+        .ifEmpty { SystemProperties.get("ro.uwu.release") }
 
 private fun cpuSummary(context: Context): String {
     val soc = Build.SOC_MODEL.orEmpty().trim()

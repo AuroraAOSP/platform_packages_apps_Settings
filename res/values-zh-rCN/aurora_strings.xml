@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 AuroraAOSP. SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="aurora_clone_install_failed">无法创建应用分身，请重试。</string>
+    <string name="aurora_rotation_suggestions_title">旋转建议按钮</string>
+    <string name="aurora_rotation_suggestions_summary">关闭自动旋转时，显示屏幕旋转建议按钮</string>
+    <string name="aurora_allow_downgrade_title">允许应用降级</string>
+    <string name="aurora_allow_downgrade_summary">允许用旧版本覆盖已安装的应用。旧版本可能崩溃或损坏应用数据。此设置影响所有用户；签名校验和系统预装版本下限仍然有效。</string>
+    <string name="aurora_clock_seconds_title">状态栏时钟显秒</string>
+    <string name="aurora_clock_seconds_summary">在状态栏时钟中显示秒数</string>
+    <string name="aurora_hide_network_activity_title">隐藏网络流量箭头</string>
+    <string name="aurora_hide_network_activity_summary">隐藏状态栏中的 WLAN 和移动数据流量箭头</string>
+    <string name="aurora_nfc_sounds_title">NFC 提示音</string>
+    <string name="aurora_nfc_sounds_summary">读取 NFC 标签成功或失败时播放提示音。不影响其他应用自行播放的声音。</string>
+    <string name="aurora_qs_glass_title">快捷设置液态玻璃</string>
+    <string name="aurora_qs_glass_summary">在快捷设置面板的边缘折射后方画面</string>
+    <string name="aurora_volume_up_hold_title">长按音量加</string>
+    <string name="aurora_volume_down_hold_title">长按音量减</string>
+    <string name="aurora_volume_hold_haptic_title">执行动作后振动</string>
+    <string name="aurora_volume_hold_sound_title">执行动作后播放提示音</string>
+    <string-array name="aurora_volume_hold_actions">
+        <item>默认</item>
+        <item>下一曲</item>
+        <item>上一曲</item>
+        <item>播放或暂停</item>
+    </string-array>
+    <string name="aurora_kde_connect_title">KDE Connect</string>
+    <string name="aurora_kde_connect_summary">使用 KDE Connect 与电脑配对</string>
+    <string name="aurora_link_to_windows_title">连接至 Windows</string>
+    <string name="aurora_link_to_windows_summary">与电脑上的手机连接配对</string>
+    <string name="aurora_companion_unavailable">没有应用可以打开安装页面</string>
+</resources>

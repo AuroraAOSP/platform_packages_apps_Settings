@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/aurora_ksu_grant_page_title">
+
+    <Preference
+        android:key="aurora_ksu_grant_risk"
+        android:selectable="false"
+        android:title="@string/aurora_ksu_grant_risk_title"
+        android:summary="@string/aurora_ksu_grant_risk_summary" />
+
+    <com.android.settings.custom.preference.SystemSettingSwitchPreference
+        android:key="aurora_ksu_grant_enabled"
+        android:title="@string/aurora_ksu_grant_enabled_title"
+        android:summary="@string/aurora_ksu_grant_enabled_summary"
+        android:defaultValue="true" />
+
+    <Preference
+        android:key="aurora_ksu_manager_pkg"
+        android:dependency="aurora_ksu_grant_enabled"
+        android:title="@string/aurora_ksu_manager_title"
+        android:summary="@string/aurora_ksu_manager_empty" />
+
+    <com.android.settings.custom.preference.SystemSettingSwitchPreference
+        android:key="aurora_ksu_soft_reboot"
+        android:dependency="aurora_ksu_grant_enabled"
+        android:title="@string/aurora_ksu_soft_reboot_title"
+        android:summary="@string/aurora_ksu_soft_reboot_summary"
+        android:defaultValue="true" />
+
+    <Preference
+        android:key="aurora_ksu_grant_now"
+        android:dependency="aurora_ksu_grant_enabled"
+        android:title="@string/aurora_ksu_grant_title"
+        android:summary="@string/aurora_ksu_grant_summary" />
+
+    <Preference
+        android:key="aurora_ksu_grant_status"
+        android:selectable="false"
+        android:title="@string/aurora_ksu_grant_status_title"
+        android:summary="—" />
+</PreferenceScreen>

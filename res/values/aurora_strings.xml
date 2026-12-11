@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 AuroraAOSP. SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="aurora_clone_install_failed">Could not create app clone. Try again.</string>
+    <string name="aurora_rotation_suggestions_title">Rotation suggestion button</string>
+    <string name="aurora_rotation_suggestions_summary">Suggest rotating the screen when auto-rotate is off</string>
+    <string name="aurora_allow_downgrade_title">Allow app downgrades</string>
+    <string name="aurora_allow_downgrade_summary">Allow installing older versions over installed apps. Older versions may crash or damage app data. Applies to all users; signature and system image version checks remain in effect.</string>
+    <string name="aurora_clock_seconds_title">Show clock seconds</string>
+    <string name="aurora_clock_seconds_summary">Show seconds in the status bar clock</string>
+    <string name="aurora_hide_network_activity_title">Hide network activity arrows</string>
+    <string name="aurora_hide_network_activity_summary">Hide Wi-Fi and mobile data traffic arrows in the status bar</string>
+    <string name="aurora_nfc_sounds_title">NFC feedback sounds</string>
+    <string name="aurora_nfc_sounds_summary">Play sounds when NFC tag reading succeeds or fails. Does not change sounds played by other apps.</string>
+    <string name="aurora_qs_glass_title">Quick Settings glass</string>
+    <string name="aurora_qs_glass_summary">Refract the background along the edge of Quick Settings</string>
+    <string name="aurora_volume_up_hold_title">Hold volume up</string>
+    <string name="aurora_volume_down_hold_title">Hold volume down</string>
+    <string name="aurora_volume_hold_haptic_title">Vibrate after the action</string>
+    <string name="aurora_volume_hold_sound_title">Play a sound after the action</string>
+    <string-array name="aurora_volume_hold_actions">
+        <item>Default</item>
+        <item>Next track</item>
+        <item>Previous track</item>
+        <item>Play or pause</item>
+    </string-array>
+    <string-array name="aurora_volume_hold_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string name="aurora_kde_connect_title">KDE Connect</string>
+    <string name="aurora_kde_connect_summary">Pair with a computer using KDE Connect</string>
+    <string name="aurora_link_to_windows_title">Link to Windows</string>
+    <string name="aurora_link_to_windows_summary">Pair with Phone Link on your PC</string>
+    <string name="aurora_companion_unavailable">No app can open the installation page</string>
+</resources>

@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aurora_alive_openalive_studio_title">OpenAlive Wallpaper Studio</string>
+    <string name="aurora_alive_openalive_studio_summary">Customize Flyme Alive 3-state photo &amp; dynamic wallpapers, Vivo AI cutout/raster/liquid/flash wallpapers, Xiaomi Super Wallpapers, and AOD notification light effects</string>
+    <string name="aurora_alive_wallpaper_title">Alive wallpaper effects</string>
+    <string name="aurora_alive_wallpaper_category">Static wallpaper</string>
+    <string name="aurora_alive_wallpaper_description">Apply Alive transitions, tilt parallax, and touch ripples to your current still wallpaper. Sensors and frame rendering stop automatically when still or when the screen is off.</string>
+    <string name="aurora_alive_wallpaper_sensitivity_title">Motion sensitivity</string>
+    <string name="aurora_alive_wallpaper_sensitivity_low" translatable="false">-50</string>
+    <string name="aurora_alive_wallpaper_sensitivity_high" translatable="false">+50</string>
+    <string name="aurora_alive_wallpaper_sensitivity_default">Default (0)</string>
+    <string name="aurora_alive_wallpaper_sensitivity_disabled">Select an Alive effect first</string>
+    <string name="aurora_alive_wallpaper_reset_sensitivity_title">Reset motion sensitivity</string>
+    <string name="aurora_alive_wallpaper_reset_sensitivity_summary">Restore default motion response (0)</string>
+    <string name="aurora_alive_wallpaper_aod_motion_title">Keep motion on always-on display</string>
+    <string name="aurora_alive_wallpaper_aod_motion_summary">Allow tilt response while always-on wallpaper is visible; stops automatically when still or blanked</string>
+    <string name="aurora_alive_wallpaper_aod_motion_unavailable">Turn on always-on display wallpaper and an Alive effect to configure</string>
+    <string-array name="aurora_alive_wallpaper_entries">
+        <item>Off</item>
+        <item>Sail</item>
+        <item>Photo frame</item>
+        <item>Moon</item>
+        <item>Arch</item>
+        <item>Mountain ridge</item>
+        <item>Galaxy</item>
+        <item>Liquid</item>
+        <item>Light grating</item>
+        <item>Flash card</item>
+        <item>Aurora</item>
+        <item>Parallax</item>
+        <item>Dunes</item>
+        <item>Open sea</item>
+        <item>Stream</item>
+        <item>Undertow</item>
+        <item>Ripples</item>
+        <item>Bubbles</item>
+        <item>Stereo V4</item>
+        <item>Stereo V5</item>
+        <item>Stereo V6</item>
+        <item>Xiaomi · Moon</item>
+        <item>Xiaomi · Snow Mountain</item>
+        <item>Xiaomi · Geometry</item>
+        <item>Xiaomi · Saturn</item>
+        <item>Xiaomi · Earth</item>
+        <item>Xiaomi · Mars</item>
+    </string-array>
+    <string-array name="aurora_alive_wallpaper_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+        <item>8</item>
+        <item>9</item>
+        <item>10</item>
+        <item>11</item>
+        <item>12</item>
+        <item>13</item>
+        <item>14</item>
+        <item>15</item>
+        <item>16</item>
+        <item>17</item>
+        <item>18</item>
+        <item>19</item>
+        <item>20</item>
+        <item>21</item>
+        <item>22</item>
+        <item>23</item>
+        <item>24</item>
+        <item>25</item>
+        <item>26</item>
+    </string-array>
+    <string name="aurora_alive_landing_title">3D landing site</string>
+    <string-array name="aurora_alive_landing_entries">
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+    </string-array>
+    <string-array name="aurora_alive_landing_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+    <string name="aurora_alive_settings_title">Alive wallpaper</string>
+    <string name="aurora_alive_settings_summary">Alive effects, always-on display and OpenAlive wallpaper studio</string>
+    <string name="aurora_alive_effects_category">Static wallpaper effects</string>
+    <string name="aurora_alive_aod_category">Always-on display</string>
+    <string name="aurora_alive_aod_wallpaper_title">Show wallpaper on always-on display</string>
+    <string name="aurora_alive_aod_wallpaper_summary">Render the Alive wallpaper in always-on display</string>
+    <string name="aurora_alive_aod_wallpaper_needs_aod">Turn on always-on display first</string>
+    <string name="aurora_alive_aod_clock_title">Alive always-on clock</string>
+    <string name="aurora_alive_aod_clock_summary">Use OpenAlive\'s always-on display clock style when Alive wallpaper is active</string>
+    <string name="aurora_alive_notification_title">Notification light effects</string>
+    <string name="aurora_alive_notification_summary">Breathing ring, edge glow and brief screen-on pulse for new notifications</string>
+    <string name="aurora_alive_openalive_category">OpenAlive</string>
+    <string name="aurora_alive_flyme_title">Flyme Alive wallpaper library</string>
+    <string name="aurora_alive_flyme_summary">Browse and apply Flyme 3-state dynamic wallpapers</string>
+    <string name="aurora_alive_flyme_editor_title">Flyme photo frame editor</string>
+    <string name="aurora_alive_flyme_editor_summary">Customize the Flyme 3-state photo wallpaper, frame crop and clock</string>
+    <string name="aurora_alive_vivo_title">Vivo Alive wallpaper library</string>
+    <string name="aurora_alive_vivo_summary">AI cutout, raster, liquid and flash-card wallpapers</string>
+    <string name="aurora_alive_xiaomi_title">Xiaomi Super Wallpaper library</string>
+    <string name="aurora_alive_xiaomi_summary">Moon, Snow Mountain, Geometry, Saturn, Earth and Mars with landing-site preview</string>
+    <string name="aurora_alive_xiaomi_desktop_title">Xiaomi desktop motion</string>
+    <string name="aurora_alive_xiaomi_desktop_summary">Swipe amplitude and follow response for Xiaomi Super Wallpapers</string>
+    <string name="aurora_aod_auto_brightness_title">Ambient-adaptive AOD brightness</string>
+    <string name="aurora_aod_auto_brightness_summary">Adjust always-on brightness from ambient light relative to desktop brightness, then smoothly dim or turn off</string>
+    <string name="aurora_aod_dim_percent_title">AOD brightness ratio</string>
+    <string name="aurora_aod_dim_percent_summary">%1$s of desktop brightness for the current ambient light</string>
+    <string name="aurora_aod_dim_percent_disabled">Enable ambient-adaptive AOD brightness first</string>
+    <string name="aurora_aod_dim_percent_low" translatable="false">10%</string>
+    <string name="aurora_aod_dim_percent_high" translatable="false">80%</string>
+    <string name="aurora_aod_active_timeout_title">Active AOD duration</string>
+    <string name="aurora_aod_active_timeout_value">%1$d s</string>
+    <string name="aurora_aod_active_timeout_low" translatable="false">3s</string>
+    <string name="aurora_aod_active_timeout_high" translatable="false">60s</string>
+    <string name="aurora_aod_lift_to_show_title">Lift to show AOD</string>
+    <string name="aurora_aod_lift_to_show_summary">Brighten to active AOD brightness when lifted, then return to resting AOD or screen off</string>
+</resources>

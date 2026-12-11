@@ -16,6 +16,11 @@
 
 package com.android.settings.core.gateway;
 
+// AuroraAOSP: ksu-grant gateway
+import com.custom.settings.fragments.AuroraKsuGrantFragment;
+import com.custom.settings.fragments.AuroraKsuManagerPickerSettings;
+
+
 import com.android.settings.DisplaySettings;
 import com.android.settings.IccLockSettings;
 import com.android.settings.MainClear;
@@ -233,6 +238,8 @@ public class SettingsGateway {
      * security exception if the fragment it needs to display is not in this list.
      */
     public static final String[] ENTRY_FRAGMENTS = {
+            AuroraKsuManagerPickerSettings.class.getName(),
+            AuroraKsuGrantFragment.class.getName(),
             AdvancedConnectedDeviceDashboardFragment.class.getName(),
             CreateShortcut.class.getName(),
             BluetoothPairingDetail.class.getName(),

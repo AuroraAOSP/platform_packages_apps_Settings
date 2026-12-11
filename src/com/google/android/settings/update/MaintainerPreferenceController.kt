@@ -17,5 +17,6 @@ class MaintainerPreferenceController(context: Context, preferenceKey: String) :
     override fun getSummary(): CharSequence = getMaintainer()
 
     private fun getMaintainer(): String =
-        SystemProperties.get("ro.uwu.maintainer", "").trim()
+        SystemProperties.get("ro.aurora.maintainer", "").trim()
+            .ifEmpty { SystemProperties.get("ro.uwu.maintainer", "").trim() }
 }

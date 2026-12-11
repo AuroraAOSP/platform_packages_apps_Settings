@@ -99,6 +99,10 @@ android_library {
         "WindowManager-Shell-shared-desktopMode",
 
         // Settings dependencies
+        "aurora_prism_core",
+        "aurora_prism_runtime",
+        "androidx.compose.runtime_runtime",
+        "androidx.compose.ui_ui",
         "FingerprintManagerInteractor",
         "MediaDrmSettingsFlagsLib",
         "Settings-change-ids",

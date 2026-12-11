@@ -115,7 +115,10 @@ fun SoftwareUpdatePage(status: Int) {
 
 @Composable
 private fun ColumnScope.MaintainerPreference() {
-    val maintainer = remember { SystemProperties.get("ro.uwu.maintainer", "").trim() }
+    val maintainer = remember {
+        SystemProperties.get("ro.aurora.maintainer", "").trim()
+            .ifEmpty { SystemProperties.get("ro.uwu.maintainer", "").trim() }
+    }
     if (maintainer.isEmpty()) return
 
     SettingsCardContent {

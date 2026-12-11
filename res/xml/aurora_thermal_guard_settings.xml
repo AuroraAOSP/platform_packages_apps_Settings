@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 AuroraAOSP
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="aurora_thermal_guard_screen"
+    android:title="@string/aurora_thermal_guard_title"
+    settings:keywords="@string/aurora_thermal_guard_keywords">
+
+    <com.android.settingslib.widget.MainSwitchPreference
+        android:key="aurora_thermal_guard_enabled"
+        android:title="@string/aurora_thermal_guard_enable_title" />
+
+    <ListPreference
+        android:key="aurora_thermal_guard_snooze_minutes"
+        android:title="@string/aurora_thermal_guard_snooze_title"
+        android:entries="@array/aurora_thermal_guard_snooze_entries"
+        android:entryValues="@array/aurora_thermal_guard_snooze_values"
+        android:defaultValue="30"
+        android:summary="%s" />
+
+    <SwitchPreferenceCompat
+        android:key="aurora_thermal_guard_charging_enabled"
+        android:title="@string/aurora_thermal_guard_charging_title"
+        android:summary="@string/aurora_thermal_guard_charging_summary"
+        android:defaultValue="true" />
+
+    <Preference
+        android:key="aurora_thermal_guard_snooze_status"
+        android:title="@string/aurora_thermal_guard_status_title"
+        settings:searchable="false" />
+
+    <com.android.settingslib.widget.FooterPreference
+        android:key="aurora_thermal_guard_footer"
+        android:title="@string/aurora_thermal_guard_footer"
+        settings:searchable="false" />
+
+</PreferenceScreen>

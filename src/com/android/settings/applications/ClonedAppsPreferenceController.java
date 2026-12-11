@@ -22,6 +22,7 @@ import android.content.Context;
 import android.os.AsyncTask;
 import android.os.Bundle;
 import android.os.UserHandle;
+import android.os.UserManager;
 import android.provider.DeviceConfig;
 
 import androidx.lifecycle.Lifecycle;
@@ -35,8 +36,8 @@ import com.android.settings.Utils;
 import com.android.settings.core.BasePreferenceController;
 import com.android.settings.dashboard.profileselector.ProfileSelectFragment;
 
-import java.util.Arrays;
 import java.util.List;
+import java.util.Set;
 
 /**
  * A preference controller handling the logic for updating the summary of cloned apps.
@@ -53,9 +54,16 @@ public class ClonedAppsPreferenceController extends BasePreferenceController
 
     @Override
     public int getAvailabilityStatus() {
+        final UserManager users = mContext.getSystemService(UserManager.class);
+        if (users == null || users.isProfile() || users.isGuestUser()) {
+            return DISABLED_FOR_USER;
+        }
         return DeviceConfig.getBoolean(DeviceConfig.NAMESPACE_APP_CLONING,
                 PROPERTY_CLONED_APPS_ENABLED, true)
                 && mContext.getResources().getBoolean(R.bool.config_cloned_apps_page_enabled)
+                && (Utils.getCloneUserId(mContext) != -1
+                        || users.canAddMoreProfilesToUser(
+                                UserManager.USER_TYPE_PROFILE_CLONE, UserHandle.myUserId()))
                 ? AVAILABLE : UNSUPPORTED_ON_DEVICE;
     }
 
@@ -80,30 +88,19 @@ public class ClonedAppsPreferenceController extends BasePreferenceController
 
             @Override
             protected Integer[] doInBackground(Void... unused) {
-                // Get list of allowlisted cloneable apps.
-                List<String> cloneableApps = Arrays.asList(
-                        mContext.getResources().getStringArray(
-                                com.android.internal.R.array.cloneable_apps));
+                final Set<String> cloneableApps = CloneableApps.installedCandidates(mContext);
                 List<String> primaryUserApps = mContext.getPackageManager()
                         .getInstalledPackagesAsUser(/* flags*/ 0, UserHandle.myUserId()).stream()
-                        .map(x -> x.packageName).toList();
-                // Count number of installed apps in system user.
-                int availableAppsCount = (int) cloneableApps.stream()
-                        .filter(x -> primaryUserApps.contains(x)).count();
-
-                int cloneUserId = Utils.getCloneUserId(mContext);
-                if (cloneUserId == -1) {
-                    return new Integer[]{0, availableAppsCount};
-                }
-                // Get all apps in clone profile if present.
-                List<String> cloneProfileApps = mContext.getPackageManager()
-                        .getInstalledPackagesAsUser(/* flags*/ 0, cloneUserId).stream()
-                        .map(x -> x.packageName).toList();
-                // Count number of allowlisted app present in clone profile.
-                int clonedAppsCount = (int) cloneableApps.stream()
-                        .filter(x -> cloneProfileApps.contains(x)).count();
-
-                return new Integer[]{clonedAppsCount, availableAppsCount - clonedAppsCount};
+                        .filter(info -> info.applicationInfo != null
+                                && info.applicationInfo.enabled)
+                        .map(info -> info.packageName).toList();
+                final Set<String> cloneProfileApps = CloneableApps.installedClones(
+                        mContext, Utils.getCloneUserId(mContext), cloneableApps);
+                final int availableClones = (int) cloneableApps.stream()
+                        .filter(pkg -> primaryUserApps.contains(pkg)
+                                && !cloneProfileApps.contains(pkg))
+                        .count();
+                return new Integer[]{cloneProfileApps.size(), availableClones};
             }
 
             @Override
@@ -114,8 +111,10 @@ public class ClonedAppsPreferenceController extends BasePreferenceController
     }
 
     private void updateSummary(int clonedAppsCount, int availableAppsCount) {
-        mPreference.setSummary(mContext.getResources().getString(
-                R.string.cloned_apps_summary, clonedAppsCount, availableAppsCount));
+        if (mPreference != null) {
+            mPreference.setSummary(mContext.getResources().getString(
+                    R.string.cloned_apps_summary, clonedAppsCount, availableAppsCount));
+        }
     }
 
     @Override

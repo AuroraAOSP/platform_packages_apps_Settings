@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aurora_oled_burnin_care_title">OLED 护屏与防烧屏维护</string>
+    <string name="aurora_oled_burnin_care_summary">息屏扣放时自适应反色均衡与暂态残影刷新</string>
+    <string name="aurora_oled_burnin_care_enabled_title">启用 OLED 护屏维护</string>
+    <string name="aurora_oled_burnin_care_enabled_summary">AOD 扣放熄屏且平放静止时自动运行维护，拿起或唤醒时瞬间退出</string>
+    <string name="aurora_oled_burnin_care_mode_title">维护模式</string>
+    <string-array name="aurora_oled_burnin_care_mode_entries">
+        <item>自适应反色均衡（推荐）</item>
+        <item>暂态残影刷新</item>
+    </string-array>
+    <string name="aurora_oled_burnin_care_guardrails_category">安全护栏</string>
+    <string name="aurora_oled_burnin_care_require_charging_title">仅充电时运行</string>
+    <string name="aurora_oled_burnin_care_require_charging_summary">仅在接入电源时触发，避免待机掉电</string>
+    <string name="aurora_oled_burnin_care_min_battery_title">最低电量阈值</string>
+    <string name="aurora_oled_burnin_care_min_battery_summary">未充电时电量高于 %1$d%% 才允许运行</string>
+    <string name="aurora_oled_burnin_care_min_battery_disabled">开启「仅充电时运行」时无需配置</string>
+    <string name="aurora_oled_burnin_care_daily_limit_title">每日累计时长上限</string>
+    <string name="aurora_oled_burnin_care_daily_limit_summary">每日最多运行 %1$d 分钟（单次上限 10 分钟）</string>
+    <string name="aurora_oled_burnin_care_brightness_title">最高维护亮度</string>
+    <string name="aurora_oled_burnin_care_brightness_summary">将维护画面亮度封顶在 %1$d%%，控制温升与整体损耗</string>
+    <string name="aurora_oled_burnin_care_status_category">老化热力图与状态</string>
+    <string name="aurora_oled_burnin_care_heatmap_title">累计发光热力图</string>
+    <string name="aurora_oled_burnin_care_heatmap_empty">暂无采样数据。开启护屏维护后将自动统计低分辨率发光负载。</string>
+    <string name="aurora_oled_burnin_care_heatmap_legend_low">老化较轻</string>
+    <string name="aurora_oled_burnin_care_heatmap_legend_high">老化较重</string>
+    <string name="aurora_oled_burnin_care_telemetry_format">状态：%1$s · 今日已运行：%2$d 分 %3$d 秒 · 采样：%4$d 次\n老化差异：%5$d%% · 上次中止：%6$s</string>
+    <string name="aurora_oled_burnin_care_no_sensors">未检测到可用的距离或加速度传感器，自动扣放触发已禁用。</string>
+    <string name="aurora_oled_burnin_care_reset_title">重置累计热力图</string>
+    <string name="aurora_oled_burnin_care_reset_summary">清空已累计的发光负载矩阵与今日运行计时</string>
+    <string name="aurora_oled_burnin_care_reset_dialog_title">重置累计热力图？</string>
+    <string name="aurora_oled_burnin_care_reset_dialog_message">此操作将清空已累计的低分辨率 RGB 发光负载数据，并归零今日运行统计。</string>
+    <string name="aurora_oled_burnin_care_reset_confirm">重置</string>
+    <string name="aurora_oled_burnin_care_footer">OLED 烧屏本质是有机发光子像素的不可逆老化。自适应反色均衡通过轻度补偿平时较暗区域，缩小与高亮静态 UI 之间的亮度差，而非修复已老化像素。系统不会保存任何原始截图，仅保留低分辨率抽象 RGB 负载矩阵，并自动跳过敏感/DRM 窗口。维护需平扣静止 10 秒防口袋误触，超 40°C 或拿起手机时立即停止。</string>
+    <string name="aurora_oled_burnin_care_entry_off">关闭</string>
+    <string name="aurora_oled_burnin_care_entry_adaptive">已开启 · 自适应反色均衡</string>
+    <string name="aurora_oled_burnin_care_entry_refresh">已开启 · 暂态残影刷新</string>
+</resources>

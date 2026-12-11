@@ -160,6 +160,11 @@
     <!-- LiveDisplay -->
     <uses-permission android:name="lineageos.permission.MANAGE_LIVEDISPLAY" />
 
+    <queries>
+        <package android:name="org.kde.kdeconnect_tp" />
+        <package android:name="com.microsoft.appmanager" />
+    </queries>
+
     <application
             android:name=".SettingsApplication"
             android:label="@string/settings_label"
@@ -6316,6 +6321,32 @@
             </intent-filter>
             <meta-data android:name="android.service.quicksettings.TILE_CATEGORY"
                 android:value="android.service.quicksettings.CATEGORY_CONNECTIVITY" />
+        </service>
+
+        <service
+            android:name="com.android.settings.display.AuroraPseudoDcTileService"
+            android:icon="@drawable/ic_aurora_pseudo_dc"
+            android:label="@string/aurora_dc_title"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data android:name="android.service.quicksettings.TILE_CATEGORY"
+                android:value="android.service.quicksettings.CATEGORY_DISPLAY" />
+        </service>
+
+        <service
+            android:name="com.android.settings.display.AuroraExtraDimTileService"
+            android:icon="@drawable/ic_aurora_extra_dim"
+            android:label="@string/aurora_extra_dim_title"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data android:name="android.service.quicksettings.TILE_CATEGORY"
+                android:value="android.service.quicksettings.CATEGORY_DISPLAY" />
         </service>
 
         <activity

@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    android:key="aurora_pseudo_dc_screen"
+    android:title="@string/aurora_dc_title">
+
+    <SwitchPreferenceCompat
+        android:key="aurora_dc_enabled"
+        android:title="@string/aurora_dc_enable_title"
+        android:summary="@string/aurora_dc_enable_summary"
+        android:persistent="false" />
+
+    <ListPreference
+        android:key="aurora_dc_mode"
+        android:title="@string/aurora_dc_mode_title"
+        android:entries="@array/aurora_dc_mode_entries"
+        android:entryValues="@array/aurora_dc_mode_values"
+        android:persistent="false" />
+
+    <PreferenceCategory
+        android:key="aurora_dc_category_tuning"
+        android:title="@string/aurora_dc_category_tuning">
+
+        <com.android.settingslib.widget.SliderPreference
+            android:key="aurora_dc_threshold"
+            android:title="@string/aurora_dc_threshold_title"
+            android:min="20"
+            android:max="100"
+            android:persistent="false" />
+
+        <com.android.settingslib.widget.SliderPreference
+            android:key="aurora_dc_min_scale"
+            android:title="@string/aurora_dc_min_scale_title"
+            android:min="2"
+            android:max="25"
+            android:persistent="false" />
+
+        <com.android.settingslib.widget.SliderPreference
+            android:key="aurora_dc_gamma"
+            android:title="@string/aurora_dc_gamma_title"
+            android:min="100"
+            android:max="280"
+            android:persistent="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="aurora_dc_category_color"
+        android:title="@string/aurora_dc_category_color">
+
+        <com.android.settings.display.AuroraColorComparePreference
+            android:key="aurora_dc_compare_card"
+            android:persistent="false" />
+
+        <SwitchPreferenceCompat
+            android:key="aurora_dc_color_blend"
+            android:title="@string/aurora_dc_color_blend_title"
+            android:summary="@string/aurora_dc_color_blend_summary"
+            android:persistent="false" />
+
+        <com.android.settingslib.widget.SliderPreference
+            android:key="aurora_dc_r"
+            android:title="@string/aurora_calib_hz_r_title"
+            android:min="50"
+            android:max="100"
+            android:persistent="false" />
+
+        <com.android.settingslib.widget.SliderPreference
+            android:key="aurora_dc_g"
+            android:title="@string/aurora_calib_hz_g_title"
+            android:min="50"
+            android:max="100"
+            android:persistent="false" />
+
+        <com.android.settingslib.widget.SliderPreference
+            android:key="aurora_dc_b"
+            android:title="@string/aurora_calib_hz_b_title"
+            android:min="50"
+            android:max="100"
+            android:persistent="false" />
+
+        <com.android.settingslib.widget.SliderPreference
+            android:key="aurora_dc_cct"
+            android:title="@string/aurora_calib_hz_cct_title"
+            android:min="0"
+            android:max="100"
+            android:persistent="false" />
+
+        <com.android.settingslib.widget.SliderPreference
+            android:key="aurora_dc_tint"
+            android:title="@string/aurora_calib_hz_tint_title"
+            android:min="0"
+            android:max="100"
+            android:persistent="false" />
+
+        <com.android.settingslib.widget.SliderPreference
+            android:key="aurora_dc_sat"
+            android:title="@string/aurora_calib_hz_sat_title"
+            android:min="50"
+            android:max="150"
+            android:persistent="false" />
+
+        <Preference
+            android:key="aurora_dc_color_reset"
+            android:title="@string/aurora_dc_color_reset_title"
+            android:summary="@string/aurora_dc_color_reset_summary"
+            android:persistent="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="aurora_dc_category_info"
+        android:title="@string/aurora_dc_category_info">
+
+        <Preference
+            android:key="aurora_dc_status"
+            android:title="@string/aurora_dc_status_title"
+            android:selectable="false"
+            android:persistent="false" />
+
+        <Preference
+            android:key="aurora_dc_reset"
+            android:title="@string/aurora_dc_reset_title"
+            android:summary="@string/aurora_dc_reset_summary"
+            android:persistent="false" />
+    </PreferenceCategory>
+
+</PreferenceScreen>

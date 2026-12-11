@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 AuroraAOSP
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="aurora_thermal_guard_title">过热快速升温保护</string>
+    <string name="aurora_thermal_guard_keywords">过热,温度,温升,自动关机,被子,充电保护</string>
+    <string name="aurora_thermal_guard_enable_title">开启过热快速升温保护</string>
+    <string name="aurora_thermal_guard_snooze_title">忽略后冷却静默期</string>
+    <string name="aurora_thermal_guard_charging_title">充电场景专项保护</string>
+    <string name="aurora_thermal_guard_charging_summary">放行正常快充初期爬坡升温，重点拦截高温平台持续攀升（如放在被子或包内充电）</string>
+    <string name="aurora_thermal_guard_status_title">当前监测状态</string>
+    <string name="aurora_thermal_guard_status_monitoring">正在持续监测多源温度</string>
+    <string name="aurora_thermal_guard_status_disabled">保护功能已关闭</string>
+    <string name="aurora_thermal_guard_status_snoozed">冷却静默中（剩余 %1$d 分钟）· 点击立即恢复监测</string>
+    <string name="aurora_thermal_guard_summary_disabled">已关闭</string>
+    <string name="aurora_thermal_guard_summary_snoozed">静默中（剩余 %1$d 分钟）</string>
+    <string name="aurora_thermal_guard_summary_enabled">已开启 · 忽略后静默 %1$d 分钟</string>
+    <string name="aurora_thermal_guard_footer">综合监测机身、电池与芯片温度及升温速率，防止手机放在被子、包内不知情时持续过热。当你正在亮屏持续操作手机时不会弹出提醒。若通知发出后 1 分钟内未处理，将弹出 60 秒关机倒计时；为确保安全，倒计时期间即使温度停止上升或下降也不会自动取消，仅支持手动取消并进入静默期。系统底层硬件临界高温保护始终有效，不受此开关影响。</string>
+
+    <string-array name="aurora_thermal_guard_snooze_entries">
+        <item>10 分钟</item>
+        <item>15 分钟</item>
+        <item>30 分钟</item>
+        <item>1 小时</item>
+        <item>2 小时</item>
+    </string-array>
+</resources>

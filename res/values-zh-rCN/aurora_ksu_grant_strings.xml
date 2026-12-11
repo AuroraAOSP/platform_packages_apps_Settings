@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aurora_ksu_grant_category">KernelSU 系统晚加载</string>
+    <string name="aurora_ksu_grant_page_title">KernelSU 系统晚加载</string>
+    <string name="aurora_ksu_grant_page_summary">总开关、管理器应用、授权后可选软重启</string>
+    <string name="aurora_ksu_grant_risk_title">关于此 root 路径</string>
+    <string name="aurora_ksu_grant_risk_summary">走系统 init（无 CVE、不刷 boot）：先冻住第三方应用 → 用所选管理器自带 libksud.so 晚加载 → 打开 selinux_hide → 默认软重启。管理器需自带适配本机 KMI 的 late-load。</string>
+    <string name="aurora_ksu_grant_enabled_title">启用系统晚加载 root</string>
+    <string name="aurora_ksu_grant_enabled_summary">关闭后，开机与设置都不会再跑 ksud late-load</string>
+    <string name="aurora_ksu_manager_title">KernelSU 管理器</string>
+    <string name="aurora_ksu_manager_empty">自动检测；晚加载用该应用自带 libksud.so</string>
+    <string name="aurora_ksu_manager_picker_title">选择管理器</string>
+    <string name="aurora_ksu_grant_title">立即授权并晚加载</string>
+    <string name="aurora_ksu_grant_summary">冻应用 → 管理器 libksud 晚加载 → selinux_hide → 软重启。不修补 boot。</string>
+    <string name="aurora_ksu_grant_disabled_toast">系统晚加载 root 已关闭</string>
+    <string name="aurora_ksu_soft_reboot_title">授权后 1 秒软重启</string>
+    <string name="aurora_ksu_soft_reboot_summary">模块加载成功后等 1 秒 soft-reboot，避免应用在激活窗口里跑起来（默认开）</string>
+    <string name="aurora_ksu_grant_status_title">最近状态</string>
+    <string name="search_apps">搜索应用</string>
+    <string name="menu_show_overlay">显示叠加层</string>
+    <string name="menu_hide_overlay">隐藏叠加层</string>
+</resources>

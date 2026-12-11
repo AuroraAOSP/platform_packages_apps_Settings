@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aurora_oled_burnin_care_title">OLED burn-in care</string>
+    <string name="aurora_oled_burnin_care_summary">Face-down AOD pixel wear equalization and retention refresh</string>
+    <string name="aurora_oled_burnin_care_enabled_title">Enable OLED burn-in care</string>
+    <string name="aurora_oled_burnin_care_enabled_summary">Automatically run maintenance when placed flat face-down during AOD pause, stopping instantly when picked up</string>
+    <string name="aurora_oled_burnin_care_mode_title">Maintenance mode</string>
+    <string-array name="aurora_oled_burnin_care_mode_entries">
+        <item>Adaptive inverse heatmap (recommended)</item>
+        <item>Transient retention refresh</item>
+    </string-array>
+    <string-array name="aurora_oled_burnin_care_mode_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+    <string name="aurora_oled_burnin_care_guardrails_category">Safety guardrails</string>
+    <string name="aurora_oled_burnin_care_require_charging_title">Only while charging</string>
+    <string name="aurora_oled_burnin_care_require_charging_summary">Prevent standby battery drain by running only when plugged in</string>
+    <string name="aurora_oled_burnin_care_min_battery_title">Minimum battery level</string>
+    <string name="aurora_oled_burnin_care_min_battery_summary">Allow maintenance above %1$d%% battery when not charging</string>
+    <string name="aurora_oled_burnin_care_min_battery_disabled">Disabled while charging-only is enabled</string>
+    <string name="aurora_oled_burnin_care_min_battery_low" translatable="false">30%</string>
+    <string name="aurora_oled_burnin_care_min_battery_high" translatable="false">95%</string>
+    <string name="aurora_oled_burnin_care_daily_limit_title">Daily runtime limit</string>
+    <string name="aurora_oled_burnin_care_daily_limit_summary">Up to %1$d minutes per day (single session capped at 10 min)</string>
+    <string name="aurora_oled_burnin_care_daily_limit_low" translatable="false">5m</string>
+    <string name="aurora_oled_burnin_care_daily_limit_high" translatable="false">60m</string>
+    <string name="aurora_oled_burnin_care_brightness_title">Maximum maintenance brightness</string>
+    <string name="aurora_oled_burnin_care_brightness_summary">Cap brightness at %1$d%% to limit heat and overall wear</string>
+    <string name="aurora_oled_burnin_care_brightness_low" translatable="false">20%</string>
+    <string name="aurora_oled_burnin_care_brightness_high" translatable="false">60%</string>
+    <string name="aurora_oled_burnin_care_status_category">Wear heatmap &amp; telemetry</string>
+    <string name="aurora_oled_burnin_care_heatmap_title">Cumulative wear heatmap</string>
+    <string name="aurora_oled_burnin_care_heatmap_empty">No samples collected yet. Enable OLED burn-in care to accumulate low-resolution wear statistics.</string>
+    <string name="aurora_oled_burnin_care_heatmap_legend_low">Lower wear</string>
+    <string name="aurora_oled_burnin_care_heatmap_legend_high">Higher wear</string>
+    <string name="aurora_oled_burnin_care_telemetry_format">State: %1$s · Today: %2$d min %3$d s · Samples: %4$d\nWear spread: %5$d%% · Last stop: %6$s</string>
+    <string name="aurora_oled_burnin_care_no_sensors">Proximity or accelerometer sensor unavailable; automatic face-down trigger disabled.</string>
+    <string name="aurora_oled_burnin_care_reset_title">Reset cumulative wear heatmap</string>
+    <string name="aurora_oled_burnin_care_reset_summary">Clear stored stress statistics and today\'s runtime counter</string>
+    <string name="aurora_oled_burnin_care_reset_dialog_title">Reset wear heatmap?</string>
+    <string name="aurora_oled_burnin_care_reset_dialog_message">This clears the accumulated low-resolution RGB stress matrix and resets today\'s runtime counter.</string>
+    <string name="aurora_oled_burnin_care_reset_confirm">Reset</string>
+    <string name="aurora_oled_burnin_care_footer">OLED burn-in is irreversible organic subpixel aging. Adaptive inverse equalization gently balances less-worn areas against static UI hotspots to reduce visible contrast differences; it does not repair aged emitters. Zero screenshots are stored—only an abstract low-resolution RGB wear matrix is kept, and secure/DRM windows are skipped. Maintenance requires flat face-down stillness (10 s) to avoid pocket activation and aborts above 40°C or instantly on pickup.</string>
+    <string name="aurora_oled_burnin_care_entry_off">Off</string>
+    <string name="aurora_oled_burnin_care_entry_adaptive">On · Adaptive inverse heatmap</string>
+    <string name="aurora_oled_burnin_care_entry_refresh">On · Transient retention refresh</string>
+</resources>

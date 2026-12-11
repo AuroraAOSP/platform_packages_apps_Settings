@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common -->
+    <string name="aurora_display_state_off">已关闭</string>
+    <string name="aurora_display_state_on">已开启</string>
+
+    <!-- Pseudo-DC Dimming -->
+    <string name="aurora_dc_title">防频闪（伪 DC 调光）</string>
+    <string name="aurora_dc_summary">降低低亮度下 OLED 低频 PWM 频闪</string>
+    <string name="aurora_dc_enable_title">开启防频闪调光</string>
+    <string name="aurora_dc_enable_summary">低亮度时将面板背光锁定在无频闪阈值以上，并通过 SurfaceFlinger 硬件色彩矩阵平滑调暗（不影响截屏与录屏亮度）</string>
+    <string name="aurora_dc_mode_title">调光实现方式</string>
+    <string-array name="aurora_dc_mode_entries">
+        <item>自动选择（支持硬件 DC 时优先硬件，否则系统色彩矩阵）</item>
+        <item>系统色彩矩阵伪 DC（全机型通用，推荐）</item>
+        <item>硬件内核 DC 调光（需内核支持）</item>
+    </string-array>
+    <string name="aurora_dc_category_tuning">伪 DC 阈值与曲线调校</string>
+    <string name="aurora_dc_threshold_title">触发亮度阈值</string>
+    <string name="aurora_dc_threshold_summary">低于 %1$d%% 亮度时锁定面板物理背光并启用矩阵调暗</string>
+    <string name="aurora_dc_min_scale_title">最低可见亮度保护</string>
+    <string name="aurora_dc_min_scale_summary">矩阵调暗下限：%1$d%%（防止低亮度黑屏不可见）</string>
+    <string name="aurora_dc_gamma_title">调光过渡伽马曲线</string>
+    <string name="aurora_dc_gamma_summary">感知过渡指数：%1$s</string>
+    <string name="aurora_dc_category_info">实时状态与重置</string>
+    <string name="aurora_dc_status_title">当前运行状态</string>
+    <string name="aurora_dc_status_summary">当前方式：%1$s（%2$s）\n请求亮度：%3$d%% · 面板背光：%4$d%% · 矩阵缩放：%5$d%%</string>
+    <string name="aurora_dc_backend_hw">硬件 DC 调光</string>
+    <string name="aurora_dc_backend_ctm">系统色彩矩阵伪 DC</string>
+    <string name="aurora_dc_hw_supported">已检测到硬件节点</string>
+    <string name="aurora_dc_hw_unsupported">通用色彩矩阵模式</string>
+    <string name="aurora_dc_summary_hw_active">硬件 DC 已开启</string>
+    <string name="aurora_dc_summary_ctm_active">系统色彩矩阵 · 阈值 %1$d%%</string>
+    <string name="aurora_dc_tile_on">阈值 %1$d%%</string>
+    <string name="aurora_dc_reset_title">恢复伪 DC 默认参数</string>
+    <string name="aurora_dc_reset_summary">将阈值、最低亮度保护、过渡曲线与颜色补偿恢复为默认值</string>
+    <string name="aurora_dc_category_color">伪 DC 专属颜色补偿</string>
+    <string name="aurora_dc_color_blend_title">随调暗深度平滑渐入</string>
+    <string name="aurora_dc_color_blend_summary">高于触发阈值时自动归零不偏色，亮度越低补偿越充分</string>
+    <string name="aurora_dc_color_reset_title">重置伪 DC 颜色补偿</string>
+    <string name="aurora_dc_color_reset_summary">将伪 DC 的 R / G / B、色温、偏移与饱和度恢复标准</string>
+
+    <!-- Live A/B Compare -->
+    <string name="aurora_compare_hold_original">按住对比原色</string>
+    <string name="aurora_compare_auto_start">0.5 秒自动对比</string>
+    <string name="aurora_compare_auto_stop">停止 0.5 秒对比</string>
+    <string name="aurora_compare_status_calibrated">当前画面：已校准</string>
+    <string name="aurora_compare_status_original">当前画面：原色（未调色）</string>
+    <string name="aurora_compare_status_hz_ref">0.5 秒刷新率对比：%1$d Hz（基准）</string>
+    <string name="aurora_compare_status_hz_target">0.5 秒刷新率对比：%1$d Hz（待校准）</string>
+
+    <!-- Ultra Dim -->
+    <string name="aurora_extra_dim_title">极暗模式</string>
+    <string name="aurora_extra_dim_summary">突破屏幕最低硬件亮度，适合暗光阅读</string>
+    <string name="aurora_extra_dim_enable_title">开启极暗模式</string>
+    <string name="aurora_extra_dim_enable_summary">通过平滑感知指数曲线在 SurfaceFlinger 层进一步压低画面亮度，截屏与录屏不受影响</string>
+    <string name="aurora_extra_dim_intensity_title">变暗强度</string>
+    <string name="aurora_extra_dim_intensity_summary">当前强度：%1$d%%（数值越高画面越暗）</string>
+    <string name="aurora_extra_dim_category_safety">防黑屏安全护栏</string>
+    <string name="aurora_extra_dim_min_floor_title">最低亮度底线</string>
+    <string name="aurora_extra_dim_min_floor_summary">输出亮度永不低于 %1$d%%，避免误操作致黑屏</string>
+    <string name="aurora_extra_dim_reset_on_boot_title">重启后自动关闭极暗</string>
+    <string name="aurora_extra_dim_reset_on_boot_summary">推荐开启，防止在强光下重启后看不清屏幕</string>
+    <string name="aurora_extra_dim_status_title">当前等效输出</string>
+    <string name="aurora_extra_dim_status_summary">当前极暗亮度系数：%1$d%%</string>
+    <string name="aurora_extra_dim_summary_active">强度 %1$d%%</string>
+    <string name="aurora_extra_dim_reset_title">恢复极暗默认参数</string>
+    <string name="aurora_extra_dim_reset_summary">将变暗强度与安全底线恢复为默认值</string>
+
+    <!-- Screen Color Calibration -->
+    <string name="aurora_calib_title">屏幕颜色校准</string>
+    <string name="aurora_calib_summary">刷新率颜色校准与亮度颜色曲线校准</string>
+    <string name="aurora_calib_enable_title">开启屏幕颜色校准</string>
+    <string name="aurora_calib_enable_summary">基于当前刷新率与实时亮度曲线动态合成硬件色彩矩阵</string>
+    <string name="aurora_calib_summary_both">已开启 · 刷新率 + 亮度曲线</string>
+    <string name="aurora_calib_summary_hz_only">已开启 · 仅刷新率校准</string>
+    <string name="aurora_calib_summary_brightness_only">已开启 · 仅亮度曲线</string>
+    <string name="aurora_calib_preset_title">快速预设方案</string>
+    <string name="aurora_calib_preset_summary">一键应用常见 OLED 校准曲线或恢复标准</string>
+    <string name="aurora_calib_preset_neutral">标准（还原默认）</string>
+    <string name="aurora_calib_preset_anti_green">OLED 低亮度去绿</string>
+    <string name="aurora_calib_preset_warm_night">护眼暖白曲线</string>
+    <string name="aurora_calib_preset_cinema">影院自然</string>
+
+    <string name="aurora_calib_category_brightness">亮度颜色校准（曲线）</string>
+    <string name="aurora_calib_brightness_enable_title">启用亮度颜色曲线</string>
+    <string name="aurora_calib_brightness_enable_summary">采用 Fritsch-Carlson 单调三次样条插值，随亮度平滑校准 RGB</string>
+    <string name="aurora_calib_channel_r">R 红</string>
+    <string name="aurora_calib_channel_g">G 绿</string>
+    <string name="aurora_calib_channel_b">B 蓝</string>
+    <string name="aurora_calib_channel_all">RGB 同步</string>
+    <string name="aurora_calib_curve_readout">当前亮度 %1$d%%  ·  曲线增益 R %2$d%% / G %3$d%% / B %4$d%%</string>
+    <string name="aurora_calib_curve_reset_title">重置亮度曲线</string>
+    <string name="aurora_calib_curve_reset_summary">将 R / G / B 亮度曲线恢复为平直 100%%</string>
+
+    <string name="aurora_calib_category_hz">刷新率颜色校准</string>
+    <string name="aurora_calib_hz_enable_title">启用刷新率颜色校准</string>
+    <string name="aurora_calib_hz_enable_summary">随系统切换刷新率自动匹配或平滑插值对应色彩参数</string>
+    <string name="aurora_calib_hz_selector_title">选择要校准的目标刷新率</string>
+    <string name="aurora_calib_hz_ref_selector_title">基准刷新率（用于 0.5 秒对比）</string>
+    <string name="aurora_calib_hz_compare_title">0.5 秒刷新率切换对比</string>
+    <string name="aurora_calib_hz_compare_summary">每 0.5 秒在基准与目标刷新率间自动切换，配合灰阶色卡肉眼对齐白平衡</string>
+    <string name="aurora_calib_wizard_title">科学多亮度校准向导</string>
+    <string name="aurora_calib_wizard_summary">在不同亮度锚点分别校准 RGB，在对数感知亮度空间自动拟合连续校正曲线</string>
+    <string name="aurora_calib_wizard_summary_count">已记录 %1$d 个亮度校准点 · 点击继续微调并重新拟合曲线</string>
+    <string name="aurora_calib_wizard_status">当前测试亮度：%1$d%%\n已记录校准点：%2$s</string>
+    <string name="aurora_calib_wizard_record_point">记录当前亮度点</string>
+    <string name="aurora_calib_wizard_fit_apply">科学拟合曲线并应用</string>
+    <string name="aurora_calib_hz_entry">%1$d Hz</string>
+    <string name="aurora_calib_hz_entry_current">%1$d Hz（当前）</string>
+    <string name="aurora_calib_hz_r_title">红色增益 (R)</string>
+    <string name="aurora_calib_hz_g_title">绿色增益 (G)</string>
+    <string name="aurora_calib_hz_b_title">蓝色增益 (B)</string>
+    <string name="aurora_calib_hz_cct_title">色温偏移（冷 ↔ 暖）</string>
+    <string name="aurora_calib_hz_tint_title">绿 / 洋红偏移（去绿 ↔ 偏绿）</string>
+    <string name="aurora_calib_hz_sat_title">饱和度</string>
+    <string name="aurora_calib_neutral_value">标准 (0)</string>
+    <string name="aurora_calib_hz_copy_all_title">复制到全部刷新率</string>
+    <string name="aurora_calib_hz_copy_all_summary">将当前刷新率的 RGB / 色温 / 饱和度参数应用到所有支持的刷新率</string>
+    <string name="aurora_calib_hz_reset_title">重置当前刷新率</string>
+    <string name="aurora_calib_hz_reset_summary">将所选刷新率的色彩参数恢复为标准值</string>
+</resources>

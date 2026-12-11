@@ -50,7 +50,7 @@ class AboutPhoneSettingsTests {
     private companion object {
         val OVERVIEW_TEXTS = listOf(
             "Device name",
-            "uwuAOSP version",
+            "AuroraAOSP version",
             "More device information",
         )
         val MORE_INFO_TEXTS = listOf(

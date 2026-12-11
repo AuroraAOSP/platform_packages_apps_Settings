@@ -32,4 +32,31 @@
         android:summary="@string/volume_button_music_control_summary"
         app:controller="com.android.settings.gestures.VolumeButtonMusicControlPreferenceController" />
 
+    <com.android.settings.custom.preference.SystemSettingListPreference
+        android:key="aurora_volume_up_hold"
+        android:title="@string/aurora_volume_up_hold_title"
+        android:entries="@array/aurora_volume_hold_actions"
+        android:entryValues="@array/aurora_volume_hold_values"
+        android:defaultValue="0"
+        android:dependency="volume_button_music_control" />
+
+    <com.android.settings.custom.preference.SystemSettingListPreference
+        android:key="aurora_volume_down_hold"
+        android:title="@string/aurora_volume_down_hold_title"
+        android:entries="@array/aurora_volume_hold_actions"
+        android:entryValues="@array/aurora_volume_hold_values"
+        android:defaultValue="0"
+        android:dependency="volume_button_music_control" />
+
+    <com.android.settings.custom.preference.SystemSettingSwitchPreference
+        android:key="aurora_volume_hold_haptic"
+        android:title="@string/aurora_volume_hold_haptic_title"
+        android:defaultValue="false"
+        android:dependency="volume_button_music_control" />
+
+    <com.android.settings.custom.preference.SystemSettingSwitchPreference
+        android:key="aurora_volume_hold_sound"
+        android:title="@string/aurora_volume_hold_sound_title"
+        android:defaultValue="false"
+        android:dependency="volume_button_music_control" />
 </PreferenceScreen>
