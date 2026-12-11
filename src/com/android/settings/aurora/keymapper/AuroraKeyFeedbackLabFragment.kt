@@ -34,12 +34,14 @@ import kotlin.math.roundToInt
  *
  * Every slider/selector persists immediately to `Settings.Secure.aurora_keymap` and dispatches
  * `org.auroraaosp.action.KEY_FEEDBACK_PREVIEW` to SystemUI so the user sees the exact Edge Bulge /
- * Prism Glass / Light Bar deformation and feels the linear-motor waveform live.
+ * Prism Liquid Glass / Light Bar deformation and feels the linear-motor waveform live.
  */
 class AuroraKeyFeedbackLabFragment : SettingsPreferenceFragment() {
 
     private lateinit var config: AuroraKeyMapperConfig.RootConfig
     private var selectedKeyCode = KeyEvent.KEYCODE_VOLUME_UP
+    private var sidePref: ListPreference? = null
+    private var yPosPref: SeekBarPreference? = null
 
     override fun getMetricsCategory(): Int = MetricsEvent.SETTINGS_GESTURES
 
@@ -110,47 +112,45 @@ class AuroraKeyFeedbackLabFragment : SettingsPreferenceFragment() {
                 summary = "%s"
                 setOnPreferenceChangeListener { _, v ->
                     selectedKeyCode = (v as String).toInt()
+                    syncCalibrationControls()
                     saveAndPreview()
                     true
                 }
             }
         )
 
-        visualCat.addPreference(
-            ListPreference(requireContext()).apply {
-                setTitle(R.string.aurora_keymapper_calibrate_side)
-                entries = arrayOf("Right edge", "Left edge")
-                entryValues = arrayOf("right", "left")
-                value = config.visual.positions[selectedKeyCode]?.side ?: "right"
-                summary = "%s"
-                setOnPreferenceChangeListener { _, v ->
-                    val pos = config.visual.positions.getOrPut(selectedKeyCode) {
-                        AuroraKeyMapperConfig.KeyPosition()
-                    }
-                    pos.side = v as String
-                    saveAndPreview()
-                    true
+        sidePref = ListPreference(requireContext()).apply {
+            setTitle(R.string.aurora_keymapper_calibrate_side)
+            entries = arrayOf("Right edge", "Left edge")
+            entryValues = arrayOf("right", "left")
+            summary = "%s"
+            setOnPreferenceChangeListener { _, v ->
+                val pos = config.visual.positions.getOrPut(selectedKeyCode) {
+                    AuroraKeyMapperConfig.KeyPosition()
                 }
+                pos.side = v as String
+                saveAndPreview()
+                true
             }
-        )
+        }
+        visualCat.addPreference(sidePref!!)
 
-        visualCat.addPreference(
-            SeekBarPreference(requireContext()).apply {
-                setTitle(R.string.aurora_keymapper_calibrate_y)
-                min = 5
-                max = 95
-                value = ((config.visual.positions[selectedKeyCode]?.yFraction ?: 0.34f) * 100f).roundToInt()
-                showSeekBarValue = true
-                setOnPreferenceChangeListener { _, v ->
-                    val pos = config.visual.positions.getOrPut(selectedKeyCode) {
-                        AuroraKeyMapperConfig.KeyPosition()
-                    }
-                    pos.yFraction = (v as Int) / 100f
-                    saveAndPreview()
-                    true
+        yPosPref = SeekBarPreference(requireContext()).apply {
+            setTitle(R.string.aurora_keymapper_calibrate_y)
+            min = 5
+            max = 95
+            showSeekBarValue = true
+            setOnPreferenceChangeListener { _, v ->
+                val pos = config.visual.positions.getOrPut(selectedKeyCode) {
+                    AuroraKeyMapperConfig.KeyPosition()
                 }
+                pos.yFraction = (v as Int) / 100f
+                saveAndPreview()
+                true
             }
-        )
+        }
+        visualCat.addPreference(yPosPref!!)
+        syncCalibrationControls()
 
         visualCat.addPreference(
             SeekBarPreference(requireContext()).apply {
@@ -184,6 +184,80 @@ class AuroraKeyFeedbackLabFragment : SettingsPreferenceFragment() {
 
         visualCat.addPreference(
             SeekBarPreference(requireContext()).apply {
+                setTitle(R.string.aurora_keymapper_corner_dp)
+                min = 4
+                max = 48
+                value = config.visual.cornerRadiusDp.roundToInt()
+                showSeekBarValue = true
+                setOnPreferenceChangeListener { _, v ->
+                    config.visual.cornerRadiusDp = (v as Int).toFloat()
+                    saveAndPreview()
+                    true
+                }
+            }
+        )
+
+        visualCat.addPreference(
+            ListPreference(requireContext()).apply {
+                setTitle(R.string.aurora_keymapper_color_preset)
+                entries = arrayOf(
+                    "Obsidian Dark",
+                    "Frost White",
+                    "Aurora Blue",
+                    "Violet Prism",
+                    "Emerald Glow",
+                    "Amber Warm",
+                )
+                entryValues = arrayOf(
+                    "#CC0D0F14",
+                    "#D9F5F7FA",
+                    "#CC4DA6FF",
+                    "#CC9E7BFF",
+                    "#CC3DDC84",
+                    "#CCFFB74D",
+                )
+                value = config.visual.colorHex
+                summary = "%s"
+                setOnPreferenceChangeListener { _, v ->
+                    config.visual.colorHex = v as String
+                    saveAndPreview()
+                    true
+                }
+            }
+        )
+
+        visualCat.addPreference(
+            SeekBarPreference(requireContext()).apply {
+                setTitle(R.string.aurora_keymapper_alpha)
+                min = 10
+                max = 100
+                value = (config.visual.alpha * 100f).roundToInt()
+                showSeekBarValue = true
+                setOnPreferenceChangeListener { _, v ->
+                    config.visual.alpha = (v as Int) / 100f
+                    saveAndPreview()
+                    true
+                }
+            }
+        )
+
+        visualCat.addPreference(
+            SeekBarPreference(requireContext()).apply {
+                setTitle(R.string.aurora_keymapper_stiffness)
+                min = 120
+                max = 1400
+                value = config.visual.stiffness.roundToInt().coerceIn(120, 1400)
+                showSeekBarValue = true
+                setOnPreferenceChangeListener { _, v ->
+                    config.visual.stiffness = (v as Int).toFloat()
+                    saveAndPreview()
+                    true
+                }
+            }
+        )
+
+        visualCat.addPreference(
+            SeekBarPreference(requireContext()).apply {
                 setTitle(R.string.aurora_keymapper_damping)
                 min = 35
                 max = 100
@@ -191,6 +265,21 @@ class AuroraKeyFeedbackLabFragment : SettingsPreferenceFragment() {
                 showSeekBarValue = true
                 setOnPreferenceChangeListener { _, v ->
                     config.visual.dampingRatio = (v as Int) / 100f
+                    saveAndPreview()
+                    true
+                }
+            }
+        )
+
+        visualCat.addPreference(
+            SeekBarPreference(requireContext()).apply {
+                setTitle(R.string.aurora_keymapper_prism_refraction)
+                min = 0
+                max = 100
+                value = (config.visual.prismRefraction * 100f).roundToInt()
+                showSeekBarValue = true
+                setOnPreferenceChangeListener { _, v ->
+                    config.visual.prismRefraction = (v as Int) / 100f
                     saveAndPreview()
                     true
                 }
@@ -263,6 +352,12 @@ class AuroraKeyFeedbackLabFragment : SettingsPreferenceFragment() {
                 }
             }
         )
+    }
+
+    private fun syncCalibrationControls() {
+        val pos = config.visual.positions[selectedKeyCode] ?: AuroraKeyMapperConfig.KeyPosition()
+        sidePref?.value = pos.side
+        yPosPref?.value = (pos.yFraction * 100f).roundToInt().coerceIn(5, 95)
     }
 
     private fun saveAndPreview() {

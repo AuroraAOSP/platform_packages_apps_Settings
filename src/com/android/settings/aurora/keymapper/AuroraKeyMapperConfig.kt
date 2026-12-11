@@ -31,6 +31,7 @@ object AuroraKeyMapperConfig {
     const val SETTING_RECORDING = "aurora_keymap_recording"
     const val ACTION_KEY_RECORDED = "org.auroraaosp.action.KEY_RECORDED"
     const val ACTION_FEEDBACK_PREVIEW = "org.auroraaosp.action.KEY_FEEDBACK_PREVIEW"
+    const val ACTION_TEST_RULE = "org.auroraaosp.action.KEY_TEST_RULE"
 
     data class ActionStep(
         var type: String = "qs_tile",
@@ -59,6 +60,7 @@ object AuroraKeyMapperConfig {
         var doubleTapMs: Long = 300L,
         var repeatOnHold: Boolean = false,
         var repeatIntervalMs: Long = 180L,
+        var comboWindowMs: Long = 140L,
         var sequenceWindowMs: Long = 500L,
         var consume: Boolean = true,
         var screenMode: String = "any", // any | on | off
@@ -169,6 +171,7 @@ object AuroraKeyMapperConfig {
                 put("doubleTapMs", r.doubleTapMs)
                 put("repeatOnHold", r.repeatOnHold)
                 put("repeatIntervalMs", r.repeatIntervalMs)
+                put("comboWindowMs", r.comboWindowMs)
                 put("sequenceWindowMs", r.sequenceWindowMs)
                 put("consume", r.consume)
                 put("conditions", JSONObject().apply {
@@ -297,6 +300,7 @@ object AuroraKeyMapperConfig {
                             doubleTapMs = o.optLong("doubleTapMs", 300L),
                             repeatOnHold = o.optBoolean("repeatOnHold", false),
                             repeatIntervalMs = o.optLong("repeatIntervalMs", 180L),
+                            comboWindowMs = o.optLong("comboWindowMs", 140L),
                             sequenceWindowMs = o.optLong("sequenceWindowMs", 500L),
                             consume = o.optBoolean("consume", true),
                             screenMode = cond?.optString("screen", "any") ?: "any",

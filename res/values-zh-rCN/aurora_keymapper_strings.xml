@@ -18,10 +18,11 @@
     <string name="aurora_keymapper_export_ok">按键配置已导出</string>
     <string name="aurora_keymapper_import_ok">按键配置已导入</string>
     <string name="aurora_keymapper_import_invalid">无效的按键配置 JSON 文件</string>
+    <string name="aurora_keymapper_test_fired">已触发规则试跑</string>
     <string name="aurora_keymapper_record_title">正在录制物理按键…</string>
     <string name="aurora_keymapper_record_prompt">请按下单个或多个实体键，完成后点击确定。</string>
     <string name="aurora_keymapper_pick_gesture">选择触发手势</string>
-    <string name="aurora_keymapper_pick_condition">选择生效条件</string>
+    <string name="aurora_keymapper_pick_condition">配置生效条件</string>
     <string name="aurora_keymapper_pick_action">选择绑定动作</string>
     <string name="aurora_keymapper_pick_qs_tile">选择快捷设置（QS）磁贴</string>
     <string name="aurora_keymapper_pick_app">选择应用或应用内快捷方式</string>
@@ -35,7 +36,12 @@
     <string name="aurora_keymapper_calibrate_y">Y 轴物理高度 (%)</string>
     <string name="aurora_keymapper_depth_dp">形变凹陷深度 (dp)</string>
     <string name="aurora_keymapper_length_dp">边缘反馈长度 (dp)</string>
+    <string name="aurora_keymapper_corner_dp">圆角弧度 (dp)</string>
+    <string name="aurora_keymapper_color_preset">颜色与色调</string>
+    <string name="aurora_keymapper_alpha">不透明度 (%)</string>
+    <string name="aurora_keymapper_stiffness">弹出速度（刚度）</string>
     <string name="aurora_keymapper_damping">回弹阻尼系数 (%)</string>
+    <string name="aurora_keymapper_prism_refraction">Prism 液态玻璃折射强度 (%)</string>
     <string name="aurora_keymapper_lab_haptics_cat">分阶段线性马达震感</string>
     <string name="aurora_keymapper_haptics_enabled">启用自定义按键震感</string>
     <string name="aurora_keymapper_test_preview">立即试看并试震</string>
