@@ -19,12 +19,14 @@ package com.android.settings.aurora.keymapper
 import android.content.Context
 import android.provider.Settings
 import android.view.KeyEvent
+import com.android.settings.R
 import java.util.UUID
 import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * Shared Settings persistence model and JSON import/export codec for `Settings.Secure.aurora_keymap`.
+ * Shared Settings persistence model, JSON import/export codec, and localized label helpers
+ * for `Settings.Secure.aurora_keymap`.
  */
 object AuroraKeyMapperConfig {
     const val SETTING_KEY = "aurora_keymap"
@@ -339,5 +341,154 @@ object AuroraKeyMapperConfig {
         return keys.joinToString(sep) {
             KeyEvent.keyCodeToString(it).removePrefix("KEYCODE_")
         }
+    }
+
+    fun formatKeyName(context: Context, keyCode: Int): String = when (keyCode) {
+        KeyEvent.KEYCODE_VOLUME_UP -> context.getString(R.string.aurora_keymapper_key_vol_up)
+        KeyEvent.KEYCODE_VOLUME_DOWN -> context.getString(R.string.aurora_keymapper_key_vol_down)
+        KeyEvent.KEYCODE_POWER -> context.getString(R.string.aurora_keymapper_key_power)
+        KeyEvent.KEYCODE_CAMERA -> context.getString(R.string.aurora_keymapper_key_camera)
+        else -> KeyEvent.keyCodeToString(keyCode).removePrefix("KEYCODE_")
+    }
+
+    fun formatKeysLocalized(context: Context, keys: List<Int>, gesture: String): String {
+        if (keys.isEmpty()) return context.getString(R.string.aurora_keymapper_record_empty)
+        val sep = if (gesture == "sequence") " → " else " + "
+        return keys.joinToString(sep) { formatKeyName(context, it) }
+    }
+
+    fun formatGesture(context: Context, gesture: String): String = when (gesture) {
+        "short" -> context.getString(R.string.aurora_keymapper_gesture_short)
+        "long" -> context.getString(R.string.aurora_keymapper_gesture_long)
+        "double" -> context.getString(R.string.aurora_keymapper_gesture_double)
+        "triple" -> context.getString(R.string.aurora_keymapper_gesture_triple)
+        "chord" -> context.getString(R.string.aurora_keymapper_gesture_chord)
+        "sequence" -> context.getString(R.string.aurora_keymapper_gesture_sequence)
+        else -> gesture
+    }
+
+    fun formatScreenMode(context: Context, mode: String): String = when (mode) {
+        "on" -> context.getString(R.string.aurora_keymapper_screen_on)
+        "off" -> context.getString(R.string.aurora_keymapper_screen_off)
+        else -> context.getString(R.string.aurora_keymapper_screen_any)
+    }
+
+    fun formatMediaMode(context: Context, mode: String): String = when (mode) {
+        "playing" -> context.getString(R.string.aurora_keymapper_media_playing)
+        "not_playing" -> context.getString(R.string.aurora_keymapper_media_not_playing)
+        else -> context.getString(R.string.aurora_keymapper_media_any)
+    }
+
+    fun formatCallMode(context: Context, mode: String): String = when (mode) {
+        "allow" -> context.getString(R.string.aurora_keymapper_call_allow)
+        "block" -> context.getString(R.string.aurora_keymapper_call_block)
+        else -> context.getString(R.string.aurora_keymapper_call_any)
+    }
+
+    fun formatPkgMode(context: Context, mode: String): String = when (mode) {
+        "include" -> context.getString(R.string.aurora_keymapper_pkg_include)
+        "exclude" -> context.getString(R.string.aurora_keymapper_pkg_exclude)
+        else -> context.getString(R.string.aurora_keymapper_pkg_any)
+    }
+
+    fun formatWaveform(context: Context, waveform: String): String = when (waveform) {
+        "" -> context.getString(R.string.aurora_keymapper_wave_inherit)
+        "click" -> context.getString(R.string.aurora_keymapper_wave_click)
+        "heavy_click" -> context.getString(R.string.aurora_keymapper_wave_heavy_click)
+        "double_tick" -> context.getString(R.string.aurora_keymapper_wave_double_tick)
+        "soft_damp" -> context.getString(R.string.aurora_keymapper_wave_soft_damp)
+        "tick" -> context.getString(R.string.aurora_keymapper_wave_tick)
+        "none" -> context.getString(R.string.aurora_keymapper_wave_none)
+        else -> waveform
+    }
+
+    fun formatActionStep(context: Context, step: ActionStep): String = when (step.type) {
+        "qs_tile" -> when (step.arg) {
+            "flashlight" -> context.getString(R.string.aurora_keymapper_qs_flashlight)
+            "wifi" -> context.getString(R.string.aurora_keymapper_qs_wifi)
+            "bt" -> context.getString(R.string.aurora_keymapper_qs_bt)
+            "cell" -> context.getString(R.string.aurora_keymapper_qs_cell)
+            "hotspot" -> context.getString(R.string.aurora_keymapper_qs_hotspot)
+            "night" -> context.getString(R.string.aurora_keymapper_qs_night)
+            "dark" -> context.getString(R.string.aurora_keymapper_qs_dark)
+            "rotation" -> context.getString(R.string.aurora_keymapper_qs_rotation)
+            "nfc" -> context.getString(R.string.aurora_keymapper_qs_nfc)
+            "airplane" -> context.getString(R.string.aurora_keymapper_qs_airplane)
+            "dnd" -> context.getString(R.string.aurora_keymapper_qs_dnd)
+            else -> step.arg
+        }
+        "ringer_cycle" -> context.getString(R.string.aurora_keymapper_media_ringer_cycle)
+        "ringer_normal" -> context.getString(R.string.aurora_keymapper_media_ringer_normal)
+        "ringer_vibrate" -> context.getString(R.string.aurora_keymapper_media_ringer_vibrate)
+        "ringer_silent" -> context.getString(R.string.aurora_keymapper_media_ringer_silent)
+        "media_play" -> context.getString(R.string.aurora_keymapper_media_play)
+        "media_next" -> context.getString(R.string.aurora_keymapper_media_next)
+        "media_prev" -> context.getString(R.string.aurora_keymapper_media_prev)
+        "media_mute" -> context.getString(R.string.aurora_keymapper_media_mute)
+        "volume_up" -> context.getString(R.string.aurora_keymapper_media_vol_up)
+        "volume_down" -> context.getString(R.string.aurora_keymapper_media_vol_down)
+        "brightness_up" -> context.getString(R.string.aurora_keymapper_media_bright_up)
+        "brightness_down" -> context.getString(R.string.aurora_keymapper_media_bright_down)
+        "screenshot" -> context.getString(R.string.aurora_keymapper_sys_screenshot)
+        "screenshot_partial" -> context.getString(R.string.aurora_keymapper_sys_screenshot_partial)
+        "lock_screen" -> context.getString(R.string.aurora_keymapper_sys_lock)
+        "power_menu" -> context.getString(R.string.aurora_keymapper_sys_power_menu)
+        "back" -> context.getString(R.string.aurora_keymapper_sys_back)
+        "home" -> context.getString(R.string.aurora_keymapper_sys_home)
+        "recents" -> context.getString(R.string.aurora_keymapper_sys_recents)
+        "last_app" -> context.getString(R.string.aurora_keymapper_sys_last_app)
+        "expand_notifications" -> context.getString(R.string.aurora_keymapper_sys_notif)
+        "expand_qs" -> context.getString(R.string.aurora_keymapper_sys_qs)
+        "split_screen" -> context.getString(R.string.aurora_keymapper_sys_split)
+        "freeform" -> context.getString(R.string.aurora_keymapper_sys_freeform)
+        "assistant" -> when (step.arg) {
+            "" -> context.getString(R.string.aurora_keymapper_assist_default)
+            "com.google.android.apps.bard" -> context.getString(R.string.aurora_keymapper_assist_gemini)
+            "com.openai.chatgpt" -> context.getString(R.string.aurora_keymapper_assist_chatgpt)
+            "com.larus.nova" -> context.getString(R.string.aurora_keymapper_assist_doubao)
+            else -> step.arg
+        }
+        "launch" -> resolveAppLabel(context, step.arg)
+        "shortcut" -> {
+            val parts = step.arg.split("|", limit = 2)
+            if (parts.size == 2) "${resolveAppLabel(context, parts[0])}: ${parts[1]}" else step.arg
+        }
+        "deep_link", "key", "broadcast", "intent", "shell" -> "${step.type}: ${step.arg}"
+        else -> if (step.arg.isEmpty()) step.type else "${step.type}: ${step.arg}"
+    }
+
+    fun formatRuleAutoTitle(context: Context, rule: Rule): String {
+        val keysLabel = formatKeysLocalized(context, rule.keys, rule.gesture)
+        val gestureLabel = formatGesture(context, rule.gesture)
+        return "$keysLabel（$gestureLabel）"
+    }
+
+    fun formatRuleConditions(context: Context, rule: Rule): String {
+        val tags = mutableListOf<String>()
+        if (rule.screenMode != "any") tags.add(formatScreenMode(context, rule.screenMode))
+        if (rule.mediaMode != "any") tags.add(formatMediaMode(context, rule.mediaMode))
+        if (rule.callMode != "any") tags.add(formatCallMode(context, rule.callMode))
+        if (rule.pkgMode != "any" && rule.packages.isNotEmpty()) {
+            tags.add("${formatPkgMode(context, rule.pkgMode)}(${rule.packages.size})")
+        }
+        if (rule.repeatOnHold) tags.add(context.getString(R.string.aurora_keymapper_tag_repeat))
+        if (!rule.consume) tags.add(context.getString(R.string.aurora_keymapper_tag_passthrough))
+        if (rule.customHapticWaveform.isNotEmpty()) {
+            tags.add(
+                context.getString(
+                    R.string.aurora_keymapper_tag_haptic,
+                    formatWaveform(context, rule.customHapticWaveform),
+                )
+            )
+        }
+        return tags.joinToString(" · ")
+    }
+
+    private fun resolveAppLabel(context: Context, pkg: String): String {
+        if (pkg.isEmpty()) return pkg
+        return runCatching {
+            val pm = context.packageManager
+            pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0)).toString()
+        }.getOrDefault(pkg)
     }
 }
