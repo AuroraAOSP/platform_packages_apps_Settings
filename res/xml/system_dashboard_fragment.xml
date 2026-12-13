@@ -49,15 +49,15 @@
             android:key="software_update_settings"
             android:title="@string/software_update_entry_title"
             settings:keywords="@string/keywords_system_update_settings"
-            settings:controller="com.google.android.settings.update.SoftwareUpdateController"/>
+            settings:controller="com.android.settings.update.SoftwareUpdateController"/>
 
         <Preference
             android:key="software_update_settings_v2"
             android:title="@string/software_update_entry_title"
             android:icon="@drawable/ic_system_update"
             settings:keywords="@string/keywords_system_update_settings"
-            settings:fragment="com.google.android.settings.update.SoftwareUpdateFragment"
-            settings:controller="com.google.android.settings.update.SoftwareUpdateController2"/>
+            settings:fragment="com.android.settings.update.SoftwareUpdateFragment"
+            settings:controller="com.android.settings.update.SoftwareUpdateController2"/>
 
     </PreferenceCategory>
 
@@ -196,6 +196,28 @@
         android:icon="@drawable/ic_settings_development"
         android:fragment="com.custom.settings.fragments.AuroraKsuGrantFragment"
         android:order="90" />
+
+    <!-- AuroraAOSP: keymapper v2 -->
+    <Preference
+        android:key="aurora_keymapper_settings"
+        android:title="@string/aurora_keymapper_title"
+        android:summary="@string/aurora_keymapper_summary"
+        android:icon="@drawable/ic_aurora_keymapper"
+        android:fragment="com.android.settings.aurora.keymapper.AuroraKeyMapperSettings"
+        android:order="88" />
+
+    <!-- AuroraAOSP: environment hide & spoof hub -->
+    <Preference
+        android:key="aurora_spoof_hub_settings"
+        android:title="@string/aurora_spoof_hub_title"
+        android:summary="@string/aurora_spoof_hub_summary"
+        android:icon="@drawable/ic_settings_security"
+        android:order="89">
+        <intent
+            android:action="org.auroraaosp.action.ENV_HIDE_SPOOF_HUB"
+            android:targetPackage="org.uwuaosp.settingsext"
+            android:targetClass="org.uwuaosp.settingsext.attestation.AuroraSpoofHubActivity" />
+    </Preference>
 
 <Preference
             android:key="reset_dashboard"
