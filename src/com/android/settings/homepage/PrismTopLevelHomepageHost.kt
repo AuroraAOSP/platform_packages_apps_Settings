@@ -1,11 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0
 package com.android.settings.homepage
 
-import android.graphics.drawable.Drawable
+import android.provider.Settings
+import android.text.format.Formatter
 import android.view.View
 import android.view.ViewGroup
-import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -15,20 +14,14 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
-import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
-import androidx.preference.Preference
-import androidx.preference.PreferenceCategory
-import androidx.preference.PreferenceGroup
-import androidx.preference.PreferenceScreen
 import com.android.settings.R
+import com.android.settingslib.spa.framework.theme.SettingsTheme
 import org.prismengine.core.BaselineMd3eArchetype
 import org.prismengine.core.CollectionRole
 import org.prismengine.core.CollectionTopology
@@ -46,12 +39,23 @@ import org.prismengine.runtime.PrismThemePublication
 import org.prismengine.runtime.archetype
 
 /**
- * Projects the live [TopLevelSettings] preference tree into a headless [PrismShell] whenever a
- * non-default topology `.prism` theme pack (e.g. Win10 Mobile) is active. When the default MD3E
- * baseline is active, this overlay stays [View.GONE] so the stock Settings homepage remains
- * untouched with zero overhead and full native icon fidelity.
+ * Unified Compose & PrismEngine host for the Settings homepage.
+ *
+ * - When a non-MD3E topology `.prism` theme pack (e.g. Win10 Mobile) or
+ *   `Settings.Secure.prism_settings_force_host=1` is active, projects the 4 FreeFlow sections
+ *   (Home / All Settings / Aurora / Device) into a multi-section headless [PrismShell] rendered
+ *   by [PrismHost].
+ * - When the default MD3E baseline is active and `aurora_settings_freeflow_enabled` is enabled
+ *   (default `1`), renders the native Jetpack Compose [AuroraFreeFlowHomepage] with its floating
+ *   bottom navigation bar, Hero Carousel, editable multi-size card grid, Aurora Hub, and Device
+ *   overview wrapped in [SettingsTheme] (inheriting live Prism theme tokens).
+ * - When `aurora_settings_freeflow_enabled` is `0` under the default MD3E baseline, this overlay
+ *   stays [View.GONE] so the stock XML [TopLevelSettings] homepage renders untouched.
  */
 object PrismTopLevelHomepageHost {
+
+    private const val SECURE_FREEFLOW_ENABLED = "aurora_settings_freeflow_enabled"
+    private const val SECURE_FORCE_HOST = "prism_settings_force_host"
 
     @JvmStatic
     fun attach(
@@ -78,9 +82,24 @@ object PrismTopLevelHomepageHost {
             )
         }
     }
+
+    internal fun isFreeFlowEnabled(activity: SettingsHomepageActivity): Boolean =
+        runCatching {
+            Settings.Secure.getInt(activity.contentResolver, SECURE_FREEFLOW_ENABLED, 1) != 0
+        }.getOrDefault(true)
+
+    internal fun isForcePrismHostEnabled(activity: SettingsHomepageActivity): Boolean =
+        runCatching {
+            Settings.Secure.getInt(activity.contentResolver, SECURE_FORCE_HOST, 0) != 0
+        }.getOrDefault(false)
 }
 
-private fun shouldTakeOverHomepage(archetype: PrismArchetype, packId: String?): Boolean {
+private fun shouldTakeOverHomepage(
+    archetype: PrismArchetype,
+    packId: String?,
+    forceHost: Boolean,
+): Boolean {
+    if (forceHost) return true
     if (archetype === BaselineMd3eArchetype) return false
     if (packId != null && packId != BaselineMd3eArchetype.ID) return true
     val recipe = archetype.recipe
@@ -102,12 +121,6 @@ private fun PrismTopLevelOverlay(
     val archetype = remember(snapshot, activity.packageName) {
         runCatching { snapshot.archetype(activity.packageName) }.getOrDefault(BaselineMd3eArchetype)
     }
-    val active = snapshot.pack != null && shouldTakeOverHomepage(archetype, snapshot.pack?.manifest?.id)
-
-    LaunchedEffect(active) {
-        composeView.visibility = if (active) View.VISIBLE else View.GONE
-    }
-    if (!active) return
 
     var refreshTick by remember { mutableIntStateOf(0) }
     DisposableEffect(activity) {
@@ -129,142 +142,223 @@ private fun PrismTopLevelOverlay(
         }
     }
 
+    val forceHost = remember(refreshTick) {
+        PrismTopLevelHomepageHost.isForcePrismHostEnabled(activity)
+    }
+    val freeFlowEnabled = remember(refreshTick) {
+        PrismTopLevelHomepageHost.isFreeFlowEnabled(activity)
+    }
+    val usePrismHost = (snapshot.pack != null || forceHost) &&
+        shouldTakeOverHomepage(archetype, snapshot.pack?.manifest?.id, forceHost)
+
     val fragment = mainFragmentProvider()
     val screen = fragment?.preferenceScreen
-    val collections = remember(screen, refreshTick) {
-        buildHomepageCollections(fragment, screen)
+    val groups = remember(screen, refreshTick) {
+        PrismPreferenceScreenBridge.snapshotGroups(screen)
     }
-    if (collections.isEmpty()) return
+    val overlayVisible = (usePrismHost || freeFlowEnabled) && groups.isNotEmpty() && fragment != null
 
-    var selectedSection by remember { mutableStateOf("settings-home") }
-    val searchAction = remember(activity) {
+    LaunchedEffect(overlayVisible) {
+        composeView.visibility = if (overlayVisible) View.VISIBLE else View.GONE
+    }
+    if (!overlayVisible || fragment == null) return
+
+    val triggerSearch = remember(activity) {
+        {
+            activity.findViewById<View?>(R.id.search_action_bar)?.performClick()
+            Unit
+        }
+    }
+
+    if (usePrismHost) {
+        val sections = remember(fragment, screen, groups, refreshTick) {
+            buildMultiSectionPrismHomepage(activity, fragment, screen, groups)
+        }
+        if (sections.isEmpty()) return
+
+        var selectedSection by remember { mutableStateOf(sections.first().id) }
+        val searchAction = remember(activity) {
+            PrismNode.Action(
+                label = NodeLabel(
+                    id = "search",
+                    title = activity.getString(R.string.search_settings),
+                    icon = "⌕",
+                ),
+                invoke = triggerSearch,
+            )
+        }
+        val shell = PrismShell(
+            title = activity.getString(R.string.settings_label),
+            sections = sections,
+            selectedSection = selectedSection,
+            onSelectSection = { selectedSection = it },
+            commands = listOf(searchAction),
+        )
+        PrismHost(shell = shell, archetype = archetype)
+    } else {
+        SettingsTheme {
+            AuroraFreeFlowHomepage(
+                groups = groups,
+                onTriggerItem = { item ->
+                    PrismPreferenceScreenBridge.triggerPreference(fragment, item.preference)
+                },
+                onSearchClick = triggerSearch,
+                refreshTick = refreshTick,
+            )
+        }
+    }
+}
+
+private fun buildMultiSectionPrismHomepage(
+    activity: SettingsHomepageActivity,
+    fragment: TopLevelSettings,
+    screen: androidx.preference.PreferenceScreen?,
+    groups: List<PrismPreferenceScreenBridge.CapturedPreferenceGroup>,
+): List<PrismSection> {
+    val allCollections = PrismPreferenceScreenBridge.buildCollections(fragment, screen)
+    if (allCollections.isEmpty()) return emptyList()
+
+    val allItems = groups.flatMap { it.items }
+    val itemsByKey = allItems.associateBy { it.key }
+    val gridSpecs = FreeFlowGridStore.load(activity)
+    val telemetry = readDeviceTelemetry(activity)
+
+    val quickNodes = gridSpecs.mapNotNull { spec ->
+        val item = itemsByKey[spec.key] ?: return@mapNotNull null
         PrismNode.Action(
             label = NodeLabel(
-                id = "search",
-                title = activity.getString(R.string.search_settings),
-                icon = "⌕",
+                id = "quick-${item.key}",
+                title = item.title,
+                subtitle = item.summary,
             ),
-            invoke = {
-                activity.findViewById<View?>(R.id.search_action_bar)?.performClick()
-            },
+            invoke = { PrismPreferenceScreenBridge.triggerPreference(fragment, item.preference) },
+            enabled = item.enabled,
+            iconContent = PrismPreferenceScreenBridge.preferenceIconSlot(item.preference),
         )
     }
-    val section = PrismSection(
-        id = "settings-home",
-        title = activity.getString(R.string.settings_label),
-        icon = "",
-        collections = collections,
+
+    val auroraKeys = listOf(
+        "top_level_aurora_settings",
+        "top_level_uwu_settings_ext",
+        "top_level_wallpaper",
+        "top_level_display",
     )
-    val shell = PrismShell(
-        title = activity.getString(R.string.settings_label),
-        sections = listOf(section),
-        selectedSection = selectedSection,
-        onSelectSection = { selectedSection = it },
-        commands = listOf(searchAction),
-    )
-    PrismHost(shell = shell, archetype = archetype)
-}
-
-@Composable
-private fun DrawableIcon(drawable: Drawable) {
-    Canvas(modifier = Modifier.fillMaxSize()) {
-        drawIntoCanvas { canvas ->
-            drawable.setBounds(0, 0, size.width.toInt().coerceAtLeast(1), size.height.toInt().coerceAtLeast(1))
-            drawable.draw(canvas.nativeCanvas)
-        }
-    }
-}
-
-private fun preferenceIconSlot(pref: Preference): (@Composable () -> Unit)? {
-    val drawable = pref.icon ?: return null
-    val copied = drawable.constantState?.newDrawable()?.mutate() ?: drawable
-    return { DrawableIcon(copied) }
-}
-
-private fun buildHomepageCollections(
-    fragment: TopLevelSettings?,
-    screen: PreferenceScreen?,
-): List<PrismCollection> {
-    if (fragment == null || screen == null) return emptyList()
-    val collections = mutableListOf<PrismCollection>()
-    val ungrouped = mutableListOf<PrismNode>()
-
-    fun flushUngrouped() {
-        if (ungrouped.isNotEmpty()) {
-            collections += PrismCollection(
-                id = "group-${collections.size}",
-                title = null,
-                nodes = ungrouped.toList(),
-                role = CollectionRole.PrimaryControls,
-            )
-            ungrouped.clear()
-        }
-    }
-
-    fun toNode(pref: Preference, index: Int): PrismNode? {
-        val title = pref.title?.toString()?.takeIf { it.isNotBlank() } ?: return null
-        val rawSummary = pref.summary?.toString()?.takeIf { it.isNotBlank() }
-        val summary = rawSummary?.takeUnless { it.equals(title, ignoreCase = true) }
-        val key = pref.key?.takeIf { it.isNotBlank() } ?: "pref-$index-$title"
-        return PrismNode.Action(
+    val auroraNodes = auroraKeys.mapNotNull { key ->
+        val item = itemsByKey[key] ?: return@mapNotNull null
+        PrismNode.Action(
             label = NodeLabel(
-                id = key,
-                title = title,
-                subtitle = summary,
+                id = "aurora-${item.key}",
+                title = item.title,
+                subtitle = item.summary,
             ),
-            invoke = { triggerPreference(fragment, pref) },
-            liveTile = null,
-            enabled = pref.isEnabled,
-            iconContent = preferenceIconSlot(pref),
+            invoke = { PrismPreferenceScreenBridge.triggerPreference(fragment, item.preference) },
+            enabled = item.enabled,
+            iconContent = PrismPreferenceScreenBridge.preferenceIconSlot(item.preference),
         )
     }
 
-    fun collectNodes(group: PreferenceGroup, out: MutableList<PrismNode>) {
-        for (i in 0 until group.preferenceCount) {
-            val pref = group.getPreference(i)
-            if (!pref.isVisible) continue
-            if (pref is PreferenceGroup) {
-                collectNodes(pref, out)
-                continue
-            }
-            toNode(pref, out.size)?.let { out += it }
-        }
-    }
-
-    for (i in 0 until screen.preferenceCount) {
-        val child = screen.getPreference(i)
-        if (!child.isVisible) continue
-        if (child is PreferenceCategory) {
-            flushUngrouped()
-            val nodes = mutableListOf<PrismNode>()
-            collectNodes(child, nodes)
-            if (nodes.isNotEmpty()) {
-                collections += PrismCollection(
-                    id = child.key?.takeIf { it.isNotBlank() } ?: "cat-${collections.size}",
-                    title = child.title?.toString()?.takeIf { it.isNotBlank() },
-                    nodes = nodes,
-                    role = CollectionRole.PrimaryControls,
+    val usedStr = Formatter.formatShortFileSize(activity, telemetry.usedBytes)
+    val totalStr = Formatter.formatShortFileSize(activity, telemetry.totalBytes)
+    val deviceNodes = buildList {
+        add(
+            PrismNode.Metric(
+                label = NodeLabel(
+                    id = "device-model",
+                    title = telemetry.model,
+                ),
+                value = activity.getString(
+                    R.string.aurora_ff_device_android_version,
+                    telemetry.androidVersion,
+                    telemetry.apiLevel,
+                ),
+            ),
+        )
+        add(
+            PrismNode.Metric(
+                label = NodeLabel(
+                    id = "device-storage",
+                    title = activity.getString(R.string.aurora_ff_device_storage_label),
+                ),
+                value = activity.getString(
+                    R.string.aurora_ff_device_storage_summary,
+                    usedStr,
+                    totalStr,
+                    telemetry.usedPercent,
+                ),
+            ),
+        )
+        listOf(
+            "top_level_about_device",
+            "top_level_system",
+            "top_level_battery",
+            "top_level_storage",
+        ).forEach { key ->
+            itemsByKey[key]?.let { item ->
+                add(
+                    PrismNode.Action(
+                        label = NodeLabel(
+                            id = "dev-${item.key}",
+                            title = item.title,
+                            subtitle = item.summary,
+                        ),
+                        invoke = { PrismPreferenceScreenBridge.triggerPreference(fragment, item.preference) },
+                        enabled = item.enabled,
+                        iconContent = PrismPreferenceScreenBridge.preferenceIconSlot(item.preference),
+                    ),
                 )
             }
-        } else if (child is PreferenceGroup) {
-            collectNodes(child, ungrouped)
-        } else {
-            toNode(child, ungrouped.size)?.let { ungrouped += it }
         }
     }
-    flushUngrouped()
-    return collections
-}
 
-private fun triggerPreference(fragment: TopLevelSettings, pref: Preference) {
-    val clickListener = pref.onPreferenceClickListener
-    if (clickListener != null && clickListener.onPreferenceClick(pref)) {
-        return
+    val sections = mutableListOf<PrismSection>()
+    if (quickNodes.isNotEmpty()) {
+        sections += PrismSection(
+            id = "settings-home",
+            title = activity.getString(R.string.aurora_ff_tab_home),
+            icon = "",
+            collections = listOf(
+                PrismCollection(
+                    id = "quick-grid",
+                    title = activity.getString(R.string.aurora_ff_quick_grid_title),
+                    nodes = quickNodes,
+                    role = CollectionRole.PrimaryControls,
+                ),
+            ),
+        )
     }
-    if (fragment.onPreferenceTreeClick(pref)) {
-        return
+    sections += PrismSection(
+        id = "settings-all",
+        title = activity.getString(R.string.aurora_ff_tab_all),
+        icon = "",
+        collections = allCollections,
+    )
+    if (auroraNodes.isNotEmpty()) {
+        sections += PrismSection(
+            id = "settings-aurora",
+            title = activity.getString(R.string.aurora_ff_tab_aurora),
+            icon = "",
+            collections = listOf(
+                PrismCollection(
+                    id = "aurora-hub",
+                    title = activity.getString(R.string.aurora_ff_hub_header_title),
+                    nodes = auroraNodes,
+                    role = CollectionRole.PrimaryControls,
+                ),
+            ),
+        )
     }
-    pref.intent?.let { intent ->
-        runCatching { fragment.requireContext().startActivity(intent) }
-    }
+    sections += PrismSection(
+        id = "settings-device",
+        title = activity.getString(R.string.aurora_ff_tab_device),
+        icon = "",
+        collections = listOf(
+            PrismCollection(
+                id = "device-overview",
+                title = telemetry.model,
+                nodes = deviceNodes,
+                role = CollectionRole.PrimaryControls,
+            ),
+        ),
+    )
+    return sections
 }
