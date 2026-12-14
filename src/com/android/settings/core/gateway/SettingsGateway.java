@@ -20,6 +20,11 @@ package com.android.settings.core.gateway;
 import com.custom.settings.fragments.AuroraKsuGrantFragment;
 import com.custom.settings.fragments.AuroraKsuManagerPickerSettings;
 
+// AuroraAOSP: keymapper v2 gateway
+import com.android.settings.aurora.keymapper.AuroraKeyMapperSettings;
+import com.android.settings.aurora.keymapper.AuroraKeyFeedbackLabFragment;
+import com.android.settings.aurora.keymapper.AuroraKeyRuleEditorFragment;
+
 
 import com.android.settings.DisplaySettings;
 import com.android.settings.IccLockSettings;
@@ -240,6 +245,9 @@ public class SettingsGateway {
     public static final String[] ENTRY_FRAGMENTS = {
             AuroraKsuManagerPickerSettings.class.getName(),
             AuroraKsuGrantFragment.class.getName(),
+            AuroraKeyMapperSettings.class.getName(),
+            AuroraKeyFeedbackLabFragment.class.getName(),
+            AuroraKeyRuleEditorFragment.class.getName(),
             AdvancedConnectedDeviceDashboardFragment.class.getName(),
             CreateShortcut.class.getName(),
             BluetoothPairingDetail.class.getName(),

@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Environment Hide & Spoof Hub entry in System Settings -->
+    <string name="aurora_spoof_hub_title">Environment Hide &amp; Spoofing</string>
+    <string name="aurora_spoof_hub_summary">Per-app Bionic hide, device spoofing, Keybox and PIF center</string>
+
+    <!-- Hardware Key Mapper hub -->
+    <string name="aurora_keymapper_title">Hardware Key Mapping</string>
+    <string name="aurora_keymapper_summary">Record any key, macros, edge deformation, and linear haptics</string>
+    <string name="aurora_keymapper_enable_title">Enable system key mapping</string>
+    <string name="aurora_keymapper_enable_summary">Zero-power interception in system_server (no Accessibility required)</string>
+    <string name="aurora_keymapper_add_rule_title">Create new key rule</string>
+    <string name="aurora_keymapper_add_rule_summary">Open dedicated rule editor to record keys, conditions, and macro actions</string>
+    <string name="aurora_keymapper_lab_title">Visual &amp; Haptics Tuning Lab</string>
+    <string name="aurora_keymapper_lab_summary">Edge Bulge, Prism Liquid Glass, Light Bar, calibration, and staged haptics</string>
+    <string name="aurora_keymapper_rules_category">Active Rules</string>
+    <string name="aurora_keymapper_empty_rules">No rules yet. Tap "Create new key rule" to create one.</string>
+    <string name="aurora_keymapper_backup_category">Backup &amp; Restore</string>
+    <string name="aurora_keymapper_export_title">Export configuration (JSON)</string>
+    <string name="aurora_keymapper_export_summary">Save all key rules, visual calibration, and haptics to a JSON file</string>
+    <string name="aurora_keymapper_import_title">Import configuration (JSON)</string>
+    <string name="aurora_keymapper_import_summary">Restore key rules and feedback settings from a JSON backup</string>
+    <string name="aurora_keymapper_export_ok">Keymap configuration exported</string>
+    <string name="aurora_keymapper_export_failed">Failed to export keymap configuration</string>
+    <string name="aurora_keymapper_import_ok">Keymap configuration imported</string>
+    <string name="aurora_keymapper_import_invalid">Invalid keymap JSON file</string>
+    <string name="aurora_keymapper_test_fired">Rule test triggered</string>
+    <string name="aurora_keymapper_rule_disabled_prefix">[Disabled] </string>
+    <string name="aurora_keymapper_record_title">Recording physical key…</string>
+    <string name="aurora_keymapper_record_prompt">Press one or more physical keys now (up to 3), then tap OK.</string>
+    <string name="aurora_keymapper_record_empty">No key recorded yet</string>
+    <string name="aurora_keymapper_pick_gesture">Select trigger gesture</string>
+    <string name="aurora_keymapper_pick_condition">Select conditions</string>
+    <string name="aurora_keymapper_pick_action">Select action category</string>
+    <string name="aurora_keymapper_pick_qs_tile">Select Quick Settings tile</string>
+    <string name="aurora_keymapper_pick_app">Select App or App Shortcut</string>
+
+    <!-- Dedicated Rule Editor page -->
+    <string name="aurora_keymapper_rule_editor_title_new">New Key Rule</string>
+    <string name="aurora_keymapper_rule_editor_title_edit">Edit Key Rule</string>
+    <string name="aurora_keymapper_cat_basic">Basic</string>
+    <string name="aurora_keymapper_cat_trigger">Key &amp; Trigger</string>
+    <string name="aurora_keymapper_cat_conditions">Conditions &amp; Scope</string>
+    <string name="aurora_keymapper_cat_actions">Macro Actions</string>
+    <string name="aurora_keymapper_cat_haptics_manage">Haptics &amp; Management</string>
+    <string name="aurora_keymapper_rule_enabled_title">Enable this rule</string>
+    <string name="aurora_keymapper_rule_enabled_summary">Turn this mapping rule on or off without deleting it</string>
+    <string name="aurora_keymapper_rule_label_title">Rule name</string>
+    <string name="aurora_keymapper_rule_label_auto">Auto (%1$s)</string>
+    <string name="aurora_keymapper_rule_label_hint">Optional custom name</string>
+    <string name="aurora_keymapper_rule_test_title">Test run rule now</string>
+    <string name="aurora_keymapper_rule_test_summary">Execute the configured macro sequence immediately</string>
+    <string name="aurora_keymapper_rule_keys_title">Physical key(s)</string>
+    <string name="aurora_keymapper_rule_keys_summary_hint">Tap to record 1–3 physical, Bluetooth, or keyboard keys</string>
+    <string name="aurora_keymapper_rule_gesture_title">Trigger gesture</string>
+    <string name="aurora_keymapper_rule_consume_title">Intercept original key</string>
+    <string name="aurora_keymapper_rule_consume_summary_on">Swallow original key event when matched</string>
+    <string name="aurora_keymapper_rule_consume_summary_off">Pass-through original key while also running custom action</string>
+    <string name="aurora_keymapper_rule_repeat_title">Repeat while holding</string>
+    <string name="aurora_keymapper_rule_repeat_summary">Repeatedly fire action while holding long-press</string>
+    <string name="aurora_keymapper_rule_timing_title">Timing &amp; sensitivity</string>
+    <string name="aurora_keymapper_rule_timing_summary">Long %1$dms · Double %2$dms · Repeat %3$dms</string>
+    <string name="aurora_keymapper_timing_long_ms">Long-press threshold (ms, 150–3000)</string>
+    <string name="aurora_keymapper_timing_double_ms">Double/Triple tap window (ms, 120–1000)</string>
+    <string name="aurora_keymapper_timing_combo_ms">Chord combo window (ms, 50–1000)</string>
+    <string name="aurora_keymapper_timing_seq_ms">Sequence window (ms, 150–2000)</string>
+    <string name="aurora_keymapper_timing_repeat_ms">Repeat interval (ms, 50–2000)</string>
+    <string name="aurora_keymapper_cond_screen_title">Screen state</string>
+    <string name="aurora_keymapper_cond_media_title">Media playback</string>
+    <string name="aurora_keymapper_cond_call_title">In-call state</string>
+    <string name="aurora_keymapper_cond_pkg_mode_title">Foreground app filter</string>
+    <string name="aurora_keymapper_cond_pkg_list_title">Selected apps</string>
+    <string name="aurora_keymapper_cond_pkg_list_empty">No apps selected (tap to choose)</string>
+    <string name="aurora_keymapper_cond_pkg_list_count">%1$d app(s) selected</string>
+    <string name="aurora_keymapper_select_apps_title">Select apps (%1$s)</string>
+    <string name="aurora_keymapper_action_add_title">Add action step</string>
+    <string name="aurora_keymapper_action_add_summary">Append another action to run sequentially in this macro</string>
+    <string name="aurora_keymapper_action_step_title">Step %1$d · %2$s</string>
+    <string name="aurora_keymapper_action_step_delay">Delay +%1$dms</string>
+    <string name="aurora_keymapper_action_step_no_delay">Immediate</string>
+    <string name="aurora_keymapper_action_step_dialog_title">Step %1$d: %2$s</string>
+    <string name="aurora_keymapper_action_replace">Replace action</string>
+    <string name="aurora_keymapper_action_set_delay">Set delay before step (now: %1$dms)</string>
+    <string name="aurora_keymapper_action_delay_prompt">Delay before step (ms, 0–10000)</string>
+    <string name="aurora_keymapper_action_move_up">Move up</string>
+    <string name="aurora_keymapper_action_move_down">Move down</string>
+    <string name="aurora_keymapper_action_remove">Remove step</string>
+    <string name="aurora_keymapper_action_min_one">A rule must keep at least one action step</string>
+    <string name="aurora_keymapper_rule_haptic_title">Per-rule trigger haptic</string>
+    <string name="aurora_keymapper_rule_save_title">Save and add rule</string>
+    <string name="aurora_keymapper_rule_save_summary">Persist this rule and activate it immediately</string>
+    <string name="aurora_keymapper_rule_saved_toast">Key rule saved</string>
+    <string name="aurora_keymapper_rule_need_key_toast">Please record at least one physical key first</string>
+    <string name="aurora_keymapper_rule_need_action_toast">Please add at least one action step first</string>
+    <string name="aurora_keymapper_rule_discard_title">Discard draft</string>
+    <string name="aurora_keymapper_rule_delete_title">Delete this rule</string>
+    <string name="aurora_keymapper_rule_delete_summary">Permanently remove this key mapping rule</string>
+    <string name="aurora_keymapper_rule_delete_confirm_title">Delete rule?</string>
+    <string name="aurora_keymapper_rule_delete_confirm_msg">Remove "%1$s"? This cannot be undone.</string>
+    <string name="aurora_keymapper_rule_deleted_toast">Key rule deleted</string>
+
+    <!-- Localized enum labels -->
+    <string name="aurora_keymapper_gesture_short">Short press</string>
+    <string name="aurora_keymapper_gesture_long">Long press</string>
+    <string name="aurora_keymapper_gesture_double">Double press</string>
+    <string name="aurora_keymapper_gesture_triple">Triple press</string>
+    <string name="aurora_keymapper_gesture_chord">Simultaneous chord</string>
+    <string name="aurora_keymapper_gesture_sequence">Sequential combo</string>
+
+    <string name="aurora_keymapper_screen_any">Any screen state</string>
+    <string name="aurora_keymapper_screen_on">Screen on only</string>
+    <string name="aurora_keymapper_screen_off">Screen off only</string>
+
+    <string name="aurora_keymapper_media_any">Any media state</string>
+    <string name="aurora_keymapper_media_playing">Only when media is playing</string>
+    <string name="aurora_keymapper_media_not_playing">Only when no media is playing</string>
+
+    <string name="aurora_keymapper_call_any">Any call state</string>
+    <string name="aurora_keymapper_call_allow">Only during a call</string>
+    <string name="aurora_keymapper_call_block">Disable during a call</string>
+
+    <string name="aurora_keymapper_pkg_any">All apps (no filter)</string>
+    <string name="aurora_keymapper_pkg_include">Only in selected apps</string>
+    <string name="aurora_keymapper_pkg_exclude">Exclude selected apps</string>
+
+    <string name="aurora_keymapper_tag_repeat">Repeat</string>
+    <string name="aurora_keymapper_tag_passthrough">Pass-through</string>
+    <string name="aurora_keymapper_tag_haptic">Haptic: %1$s</string>
+
+    <!-- Action categories & items -->
+    <string name="aurora_keymapper_act_cat_qs">Quick Settings Tile (System / 3rd-party)</string>
+    <string name="aurora_keymapper_act_cat_app">App, App Shortcut &amp; Deep Link</string>
+    <string name="aurora_keymapper_act_cat_assistant">AI &amp; Voice Assistant</string>
+    <string name="aurora_keymapper_act_cat_media">Media, Volume, Brightness &amp; Alert Slider</string>
+    <string name="aurora_keymapper_act_cat_system">System Interactions &amp; Navigation</string>
+    <string name="aurora_keymapper_act_cat_geek">Geek &amp; Automation (Key / Broadcast / Intent / Shell)</string>
+
+    <string name="aurora_keymapper_qs_flashlight">Flashlight</string>
+    <string name="aurora_keymapper_qs_wifi">Wi-Fi</string>
+    <string name="aurora_keymapper_qs_bt">Bluetooth</string>
+    <string name="aurora_keymapper_qs_cell">Mobile Data</string>
+    <string name="aurora_keymapper_qs_hotspot">Hotspot</string>
+    <string name="aurora_keymapper_qs_night">Night Light</string>
+    <string name="aurora_keymapper_qs_dark">Dark Theme</string>
+    <string name="aurora_keymapper_qs_rotation">Auto-Rotate</string>
+    <string name="aurora_keymapper_qs_nfc">NFC</string>
+    <string name="aurora_keymapper_qs_airplane">Airplane Mode</string>
+    <string name="aurora_keymapper_qs_dnd">Do Not Disturb</string>
+
+    <string name="aurora_keymapper_app_deep_link_item">Custom Deep Link URI (e.g. alipays://…)</string>
+    <string name="aurora_keymapper_app_deep_link_prompt">Deep Link URI</string>
+    <string name="aurora_keymapper_assist_default">System Default Voice Assistant</string>
+    <string name="aurora_keymapper_assist_gemini">Google Gemini</string>
+    <string name="aurora_keymapper_assist_chatgpt">ChatGPT</string>
+    <string name="aurora_keymapper_assist_doubao">Doubao</string>
+    <string name="aurora_keymapper_assist_custom">Custom AI Assistant package…</string>
+    <string name="aurora_keymapper_assist_custom_prompt">Assistant package name</string>
+
+    <string name="aurora_keymapper_media_ringer_cycle">3-State Alert Slider (Ring / Vibrate / Silent)</string>
+    <string name="aurora_keymapper_media_ringer_normal">Set Ring Mode</string>
+    <string name="aurora_keymapper_media_ringer_vibrate">Set Vibrate Mode</string>
+    <string name="aurora_keymapper_media_ringer_silent">Set Silent Mode</string>
+    <string name="aurora_keymapper_media_play">Media: Play / Pause</string>
+    <string name="aurora_keymapper_media_next">Media: Next Track</string>
+    <string name="aurora_keymapper_media_prev">Media: Previous Track</string>
+    <string name="aurora_keymapper_media_mute">Media: Toggle Mute</string>
+    <string name="aurora_keymapper_media_vol_up">Volume Up</string>
+    <string name="aurora_keymapper_media_vol_down">Volume Down</string>
+    <string name="aurora_keymapper_media_bright_up">Brightness Up (+8%)</string>
+    <string name="aurora_keymapper_media_bright_down">Brightness Down (-8%)</string>
+
+    <string name="aurora_keymapper_sys_screenshot">Screenshot (Full)</string>
+    <string name="aurora_keymapper_sys_screenshot_partial">Screenshot (Partial / Region)</string>
+    <string name="aurora_keymapper_sys_lock">Lock Screen</string>
+    <string name="aurora_keymapper_sys_power_menu">Power Menu</string>
+    <string name="aurora_keymapper_sys_back">Back</string>
+    <string name="aurora_keymapper_sys_home">Home</string>
+    <string name="aurora_keymapper_sys_recents">Recents / Overview</string>
+    <string name="aurora_keymapper_sys_last_app">Switch to Last App</string>
+    <string name="aurora_keymapper_sys_notif">Expand Notifications</string>
+    <string name="aurora_keymapper_sys_qs">Expand Quick Settings</string>
+    <string name="aurora_keymapper_sys_split">Toggle Split Screen</string>
+    <string name="aurora_keymapper_sys_freeform">Open Top App in Freeform Window</string>
+
+    <string name="aurora_keymapper_geek_key">Simulate KeyCode (e.g. 24, 66)</string>
+    <string name="aurora_keymapper_geek_key_prompt">Android KeyCode integer</string>
+    <string name="aurora_keymapper_geek_broadcast">Send Broadcast Action</string>
+    <string name="aurora_keymapper_geek_broadcast_prompt">Broadcast Action</string>
+    <string name="aurora_keymapper_geek_intent">Launch Intent URI</string>
+    <string name="aurora_keymapper_geek_intent_prompt">Intent URI</string>
+    <string name="aurora_keymapper_geek_shell">Run Shell Command</string>
+    <string name="aurora_keymapper_geek_shell_prompt">Shell Command</string>
+
+    <!-- Visual & Haptics Lab -->
+    <string name="aurora_keymapper_lab_visual_cat">Screen Edge Deformation</string>
+    <string name="aurora_keymapper_visual_enabled">Enable edge press visual feedback</string>
+    <string name="aurora_keymapper_visual_style">Visual style</string>
+    <string name="aurora_keymapper_visual_trigger_mode">Show feedback on</string>
+    <string name="aurora_keymapper_calibrate_key">Calibrate physical key</string>
+    <string name="aurora_keymapper_calibrate_side">Physical edge side</string>
+    <string name="aurora_keymapper_calibrate_y">Vertical position (%)</string>
+    <string name="aurora_keymapper_calibrate_y_val">Vertical position: %1$d%%</string>
+    <string name="aurora_keymapper_depth_dp">Bulge depth (dp)</string>
+    <string name="aurora_keymapper_depth_dp_val">Bulge depth: %1$d dp</string>
+    <string name="aurora_keymapper_length_dp">Bulge length (dp)</string>
+    <string name="aurora_keymapper_length_dp_val">Bulge length: %1$d dp</string>
+    <string name="aurora_keymapper_corner_dp">Corner radius (dp)</string>
+    <string name="aurora_keymapper_corner_dp_val">Corner radius: %1$d dp</string>
+    <string name="aurora_keymapper_color_preset">Color tint</string>
+    <string name="aurora_keymapper_alpha">Opacity (%)</string>
+    <string name="aurora_keymapper_alpha_val">Opacity: %1$d%%</string>
+    <string name="aurora_keymapper_stiffness">Popup speed / stiffness</string>
+    <string name="aurora_keymapper_stiffness_val">Popup speed / stiffness: %1$d</string>
+    <string name="aurora_keymapper_damping">Spring damping (%)</string>
+    <string name="aurora_keymapper_damping_val">Spring damping: %1$d%%</string>
+    <string name="aurora_keymapper_prism_refraction">Prism glass refraction (%)</string>
+    <string name="aurora_keymapper_prism_refraction_val">Prism glass refraction: %1$d%%</string>
+    <string name="aurora_keymapper_lab_haptics_cat">Staged Linear Haptics</string>
+    <string name="aurora_keymapper_haptics_enabled">Enable custom key haptics</string>
+    <string name="aurora_keymapper_test_preview">Test live visual &amp; haptic preview</string>
+
+    <string name="aurora_keymapper_style_bulge">Edge Bulge (iOS)</string>
+    <string name="aurora_keymapper_style_prism">Prism Liquid Glass</string>
+    <string name="aurora_keymapper_style_lightbar">Light Bar</string>
+
+    <string name="aurora_keymapper_trigger_mapped_only">Mapped keys only</string>
+    <string name="aurora_keymapper_trigger_all">All physical keys</string>
+    <string name="aurora_keymapper_trigger_off">Off</string>
+
+    <string name="aurora_keymapper_key_vol_up">Volume Up</string>
+    <string name="aurora_keymapper_key_vol_down">Volume Down</string>
+    <string name="aurora_keymapper_key_power">Power</string>
+    <string name="aurora_keymapper_key_camera">Camera</string>
+    <string name="aurora_keymapper_side_right">Right edge</string>
+    <string name="aurora_keymapper_side_left">Left edge</string>
+
+    <string name="aurora_keymapper_color_obsidian">Obsidian Dark</string>
+    <string name="aurora_keymapper_color_frost">Frost White</string>
+    <string name="aurora_keymapper_color_aurora">Aurora Blue</string>
+    <string name="aurora_keymapper_color_violet">Violet Prism</string>
+    <string name="aurora_keymapper_color_emerald">Emerald Glow</string>
+    <string name="aurora_keymapper_color_amber">Amber Warm</string>
+
+    <string name="aurora_keymapper_wave_inherit">Inherit Global</string>
+    <string name="aurora_keymapper_wave_click">Mechanical Click</string>
+    <string name="aurora_keymapper_wave_heavy_click">Heavy Click</string>
+    <string name="aurora_keymapper_wave_double_tick">Double Tick</string>
+    <string name="aurora_keymapper_wave_soft_damp">Soft Damp</string>
+    <string name="aurora_keymapper_wave_tick">Subtle Tick</string>
+    <string name="aurora_keymapper_wave_none">Off</string>
+
+    <string name="aurora_keymapper_stage_down">Press Down</string>
+    <string name="aurora_keymapper_stage_up">Release Up</string>
+    <string name="aurora_keymapper_stage_trigger">Gesture Trigger</string>
+    <string name="aurora_keymapper_stage_waveform_title">%1$s — Waveform</string>
+    <string name="aurora_keymapper_stage_intensity_title">%1$s — Intensity: %2$d%%</string>
+
+    <!-- Alert Slider QS Tile -->
+    <string name="aurora_alert_slider_tile_label">Alert Slider</string>
+    <string name="aurora_alert_slider_ring">Ring</string>
+    <string name="aurora_alert_slider_vibrate">Vibrate</string>
+    <string name="aurora_alert_slider_silent">Silent</string>
+</resources>

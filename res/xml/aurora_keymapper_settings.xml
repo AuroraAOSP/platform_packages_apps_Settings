@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/aurora_keymapper_title">
+
+    <SwitchPreferenceCompat
+        android:key="aurora_keymapper_enabled"
+        android:title="@string/aurora_keymapper_enable_title"
+        android:summary="@string/aurora_keymapper_enable_summary"
+        android:defaultValue="true" />
+
+    <Preference
+        android:key="aurora_keymapper_add_rule"
+        android:title="@string/aurora_keymapper_add_rule_title"
+        android:summary="@string/aurora_keymapper_add_rule_summary"
+        android:icon="@drawable/ic_aurora_keymapper" />
+
+    <Preference
+        android:key="aurora_keymapper_feedback_lab"
+        android:title="@string/aurora_keymapper_lab_title"
+        android:summary="@string/aurora_keymapper_lab_summary" />
+
+    <PreferenceCategory
+        android:key="aurora_keymapper_rules_category"
+        android:title="@string/aurora_keymapper_rules_category" />
+
+    <PreferenceCategory
+        android:title="@string/aurora_keymapper_backup_category">
+
+        <Preference
+            android:key="aurora_keymapper_export_json"
+            android:title="@string/aurora_keymapper_export_title"
+            android:summary="@string/aurora_keymapper_export_summary" />
+
+        <Preference
+            android:key="aurora_keymapper_import_json"
+            android:title="@string/aurora_keymapper_import_title"
+            android:summary="@string/aurora_keymapper_import_summary" />
+    </PreferenceCategory>
+</PreferenceScreen>
