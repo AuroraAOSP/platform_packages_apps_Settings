@@ -296,13 +296,6 @@
             android:persistent="false"
             settings:controller="com.android.settings.aurora.AuroraTogglePreferenceController" />
 
-        <SwitchPreferenceCompat
-            android:key="aurora_qs_glass"
-            android:title="@string/aurora_qs_glass_title"
-            android:summary="@string/aurora_qs_glass_summary"
-            android:persistent="false"
-            settings:controller="com.android.settings.aurora.AuroraTogglePreferenceController" />
-
         <!-- Double tap to sleep -->
         <com.android.settings.custom.preference.SecureSettingSwitchPreference
             android:key="double_tap_to_sleep"

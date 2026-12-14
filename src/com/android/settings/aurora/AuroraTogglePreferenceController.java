@@ -21,7 +21,6 @@ public class AuroraTogglePreferenceController extends TogglePreferenceController
     static final String CLOCK_SECONDS = "clock_seconds";
     static final String HIDE_ACTIVITY = "aurora_hide_network_activity";
     static final String NFC_SOUNDS = "aurora_nfc_sounds_enabled";
-    static final String QS_GLASS = "aurora_qs_glass";
 
     public AuroraTogglePreferenceController(Context context, String key) {
         super(context, key);
@@ -31,7 +30,6 @@ public class AuroraTogglePreferenceController extends TogglePreferenceController
             case CLOCK_SECONDS:
             case HIDE_ACTIVITY:
             case NFC_SOUNDS:
-            case QS_GLASS:
                 break;
             default:
                 throw new IllegalArgumentException("Unknown Aurora toggle: " + key);
@@ -58,9 +56,6 @@ public class AuroraTogglePreferenceController extends TogglePreferenceController
             case NFC_SOUNDS:
                 return mContext.getPackageManager().hasSystemFeature(PackageManager.FEATURE_NFC)
                         ? AVAILABLE : UNSUPPORTED_ON_DEVICE;
-            case QS_GLASS:
-                return android.view.CrossWindowBlurListeners.CROSS_WINDOW_BLUR_SUPPORTED
-                        && ActivityManager.isHighEndGfx() ? AVAILABLE : UNSUPPORTED_ON_DEVICE;
             default:
                 return AVAILABLE;
         }

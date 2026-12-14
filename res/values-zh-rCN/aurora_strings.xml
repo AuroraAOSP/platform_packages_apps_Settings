@@ -12,8 +12,6 @@
     <string name="aurora_hide_network_activity_summary">隐藏状态栏中的 WLAN 和移动数据流量箭头</string>
     <string name="aurora_nfc_sounds_title">NFC 提示音</string>
     <string name="aurora_nfc_sounds_summary">读取 NFC 标签成功或失败时播放提示音。不影响其他应用自行播放的声音。</string>
-    <string name="aurora_qs_glass_title">快捷设置液态玻璃</string>
-    <string name="aurora_qs_glass_summary">在快捷设置面板的边缘折射后方画面</string>
     <string name="aurora_volume_up_hold_title">长按音量加</string>
     <string name="aurora_volume_down_hold_title">长按音量减</string>
     <string name="aurora_volume_hold_haptic_title">执行动作后振动</string>
