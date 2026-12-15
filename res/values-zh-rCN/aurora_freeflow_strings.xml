@@ -19,6 +19,8 @@
     <string name="aurora_ff_add_card_title">添加快捷设置卡片</string>
     <string name="aurora_ff_all_cards_added">所有一级设置入口均已添加到主页网格。</string>
     <string name="aurora_ff_edit_banner">点击尺寸切换大小，使用箭头排序，或点击 × 移除。</string>
+    <string name="aurora_ff_empty_grid_title">暂未固定快捷卡片</string>
+    <string name="aurora_ff_empty_grid_subtitle">点击下方按钮添加常用设置入口，或一键恢复默认布局。</string>
 
     <!-- Card sizes -->
     <string name="aurora_ff_size_small">紧凑</string>
