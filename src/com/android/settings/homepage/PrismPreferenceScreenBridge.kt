@@ -1,13 +1,28 @@
 // SPDX-License-Identifier: Apache-2.0
 package com.android.settings.homepage
 
+import android.graphics.drawable.AdaptiveIconDrawable
 import android.graphics.drawable.Drawable
+import android.graphics.drawable.LayerDrawable
+import android.view.View
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
 import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceFragmentCompat
@@ -46,25 +61,123 @@ object PrismPreferenceScreenBridge {
         val items: List<CapturedPreferenceItem>,
     )
 
+    /**
+     * Returns true when [drawable] already carries its own circular/adaptive backdrop
+     * (e.g. Android 17 Expressive `<layer-list>` homepage icons with `AdaptiveIconShapeDrawable`
+     * + inset foreground, or `AdaptiveIconDrawable` / `AdaptiveIcon`).
+     */
+    fun isSelfBadgedDrawable(drawable: Drawable): Boolean {
+        if (drawable is AdaptiveIconDrawable) return true
+        if (drawable is LayerDrawable && drawable.numberOfLayers >= 2) return true
+        return false
+    }
+
+    /**
+     * Draws an Android [Drawable] centered and aspect-fit inside the Canvas bounds.
+     *
+     * Crucial for [LayerDrawable] icons (such as Expressive `ic_homepage_*.xml`) whose foreground
+     * layer declares fixed pixel `android:start` / `android:top` insets relative to the drawable's
+     * intrinsic size: laying out at `(0, 0, intrinsicWidth, intrinsicHeight)` and scaling via the
+     * Canvas matrix scales the internal insets proportionally, preventing foreground misalignment.
+     */
     @Composable
     fun DrawableIcon(drawable: Drawable, modifier: Modifier = Modifier) {
+        val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
         Canvas(modifier = modifier.fillMaxSize()) {
+            val w = size.width
+            val h = size.height
+            if (w <= 0f || h <= 0f) return@Canvas
             drawIntoCanvas { canvas ->
-                drawable.setBounds(
-                    0,
-                    0,
-                    size.width.toInt().coerceAtLeast(1),
-                    size.height.toInt().coerceAtLeast(1),
-                )
-                drawable.draw(canvas.nativeCanvas)
+                val native = canvas.nativeCanvas
+                drawable.layoutDirection = if (rtl) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR
+                val iw = drawable.intrinsicWidth
+                val ih = drawable.intrinsicHeight
+                if (iw > 0 && ih > 0) {
+                    val scale = minOf(w / iw.toFloat(), h / ih.toFloat())
+                    val dx = (w - iw * scale) * 0.5f
+                    val dy = (h - ih * scale) * 0.5f
+                    drawable.setBounds(0, 0, iw, ih)
+                    native.save()
+                    native.translate(dx, dy)
+                    native.scale(scale, scale)
+                    drawable.draw(native)
+                    native.restore()
+                } else {
+                    drawable.setBounds(
+                        0,
+                        0,
+                        w.toInt().coerceAtLeast(1),
+                        h.toInt().coerceAtLeast(1),
+                    )
+                    drawable.draw(native)
+                }
             }
         }
     }
 
-    fun preferenceIconSlot(pref: Preference): (@Composable () -> Unit)? {
+    /**
+     * Renders a Settings preference icon at full Expressive size ([sizeDp], default `40dp`).
+     *
+     * - Self-badged icons (`LayerDrawable` / `AdaptiveIconDrawable`) draw full-bleed at [sizeDp]
+     *   with no redundant outer circle or extra padding, matching stock Expressive Settings.
+     * - Plain monochrome/vector icons receive a themed circular badge of [sizeDp] with the glyph
+     *   centered cleanly inside.
+     */
+    @Composable
+    fun PreferenceBadgeIcon(
+        drawable: Drawable?,
+        sizeDp: Int = 40,
+        modifier: Modifier = Modifier,
+    ) {
+        if (drawable != null && isSelfBadgedDrawable(drawable)) {
+            Box(
+                modifier = modifier.size(sizeDp.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                DrawableIcon(drawable, Modifier.fillMaxSize())
+            }
+            return
+        }
+        Surface(
+            shape = CircleShape,
+            color = MaterialTheme.colorScheme.secondaryContainer,
+            modifier = modifier.size(sizeDp.dp),
+        ) {
+            Box(contentAlignment = Alignment.Center) {
+                if (drawable != null) {
+                    DrawableIcon(
+                        drawable = drawable,
+                        modifier = Modifier.size((sizeDp * 0.56f).dp),
+                    )
+                } else {
+                    Icon(
+                        imageVector = Icons.Outlined.Settings,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                        modifier = Modifier.size((sizeDp * 0.52f).dp),
+                    )
+                }
+            }
+        }
+    }
+
+    fun clonePreferenceDrawable(pref: Preference): Drawable? {
         val drawable = pref.icon ?: return null
-        val copied = drawable.constantState?.newDrawable()?.mutate() ?: drawable
-        return { DrawableIcon(copied) }
+        val cs = drawable.constantState
+        return if (cs != null) {
+            runCatching {
+                cs.newDrawable(pref.context.resources, pref.context.theme).mutate()
+            }.getOrElse {
+                cs.newDrawable().mutate()
+            }
+        } else {
+            drawable
+        }
+    }
+
+    fun preferenceIconSlot(pref: Preference, sizeDp: Int = 40): (@Composable () -> Unit)? {
+        val copied = clonePreferenceDrawable(pref) ?: return null
+        return { PreferenceBadgeIcon(drawable = copied, sizeDp = sizeDp) }
     }
 
     fun snapshotGroups(screen: PreferenceScreen?): List<CapturedPreferenceGroup> {
