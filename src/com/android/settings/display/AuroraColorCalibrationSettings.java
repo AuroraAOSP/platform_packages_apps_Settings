@@ -571,6 +571,7 @@ public class AuroraColorCalibrationSettings extends DashboardFragment {
         actionRow.addView(compareBtn, new LinearLayout.LayoutParams(0, (int) (40 * dp), 1f));
         root.addView(actionRow);
 
+        final boolean[] applied = { false };
         final AlertDialog dialog = new AlertDialog.Builder(requireContext())
                 .setTitle(R.string.aurora_calib_wizard_title)
                 .setView(root)
@@ -579,6 +580,7 @@ public class AuroraColorCalibrationSettings extends DashboardFragment {
                             requireContext(), savedCurveBefore);
                 })
                 .setPositiveButton(R.string.aurora_calib_wizard_fit_apply, (d, w) -> {
+                    applied[0] = true;
                     final AuroraDisplayOpticsHelper.BrightnessCurve fitted =
                             AuroraDisplayOpticsHelper.fitScientificBrightnessCurve(samples);
                     AuroraDisplayOpticsHelper.saveBrightnessSamples(requireContext(), samples);
@@ -711,6 +713,10 @@ public class AuroraColorCalibrationSettings extends DashboardFragment {
             autoComparing[0] = false;
             wizHandler.removeCallbacks(compareTick);
             AuroraDisplayOpticsHelper.setCompareBypass(requireContext(), 0);
+            if (!applied[0] && isAdded()) {
+                AuroraDisplayOpticsHelper.saveBrightnessCurve(
+                        requireContext(), savedCurveBefore);
+            }
         });
 
         dialog.show();
