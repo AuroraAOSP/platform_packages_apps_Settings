@@ -333,15 +333,35 @@ internal object AuroraSettingsDomains {
                             stringResource(R.string.aurora_pc_clock_preset_dynamic),
                             stringResource(R.string.aurora_pc_clock_preset_bold),
                         )
+                        val activeClockBadge = if (!syncState.dynamicClockEnabled) {
+                            stringResource(R.string.aurora_pc_state_off)
+                        } else {
+                            when (syncState.dynamicClockPreset) {
+                                "minimal" -> stringResource(R.string.aurora_pc_clock_preset_minimal)
+                                "bold" -> stringResource(R.string.aurora_pc_clock_preset_bold)
+                                "editorial" -> stringResource(R.string.aurora_pc_clock_preset_editorial)
+                                "vertical" -> stringResource(R.string.aurora_pc_clock_preset_vertical)
+                                else -> stringResource(R.string.aurora_pc_clock_preset_dynamic)
+                            }
+                        }
                         val baseSubtitle = stringResource(R.string.aurora_pc_clock_subtitle)
-                        val liveDetail = buildList {
-                            if (syncState.activeLockscreenWidgetCount > 0) {
-                                add("${syncState.activeLockscreenWidgetCount} 小组件")
+                        val widgetsText = if (syncState.activeLockscreenWidgetCount > 0) {
+                            stringResource(
+                                R.string.aurora_pc_ls_widgets_badge,
+                                syncState.activeLockscreenWidgetCount,
+                            )
+                        } else null
+                        val edgeLightText = if (syncState.lsEdgeLightEnabled) {
+                            stringResource(R.string.aurora_pc_ls_edge_light_badge)
+                        } else null
+                        val signatureText = if (syncState.hasVisibleSignature) {
+                            val snippet = syncState.lsSignatureText.replace('\n', ' ').let { s ->
+                                if (s.length > 14) "${s.take(14)}…" else s
                             }
-                            if (syncState.lsEdgeLightEnabled) {
-                                add("边缘光效")
-                            }
-                        }.joinToString(" · ")
+                            stringResource(R.string.aurora_pc_ls_signature_badge, snippet)
+                        } else null
+                        val liveDetail = listOfNotNull(widgetsText, edgeLightText, signatureText)
+                            .joinToString(" · ")
                         val effectiveSubtitle = if (liveDetail.isNotEmpty()) {
                             "$baseSubtitle · $liveDetail"
                         } else {
@@ -350,11 +370,7 @@ internal object AuroraSettingsDomains {
                         PrismProgressiveCard(
                             title = stringResource(R.string.aurora_pc_clock_title),
                             subtitle = effectiveSubtitle,
-                            summaryBadge = if (syncState.dynamicClockEnabled) {
-                                presets.getOrNull(syncState.dynamicClockPresetIndex)
-                            } else {
-                                stringResource(R.string.aurora_pc_state_off)
-                            },
+                            summaryBadge = activeClockBadge,
                             iconToken = "ⓘ",
                             checked = syncState.dynamicClockEnabled,
                             onCheckedChange = { AuroraSettingsSyncStore.setDynamicClockEnabled(context, it) },

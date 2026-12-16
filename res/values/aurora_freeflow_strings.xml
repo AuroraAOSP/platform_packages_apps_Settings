@@ -71,6 +71,11 @@
     <string name="aurora_pc_clock_preset_minimal">Minimal</string>
     <string name="aurora_pc_clock_preset_dynamic">Dynamic</string>
     <string name="aurora_pc_clock_preset_bold">Bold</string>
+    <string name="aurora_pc_clock_preset_editorial">Editorial</string>
+    <string name="aurora_pc_clock_preset_vertical">Vertical</string>
+    <string name="aurora_pc_ls_widgets_badge">%1$d widgets</string>
+    <string name="aurora_pc_ls_edge_light_badge">Edge light</string>
+    <string name="aurora_pc_ls_signature_badge">“%1$s”</string>
 
     <string name="aurora_pc_statusbar_title">Status Bar Style</string>
     <string name="aurora_pc_statusbar_subtitle">Height, layout &amp; system icon theme</string>

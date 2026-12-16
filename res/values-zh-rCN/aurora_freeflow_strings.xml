@@ -71,6 +71,11 @@
     <string name="aurora_pc_clock_preset_minimal">极简</string>
     <string name="aurora_pc_clock_preset_dynamic">灵动</string>
     <string name="aurora_pc_clock_preset_bold">大字</string>
+    <string name="aurora_pc_clock_preset_editorial">杂志衬线</string>
+    <string name="aurora_pc_clock_preset_vertical">双行竖排</string>
+    <string name="aurora_pc_ls_widgets_badge">%1$d 小组件</string>
+    <string name="aurora_pc_ls_edge_light_badge">边缘光效</string>
+    <string name="aurora_pc_ls_signature_badge">「%1$s」</string>
 
     <string name="aurora_pc_statusbar_title">状态栏风格</string>
     <string name="aurora_pc_statusbar_subtitle">状态栏高度、布局与系统图标主题</string>

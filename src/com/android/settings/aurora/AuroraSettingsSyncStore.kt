@@ -111,25 +111,30 @@ object AuroraSettingsSyncStore {
         val lockscreen: AuroraLockscreenContract.Config = AuroraLockscreenContract.Config(),
     ) {
         val prismThemePresetIndex: Int
-            get() = PRISM_THEME_PRESETS.indexOf(prismThemePreset).coerceAtLeast(0)
+            get() = PRISM_THEME_PRESETS.indexOf(prismThemePreset).let { if (it >= 0) it else 0 }
 
         val liquidGlassPresetIndex: Int
-            get() = LIQUID_GLASS_PRESETS.indexOf(liquidGlassPreset).coerceAtLeast(1)
+            get() = LIQUID_GLASS_PRESETS.indexOf(liquidGlassPreset).let { if (it >= 0) it else 1 }
 
+        /**
+         * Returns `-1` when an advanced Studio-only clock style (`editorial`, `vertical`) is
+         * active so none of the 3 outer quick chips falsely highlights while the badge shows the
+         * true active style.
+         */
         val dynamicClockPresetIndex: Int
-            get() = DYNAMIC_CLOCK_PRESETS.indexOf(dynamicClockPreset).coerceAtLeast(1)
+            get() = DYNAMIC_CLOCK_PRESETS.indexOf(dynamicClockPreset)
 
         val statusBarStyleIndex: Int
-            get() = STATUSBAR_STYLE_PRESETS.indexOf(statusBarStylePreset).coerceAtLeast(0)
+            get() = STATUSBAR_STYLE_PRESETS.indexOf(statusBarStylePreset).let { if (it >= 0) it else 0 }
 
         val keyMapperVisualStyleIndex: Int
-            get() = KEYMAPPER_STYLE_PRESETS.indexOf(keyMapperVisualStyle).coerceAtLeast(0)
+            get() = KEYMAPPER_STYLE_PRESETS.indexOf(keyMapperVisualStyle).let { if (it >= 0) it else 0 }
 
         val envHideModeIndex: Int
-            get() = ENV_HIDE_MODES.indexOf(envHideMode).coerceAtLeast(0)
+            get() = ENV_HIDE_MODES.indexOf(envHideMode).let { if (it >= 0) it else 0 }
 
         val externalDisplayModeIndex: Int
-            get() = EXTERNAL_DISPLAY_MODES.indexOf(externalDisplayMode).coerceAtLeast(1)
+            get() = EXTERNAL_DISPLAY_MODES.indexOf(externalDisplayMode).let { if (it >= 0) it else 1 }
 
         val lsLongPressEdit: Boolean get() = lockscreen.longPressEdit
         val lsWidgetsEnabled: Boolean get() = lockscreen.widgetsEnabled
@@ -141,6 +146,12 @@ object AuroraSettingsSyncStore {
         val lsEdgeLightStyle: String get() = lockscreen.edgeLightStyle
         val lsEdgeLightColorMode: String get() = lockscreen.edgeLightColorMode
         val lsEdgeLightCustomColor: Int get() = lockscreen.edgeLightCustomColor
+        val lsSignatureEnabled: Boolean get() = lockscreen.signatureEnabled
+        val lsSignatureText: String get() = lockscreen.effectiveSignatureText
+        val lsSignatureStyle: String get() = lockscreen.signatureStyle
+        val lsSignaturePosition: String get() = lockscreen.signaturePosition
+        val lsSignatureShowAod: Boolean get() = lockscreen.signatureShowAod
+        val hasVisibleSignature: Boolean get() = lockscreen.hasVisibleSignature
         val activeLockscreenWidgetCount: Int
             get() = if (lockscreen.widgetsEnabled) lockscreen.widgetSlots.count { it != "none" } else 0
     }
@@ -226,9 +237,14 @@ object AuroraSettingsSyncStore {
         return state
     }
 
+    private fun refreshSharedFlow(context: Context) {
+        sharedStateFlow?.value = read(context.applicationContext)
+    }
+
     fun setPrismThemeEnabled(context: Context, enabled: Boolean) {
         writeBool(context, KEY_PRISM_THEME_ENABLED, enabled)
         broadcastPrismThemePreset(context, read(context).prismThemePreset, enabled)
+        refreshSharedFlow(context)
     }
 
     fun setPrismThemePresetIndex(context: Context, index: Int) {
@@ -236,36 +252,43 @@ object AuroraSettingsSyncStore {
         writeString(context, KEY_PRISM_THEME_PRESET, preset)
         writeBool(context, KEY_PRISM_THEME_ENABLED, true)
         broadcastPrismThemePreset(context, preset, true)
+        refreshSharedFlow(context)
     }
 
     fun setLiquidGlassEnabled(context: Context, enabled: Boolean) {
         writeBool(context, KEY_LIQUID_GLASS_ENABLED, enabled)
+        refreshSharedFlow(context)
     }
 
     fun setLiquidGlassPresetIndex(context: Context, index: Int) {
         val preset = LIQUID_GLASS_PRESETS.getOrElse(index) { "standard" }
         writeString(context, KEY_LIQUID_GLASS_PRESET, preset)
         writeBool(context, KEY_LIQUID_GLASS_ENABLED, true)
+        refreshSharedFlow(context)
     }
 
     fun setDynamicClockEnabled(context: Context, enabled: Boolean) {
         writeBool(context, KEY_DYNAMIC_CLOCK_ENABLED, enabled)
+        refreshSharedFlow(context)
     }
 
     fun setDynamicClockPresetIndex(context: Context, index: Int) {
         val preset = DYNAMIC_CLOCK_PRESETS.getOrElse(index) { "dynamic" }
         writeString(context, KEY_DYNAMIC_CLOCK_PRESET, preset)
         writeBool(context, KEY_DYNAMIC_CLOCK_ENABLED, true)
+        refreshSharedFlow(context)
     }
 
     // ---- Lockscreen Personalization Setters (aurora_ls_*) ----
 
     fun setLockscreenLongPressEdit(context: Context, enabled: Boolean) {
         AuroraLockscreenContract.writeBool(context, AuroraLockscreenContract.KEY_LONG_PRESS_EDIT, enabled)
+        refreshSharedFlow(context)
     }
 
     fun setLockscreenWidgetsEnabled(context: Context, enabled: Boolean) {
         AuroraLockscreenContract.writeBool(context, AuroraLockscreenContract.KEY_WIDGETS_ENABLED, enabled)
+        refreshSharedFlow(context)
     }
 
     fun setLockscreenWidgetsSlots(context: Context, slots: List<String>) {
@@ -274,44 +297,83 @@ object AuroraSettingsSyncStore {
             AuroraLockscreenContract.KEY_WIDGETS_SLOTS,
             AuroraLockscreenContract.serializeSlots(slots),
         )
+        refreshSharedFlow(context)
     }
 
     fun setLockscreenWidgetsStyle(context: Context, style: String) {
         AuroraLockscreenContract.writeString(context, AuroraLockscreenContract.KEY_WIDGETS_STYLE, style)
+        refreshSharedFlow(context)
     }
 
     fun setLockscreenShortcutLeft(context: Context, actionId: String) {
         AuroraLockscreenContract.writeString(context, AuroraLockscreenContract.KEY_SHORTCUT_LEFT, actionId)
+        refreshSharedFlow(context)
     }
 
     fun setLockscreenShortcutRight(context: Context, actionId: String) {
         AuroraLockscreenContract.writeString(context, AuroraLockscreenContract.KEY_SHORTCUT_RIGHT, actionId)
+        refreshSharedFlow(context)
     }
 
     fun setLockscreenEdgeLightEnabled(context: Context, enabled: Boolean) {
         AuroraLockscreenContract.writeBool(context, AuroraLockscreenContract.KEY_EDGE_LIGHT_ENABLED, enabled)
+        refreshSharedFlow(context)
     }
 
     fun setLockscreenEdgeLightStyle(context: Context, style: String) {
         AuroraLockscreenContract.writeString(context, AuroraLockscreenContract.KEY_EDGE_LIGHT_STYLE, style)
+        refreshSharedFlow(context)
     }
 
     fun setLockscreenEdgeLightColorMode(context: Context, mode: String) {
         AuroraLockscreenContract.writeString(context, AuroraLockscreenContract.KEY_EDGE_LIGHT_COLOR_MODE, mode)
+        refreshSharedFlow(context)
     }
 
     fun setLockscreenEdgeLightCustomColor(context: Context, argb: Int) {
         AuroraLockscreenContract.writeInt(context, AuroraLockscreenContract.KEY_EDGE_LIGHT_CUSTOM_COLOR, argb)
+        refreshSharedFlow(context)
+    }
+
+    fun setLockscreenSignatureEnabled(context: Context, enabled: Boolean) {
+        AuroraLockscreenContract.writeBool(context, AuroraLockscreenContract.KEY_SIGNATURE_ENABLED, enabled)
+        refreshSharedFlow(context)
+    }
+
+    fun setLockscreenSignatureText(context: Context, text: String) {
+        val sanitized = AuroraLockscreenContract.sanitizeSignature(text)
+        AuroraLockscreenContract.writeString(context, AuroraLockscreenContract.KEY_SIGNATURE_TEXT, sanitized)
+        if (sanitized.isNotEmpty()) {
+            AuroraLockscreenContract.writeBool(context, AuroraLockscreenContract.KEY_SIGNATURE_ENABLED, true)
+        }
+        refreshSharedFlow(context)
+    }
+
+    fun setLockscreenSignatureStyle(context: Context, style: String) {
+        AuroraLockscreenContract.writeString(context, AuroraLockscreenContract.KEY_SIGNATURE_STYLE, style)
+        refreshSharedFlow(context)
+    }
+
+    fun setLockscreenSignaturePosition(context: Context, position: String) {
+        AuroraLockscreenContract.writeString(context, AuroraLockscreenContract.KEY_SIGNATURE_POSITION, position)
+        refreshSharedFlow(context)
+    }
+
+    fun setLockscreenSignatureShowAod(context: Context, showAod: Boolean) {
+        AuroraLockscreenContract.writeBool(context, AuroraLockscreenContract.KEY_SIGNATURE_SHOW_AOD, showAod)
+        refreshSharedFlow(context)
     }
 
     fun setStatusBarCustomEnabled(context: Context, enabled: Boolean) {
         writeBool(context, KEY_STATUSBAR_STYLE_ENABLED, enabled)
+        refreshSharedFlow(context)
     }
 
     fun setStatusBarStyleIndex(context: Context, index: Int) {
         val preset = STATUSBAR_STYLE_PRESETS.getOrElse(index) { "stock" }
         writeString(context, KEY_STATUSBAR_STYLE_PRESET, preset)
         writeBool(context, KEY_STATUSBAR_STYLE_ENABLED, true)
+        refreshSharedFlow(context)
     }
 
     fun setKeyMapperEnabled(context: Context, enabled: Boolean) {
@@ -320,6 +382,7 @@ object AuroraSettingsSyncStore {
             cfg.enabled = enabled
             AuroraKeyMapperConfig.save(context, cfg)
         }
+        refreshSharedFlow(context)
     }
 
     fun setKeyMapperVisualStyleIndex(context: Context, index: Int) {
@@ -330,26 +393,31 @@ object AuroraSettingsSyncStore {
             cfg.visual.style = style
             AuroraKeyMapperConfig.save(context, cfg)
         }
+        refreshSharedFlow(context)
     }
 
     fun setEnvHideEnabled(context: Context, enabled: Boolean) {
         writeBool(context, KEY_ENV_HIDE_ENABLED, enabled)
+        refreshSharedFlow(context)
     }
 
     fun setEnvHideModeIndex(context: Context, index: Int) {
         val mode = ENV_HIDE_MODES.getOrElse(index) { "standard" }
         writeString(context, KEY_ENV_HIDE_MODE, mode)
         writeBool(context, KEY_ENV_HIDE_ENABLED, true)
+        refreshSharedFlow(context)
     }
 
     fun setExternalDisplayDesktopEnabled(context: Context, enabled: Boolean) {
         writeBool(context, KEY_EXTERNAL_DISPLAY_DESKTOP_ENABLED, enabled)
+        refreshSharedFlow(context)
     }
 
     fun setExternalDisplayModeIndex(context: Context, index: Int) {
         val mode = EXTERNAL_DISPLAY_MODES.getOrElse(index) { "extend" }
         writeString(context, KEY_EXTERNAL_DISPLAY_MODE, mode)
         writeBool(context, KEY_EXTERNAL_DISPLAY_DESKTOP_ENABLED, mode == "desktop")
+        refreshSharedFlow(context)
     }
 
     // ---- Advanced Page Launchers ----
