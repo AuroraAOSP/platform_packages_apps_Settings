@@ -42,6 +42,60 @@
     <string name="aurora_ff_view_all_settings">Browse all settings</string>
     <string name="aurora_ff_other_settings">General</string>
 
+    <!-- 6 Settings Information Architecture Domains -->
+    <string name="aurora_domain_connectivity">Connectivity &amp; Devices</string>
+    <string name="aurora_domain_appearance">Appearance &amp; Prism</string>
+    <string name="aurora_domain_display_interaction">Display &amp; Interaction</string>
+    <string name="aurora_domain_apps_notifications">Apps &amp; Notifications</string>
+    <string name="aurora_domain_privacy_env">Privacy, Security &amp; Environment</string>
+    <string name="aurora_domain_system_device">System &amp; Device</string>
+
+    <!-- Progressive Control Cards (Outer simple layer + tap for advanced) -->
+    <string name="aurora_pc_deck_title">Quick Controls</string>
+    <string name="aurora_pc_state_off">Off</string>
+
+    <string name="aurora_pc_prism_title">Prism Theme</string>
+    <string name="aurora_pc_prism_subtitle">Tap to open Prism Studio &amp; theme packs</string>
+    <string name="aurora_pc_prism_preset_md3e">Expressive</string>
+    <string name="aurora_pc_prism_preset_glass">Liquid Glass</string>
+    <string name="aurora_pc_prism_preset_metro">Metro</string>
+
+    <string name="aurora_pc_glass_title">Liquid Glass</string>
+    <string name="aurora_pc_glass_subtitle">Refraction &amp; blur intensity across panels</string>
+    <string name="aurora_pc_glass_preset_soft">Soft</string>
+    <string name="aurora_pc_glass_preset_standard">Standard</string>
+    <string name="aurora_pc_glass_preset_clear">Clear</string>
+
+    <string name="aurora_pc_clock_title">Dynamic Clock</string>
+    <string name="aurora_pc_clock_subtitle">Lockscreen, AOD &amp; launcher clock style</string>
+    <string name="aurora_pc_clock_preset_minimal">Minimal</string>
+    <string name="aurora_pc_clock_preset_dynamic">Dynamic</string>
+    <string name="aurora_pc_clock_preset_bold">Bold</string>
+
+    <string name="aurora_pc_statusbar_title">Status Bar Style</string>
+    <string name="aurora_pc_statusbar_subtitle">Height, layout &amp; system icon theme</string>
+    <string name="aurora_pc_statusbar_preset_stock">Stock</string>
+    <string name="aurora_pc_statusbar_preset_smartisan">Smartisan</string>
+    <string name="aurora_pc_statusbar_preset_win10">Win10</string>
+
+    <string name="aurora_pc_keymapper_title">Hardware Key Mapping</string>
+    <string name="aurora_pc_keymapper_subtitle">%1$d active rules · Tap for macros &amp; haptics lab</string>
+    <string name="aurora_pc_keymapper_preset_bulge">Edge Bulge</string>
+    <string name="aurora_pc_keymapper_preset_prism">Prism Glass</string>
+    <string name="aurora_pc_keymapper_preset_lightbar">Light Bar</string>
+
+    <string name="aurora_pc_envhide_title">Environment Hide</string>
+    <string name="aurora_pc_envhide_subtitle">Per-app Bionic hide, spoofing &amp; Keybox</string>
+    <string name="aurora_pc_envhide_preset_standard">Standard</string>
+    <string name="aurora_pc_envhide_preset_strict">Strict</string>
+    <string name="aurora_pc_envhide_preset_allowlist">Allowlist</string>
+
+    <string name="aurora_pc_extdisp_title">External Display</string>
+    <string name="aurora_pc_extdisp_subtitle">Output mode &amp; desktop windowing</string>
+    <string name="aurora_pc_extdisp_preset_mirror">Mirror</string>
+    <string name="aurora_pc_extdisp_preset_extend">Extend</string>
+    <string name="aurora_pc_extdisp_preset_desktop">Desktop</string>
+
     <!-- Aurora Hub -->
     <string name="aurora_ff_hub_header_title">AuroraAOSP Suite</string>
     <string name="aurora_ff_hub_header_subtitle">Prism design engine, motion, and platform extensions</string>
