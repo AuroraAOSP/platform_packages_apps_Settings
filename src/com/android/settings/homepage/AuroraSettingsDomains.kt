@@ -162,8 +162,9 @@ internal object AuroraSettingsDomains {
 
     /**
      * Builds the unified 6-card progressive-disclosure control deck for the Aurora Hub tab
-     * (Prism Theme, Liquid Glass, Dynamic Clock, Status Bar Style, KeyMapper, Environment Hide),
-     * all bound to [AuroraSettingsSyncStore] so changes reflect instantaneously across domains.
+     * (Prism Theme, Liquid Glass, Dynamic Clock & Lockscreen Studio, Status Bar Style, KeyMapper,
+     * Environment Hide), all bound to [AuroraSettingsSyncStore] so changes reflect instantaneously
+     * across domains.
      */
     fun buildAuroraHubProgressiveCollection(
         context: Context,
@@ -221,8 +222,8 @@ internal object AuroraSettingsDomains {
     ): PrismNode.Custom? {
         // Cross-page multi-entry synchronized linkage:
         // - Connectivity: External Display
-        // - Appearance: Prism Theme, Liquid Glass, Dynamic Clock, Status Bar Style
-        // - Display & Interaction: Liquid Glass, Dynamic Clock, Status Bar Style, KeyMapper & Haptics, External Display
+        // - Appearance: Prism Theme, Liquid Glass, Dynamic Clock / Lockscreen Studio, Status Bar Style
+        // - Display & Interaction: Liquid Glass, Dynamic Clock / Lockscreen Studio, Status Bar Style, KeyMapper & Haptics, External Display
         // - Privacy & Environment: Environment Hide
         // - System & Device: KeyMapper, Environment Hide
         val kinds = when (domain) {
@@ -332,9 +333,23 @@ internal object AuroraSettingsDomains {
                             stringResource(R.string.aurora_pc_clock_preset_dynamic),
                             stringResource(R.string.aurora_pc_clock_preset_bold),
                         )
+                        val baseSubtitle = stringResource(R.string.aurora_pc_clock_subtitle)
+                        val liveDetail = buildList {
+                            if (syncState.activeLockscreenWidgetCount > 0) {
+                                add("${syncState.activeLockscreenWidgetCount} 小组件")
+                            }
+                            if (syncState.lsEdgeLightEnabled) {
+                                add("边缘光效")
+                            }
+                        }.joinToString(" · ")
+                        val effectiveSubtitle = if (liveDetail.isNotEmpty()) {
+                            "$baseSubtitle · $liveDetail"
+                        } else {
+                            baseSubtitle
+                        }
                         PrismProgressiveCard(
                             title = stringResource(R.string.aurora_pc_clock_title),
-                            subtitle = stringResource(R.string.aurora_pc_clock_subtitle),
+                            subtitle = effectiveSubtitle,
                             summaryBadge = if (syncState.dynamicClockEnabled) {
                                 presets.getOrNull(syncState.dynamicClockPresetIndex)
                             } else {
@@ -347,7 +362,7 @@ internal object AuroraSettingsDomains {
                             selectedPresetIndex = syncState.dynamicClockPresetIndex,
                             onSelectPreset = { AuroraSettingsSyncStore.setDynamicClockPresetIndex(context, it) },
                             onOpenAdvanced = {
-                                AuroraSettingsSyncStore.openDynamicClockAdvanced(context) {
+                                AuroraSettingsSyncStore.openLockscreenStudio(context) {
                                     triggerKey("top_level_wallpaper")
                                 }
                             },
