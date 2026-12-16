@@ -19,6 +19,8 @@
     <string name="aurora_ff_add_card_title">Add shortcut card</string>
     <string name="aurora_ff_all_cards_added">All top-level shortcuts are already on your grid.</string>
     <string name="aurora_ff_edit_banner">Tap size to resize, arrows to reorder, or × to remove.</string>
+    <string name="aurora_ff_empty_grid_title">No quick shortcuts pinned</string>
+    <string name="aurora_ff_empty_grid_subtitle">Add shortcuts or reset to the default grid.</string>
 
     <!-- Card sizes -->
     <string name="aurora_ff_size_small">Compact</string>
