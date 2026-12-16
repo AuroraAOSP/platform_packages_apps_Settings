@@ -21,14 +21,18 @@ import com.android.settings.aurora.keymapper.AuroraKeyMapperSettings
 import com.android.settings.core.SubSettingLauncher
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.callbackFlow
+import org.prismengine.lockscreen.AuroraLockscreenContract
 
 /**
  * Single source of truth for cross-page synchronized Aurora quick controls.
  *
  * All progressive-disclosure cards across the 6 Settings domains, the Aurora Hub tab, and
  * related sub-pages read and write through this store so toggling a switch or picking a preset
- * in one entry updates every linked entry in real time via [ContentObserver].
+ * in one entry updates every linked entry in real time via [ContentObserver] + [StateFlow].
  */
 object AuroraSettingsSyncStore {
 
@@ -42,8 +46,8 @@ object AuroraSettingsSyncStore {
     const val KEY_LIQUID_GLASS_PRESET = "aurora_liquid_glass_preset"
 
     // Dynamic Clock (Lockscreen & Launcher / AOD)
-    const val KEY_DYNAMIC_CLOCK_ENABLED = "aurora_dynamic_clock_enabled"
-    const val KEY_DYNAMIC_CLOCK_PRESET = "aurora_dynamic_clock_preset"
+    const val KEY_DYNAMIC_CLOCK_ENABLED = AuroraLockscreenContract.KEY_CLOCK_ENABLED
+    const val KEY_DYNAMIC_CLOCK_PRESET = AuroraLockscreenContract.KEY_CLOCK_STYLE
 
     // Status Bar Style
     const val KEY_STATUSBAR_STYLE_ENABLED = "aurora_statusbar_style_enabled"
@@ -65,21 +69,28 @@ object AuroraSettingsSyncStore {
     val ENV_HIDE_MODES = listOf("standard", "strict", "allowlist")
     val EXTERNAL_DISPLAY_MODES = listOf("mirror", "extend", "desktop")
 
-    private val OBSERVED_SECURE_KEYS = listOf(
-        KEY_PRISM_THEME_ENABLED,
-        KEY_PRISM_THEME_PRESET,
-        KEY_LIQUID_GLASS_ENABLED,
-        KEY_LIQUID_GLASS_PRESET,
-        KEY_DYNAMIC_CLOCK_ENABLED,
-        KEY_DYNAMIC_CLOCK_PRESET,
-        KEY_STATUSBAR_STYLE_ENABLED,
-        KEY_STATUSBAR_STYLE_PRESET,
-        AuroraKeyMapperConfig.SETTING_KEY,
-        KEY_ENV_HIDE_ENABLED,
-        KEY_ENV_HIDE_MODE,
-        KEY_EXTERNAL_DISPLAY_DESKTOP_ENABLED,
-        KEY_EXTERNAL_DISPLAY_MODE,
-    )
+    private val OBSERVED_SECURE_KEYS = (
+        listOf(
+            KEY_PRISM_THEME_ENABLED,
+            KEY_PRISM_THEME_PRESET,
+            KEY_LIQUID_GLASS_ENABLED,
+            KEY_LIQUID_GLASS_PRESET,
+            KEY_DYNAMIC_CLOCK_ENABLED,
+            KEY_DYNAMIC_CLOCK_PRESET,
+            KEY_STATUSBAR_STYLE_ENABLED,
+            KEY_STATUSBAR_STYLE_PRESET,
+            AuroraKeyMapperConfig.SETTING_KEY,
+            KEY_ENV_HIDE_ENABLED,
+            KEY_ENV_HIDE_MODE,
+            KEY_EXTERNAL_DISPLAY_DESKTOP_ENABLED,
+            KEY_EXTERNAL_DISPLAY_MODE,
+        ) + AuroraLockscreenContract.ALL_LOCKSCREEN_AND_CLOCK_KEYS
+        ).distinct()
+
+    private val lock = Any()
+    @Volatile
+    private var sharedStateFlow: MutableStateFlow<State>? = null
+    private var sharedObserver: ContentObserver? = null
 
     data class State(
         val prismThemeEnabled: Boolean = true,
@@ -97,6 +108,7 @@ object AuroraSettingsSyncStore {
         val envHideMode: String = "standard",
         val externalDisplayDesktopEnabled: Boolean = false,
         val externalDisplayMode: String = "extend",
+        val lockscreen: AuroraLockscreenContract.Config = AuroraLockscreenContract.Config(),
     ) {
         val prismThemePresetIndex: Int
             get() = PRISM_THEME_PRESETS.indexOf(prismThemePreset).coerceAtLeast(0)
@@ -118,19 +130,33 @@ object AuroraSettingsSyncStore {
 
         val externalDisplayModeIndex: Int
             get() = EXTERNAL_DISPLAY_MODES.indexOf(externalDisplayMode).coerceAtLeast(1)
+
+        val lsLongPressEdit: Boolean get() = lockscreen.longPressEdit
+        val lsWidgetsEnabled: Boolean get() = lockscreen.widgetsEnabled
+        val lsWidgetsSlots: String get() = AuroraLockscreenContract.serializeSlots(lockscreen.widgetSlots)
+        val lsWidgetsStyle: String get() = lockscreen.widgetsStyle
+        val lsShortcutLeft: String get() = lockscreen.shortcutLeft
+        val lsShortcutRight: String get() = lockscreen.shortcutRight
+        val lsEdgeLightEnabled: Boolean get() = lockscreen.edgeLightEnabled
+        val lsEdgeLightStyle: String get() = lockscreen.edgeLightStyle
+        val lsEdgeLightColorMode: String get() = lockscreen.edgeLightColorMode
+        val lsEdgeLightCustomColor: Int get() = lockscreen.edgeLightCustomColor
+        val activeLockscreenWidgetCount: Int
+            get() = if (lockscreen.widgetsEnabled) lockscreen.widgetSlots.count { it != "none" } else 0
     }
 
     fun read(context: Context): State {
         val cr = context.contentResolver
         val keyConfig = runCatching { AuroraKeyMapperConfig.load(context) }
             .getOrDefault(AuroraKeyMapperConfig.RootConfig())
+        val lsConfig = AuroraLockscreenContract.read(cr)
         return State(
             prismThemeEnabled = readBool(cr, KEY_PRISM_THEME_ENABLED, true),
             prismThemePreset = readString(cr, KEY_PRISM_THEME_PRESET, "md3-expressive"),
             liquidGlassEnabled = readBool(cr, KEY_LIQUID_GLASS_ENABLED, true),
             liquidGlassPreset = readString(cr, KEY_LIQUID_GLASS_PRESET, "standard"),
-            dynamicClockEnabled = readBool(cr, KEY_DYNAMIC_CLOCK_ENABLED, true),
-            dynamicClockPreset = readString(cr, KEY_DYNAMIC_CLOCK_PRESET, "dynamic"),
+            dynamicClockEnabled = lsConfig.clockEnabled,
+            dynamicClockPreset = lsConfig.clockStyle,
             statusBarCustomEnabled = readBool(cr, KEY_STATUSBAR_STYLE_ENABLED, true),
             statusBarStylePreset = readString(cr, KEY_STATUSBAR_STYLE_PRESET, "stock"),
             keyMapperEnabled = keyConfig.enabled,
@@ -140,7 +166,35 @@ object AuroraSettingsSyncStore {
             envHideMode = readString(cr, KEY_ENV_HIDE_MODE, "standard"),
             externalDisplayDesktopEnabled = readBool(cr, KEY_EXTERNAL_DISPLAY_DESKTOP_ENABLED, false),
             externalDisplayMode = readString(cr, KEY_EXTERNAL_DISPLAY_MODE, "extend"),
+            lockscreen = lsConfig,
         )
+    }
+
+    /**
+     * Process-wide shared [StateFlow] backed by a unified [ContentObserver] over all Aurora
+     * Settings and `aurora_ls_*` secure keys.
+     */
+    fun stateFlow(context: Context): StateFlow<State> {
+        sharedStateFlow?.let { return it.asStateFlow() }
+        synchronized(lock) {
+            sharedStateFlow?.let { return it.asStateFlow() }
+            val appContext = context.applicationContext
+            val flow = MutableStateFlow(read(appContext))
+            val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
+                override fun onChange(selfChange: Boolean) {
+                    flow.value = read(appContext)
+                }
+            }
+            val cr = appContext.contentResolver
+            OBSERVED_SECURE_KEYS.forEach { key ->
+                runCatching {
+                    cr.registerContentObserver(Settings.Secure.getUriFor(key), false, observer)
+                }
+            }
+            sharedObserver = observer
+            sharedStateFlow = flow
+            return flow.asStateFlow()
+        }
     }
 
     fun observe(context: Context): Flow<State> = callbackFlow {
@@ -148,7 +202,9 @@ object AuroraSettingsSyncStore {
         trySend(read(appContext))
         val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
             override fun onChange(selfChange: Boolean) {
-                trySend(read(appContext))
+                val latest = read(appContext)
+                sharedStateFlow?.value = latest
+                trySend(latest)
             }
         }
         val cr = appContext.contentResolver
@@ -165,9 +221,8 @@ object AuroraSettingsSyncStore {
     @Composable
     fun rememberState(): State {
         val context = LocalContext.current
-        val flow = remember(context.applicationContext) { observe(context.applicationContext) }
-        val initial = remember(context.applicationContext) { read(context.applicationContext) }
-        val state by flow.collectAsState(initial = initial)
+        val flow = remember(context.applicationContext) { stateFlow(context.applicationContext) }
+        val state by flow.collectAsState()
         return state
     }
 
@@ -201,6 +256,52 @@ object AuroraSettingsSyncStore {
         val preset = DYNAMIC_CLOCK_PRESETS.getOrElse(index) { "dynamic" }
         writeString(context, KEY_DYNAMIC_CLOCK_PRESET, preset)
         writeBool(context, KEY_DYNAMIC_CLOCK_ENABLED, true)
+    }
+
+    // ---- Lockscreen Personalization Setters (aurora_ls_*) ----
+
+    fun setLockscreenLongPressEdit(context: Context, enabled: Boolean) {
+        AuroraLockscreenContract.writeBool(context, AuroraLockscreenContract.KEY_LONG_PRESS_EDIT, enabled)
+    }
+
+    fun setLockscreenWidgetsEnabled(context: Context, enabled: Boolean) {
+        AuroraLockscreenContract.writeBool(context, AuroraLockscreenContract.KEY_WIDGETS_ENABLED, enabled)
+    }
+
+    fun setLockscreenWidgetsSlots(context: Context, slots: List<String>) {
+        AuroraLockscreenContract.writeString(
+            context,
+            AuroraLockscreenContract.KEY_WIDGETS_SLOTS,
+            AuroraLockscreenContract.serializeSlots(slots),
+        )
+    }
+
+    fun setLockscreenWidgetsStyle(context: Context, style: String) {
+        AuroraLockscreenContract.writeString(context, AuroraLockscreenContract.KEY_WIDGETS_STYLE, style)
+    }
+
+    fun setLockscreenShortcutLeft(context: Context, actionId: String) {
+        AuroraLockscreenContract.writeString(context, AuroraLockscreenContract.KEY_SHORTCUT_LEFT, actionId)
+    }
+
+    fun setLockscreenShortcutRight(context: Context, actionId: String) {
+        AuroraLockscreenContract.writeString(context, AuroraLockscreenContract.KEY_SHORTCUT_RIGHT, actionId)
+    }
+
+    fun setLockscreenEdgeLightEnabled(context: Context, enabled: Boolean) {
+        AuroraLockscreenContract.writeBool(context, AuroraLockscreenContract.KEY_EDGE_LIGHT_ENABLED, enabled)
+    }
+
+    fun setLockscreenEdgeLightStyle(context: Context, style: String) {
+        AuroraLockscreenContract.writeString(context, AuroraLockscreenContract.KEY_EDGE_LIGHT_STYLE, style)
+    }
+
+    fun setLockscreenEdgeLightColorMode(context: Context, mode: String) {
+        AuroraLockscreenContract.writeString(context, AuroraLockscreenContract.KEY_EDGE_LIGHT_COLOR_MODE, mode)
+    }
+
+    fun setLockscreenEdgeLightCustomColor(context: Context, argb: Int) {
+        AuroraLockscreenContract.writeInt(context, AuroraLockscreenContract.KEY_EDGE_LIGHT_CUSTOM_COLOR, argb)
     }
 
     fun setStatusBarCustomEnabled(context: Context, enabled: Boolean) {
@@ -266,15 +367,29 @@ object AuroraSettingsSyncStore {
         fallback()
     }
 
-    fun openDynamicClockAdvanced(context: Context, fallback: () -> Unit) {
-        val launched = runCatching {
+    /**
+     * Routes the Dynamic Clock / Lockscreen Personalization card's advanced entry preferentially
+     * to the decoupled [AuroraLockscreenContract.ACTION_LOCKSCREEN_STUDIO] activity, falling back
+     * gracefully to `AuroraAliveSettings` or `uwuSettingsExt` when Prism Studio is absent.
+     */
+    fun openLockscreenStudio(context: Context, fallback: () -> Unit) {
+        val studioIntent = AuroraLockscreenContract.createStudioIntent()
+        if (tryStartActivity(context, studioIntent)) return
+        val aliveLaunched = runCatching {
             SubSettingLauncher(context)
                 .setDestination("com.android.settings.display.AuroraAliveSettings")
                 .setSourceMetricsCategory(SettingsEnums.SETTINGS_HOMEPAGE)
                 .launch()
             true
         }.getOrDefault(false)
-        if (!launched) fallback()
+        if (aliveLaunched) return
+        val uwuFallback = context.packageManager.getLaunchIntentForPackage("org.uwuaosp.settingsext")
+        if (uwuFallback != null && tryStartActivity(context, uwuFallback)) return
+        fallback()
+    }
+
+    fun openDynamicClockAdvanced(context: Context, fallback: () -> Unit) {
+        openLockscreenStudio(context, fallback)
     }
 
     fun openStatusBarAdvanced(context: Context, fallback: () -> Unit) {
