@@ -27,6 +27,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -217,6 +218,7 @@ object PrismTopLevelHomepageHost {
         chrome: HostChromeController,
         mainFragmentProvider: () -> TopLevelSettings?,
     ) {
+        val configuration = LocalConfiguration.current
         val updates = remember(activity.applicationContext) {
             PrismThemePublication.observe(activity.applicationContext)
         }
@@ -327,7 +329,7 @@ object PrismTopLevelHomepageHost {
             }
         }
 
-        val isTwoPane = remember(toggleTick, refreshTick) {
+        val isTwoPane = remember(toggleTick, refreshTick, configuration) {
             ActivityEmbeddingUtils.isAlreadyEmbedded(activity)
         }
         val forceHost = remember(toggleTick) { isForcePrismHostEnabled(activity) }
