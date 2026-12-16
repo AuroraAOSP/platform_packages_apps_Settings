@@ -42,6 +42,60 @@
     <string name="aurora_ff_view_all_settings">查看全部设置</string>
     <string name="aurora_ff_other_settings">通用</string>
 
+    <!-- 6 大设置信息架构域 -->
+    <string name="aurora_domain_connectivity">连接与设备</string>
+    <string name="aurora_domain_appearance">外观与 Prism 个性化</string>
+    <string name="aurora_domain_display_interaction">显示与交互</string>
+    <string name="aurora_domain_apps_notifications">应用与通知</string>
+    <string name="aurora_domain_privacy_env">隐私安全与环境</string>
+    <string name="aurora_domain_system_device">系统与设备</string>
+
+    <!-- 简版控制卡片（主开关 + 预设档位 + 点击进入高级页） -->
+    <string name="aurora_pc_deck_title">快捷控制卡片</string>
+    <string name="aurora_pc_state_off">已关闭</string>
+
+    <string name="aurora_pc_prism_title">Prism 主题</string>
+    <string name="aurora_pc_prism_subtitle">点击进入 Prism Studio 与主题包调节</string>
+    <string name="aurora_pc_prism_preset_md3e">Expressive</string>
+    <string name="aurora_pc_prism_preset_glass">液态玻璃</string>
+    <string name="aurora_pc_prism_preset_metro">Metro 磁贴</string>
+
+    <string name="aurora_pc_glass_title">液态玻璃</string>
+    <string name="aurora_pc_glass_subtitle">控制面板折射与模糊通透度，点击进入高级调节</string>
+    <string name="aurora_pc_glass_preset_soft">柔和</string>
+    <string name="aurora_pc_glass_preset_standard">标准</string>
+    <string name="aurora_pc_glass_preset_clear">通透</string>
+
+    <string name="aurora_pc_clock_title">灵动时钟</string>
+    <string name="aurora_pc_clock_subtitle">锁屏、息屏与桌面时钟联动风格</string>
+    <string name="aurora_pc_clock_preset_minimal">极简</string>
+    <string name="aurora_pc_clock_preset_dynamic">灵动</string>
+    <string name="aurora_pc_clock_preset_bold">大字</string>
+
+    <string name="aurora_pc_statusbar_title">状态栏风格</string>
+    <string name="aurora_pc_statusbar_subtitle">状态栏高度、布局与系统图标主题</string>
+    <string name="aurora_pc_statusbar_preset_stock">原生</string>
+    <string name="aurora_pc_statusbar_preset_smartisan">锤子风</string>
+    <string name="aurora_pc_statusbar_preset_win10">Win10</string>
+
+    <string name="aurora_pc_keymapper_title">实体键重映射</string>
+    <string name="aurora_pc_keymapper_subtitle">已启用 %1$d 条规则 · 点击进入宏与触感实验室</string>
+    <string name="aurora_pc_keymapper_preset_bulge">边缘凹陷</string>
+    <string name="aurora_pc_keymapper_preset_prism">液态玻璃</string>
+    <string name="aurora_pc_keymapper_preset_lightbar">呼吸光条</string>
+
+    <string name="aurora_pc_envhide_title">环境隐藏</string>
+    <string name="aurora_pc_envhide_subtitle">按应用 Bionic 隐藏、设备伪装与 Keybox</string>
+    <string name="aurora_pc_envhide_preset_standard">标准</string>
+    <string name="aurora_pc_envhide_preset_strict">强力</string>
+    <string name="aurora_pc_envhide_preset_allowlist">仅白名单</string>
+
+    <string name="aurora_pc_extdisp_title">外接显示器</string>
+    <string name="aurora_pc_extdisp_subtitle">外接输出模式与桌面自由窗口联动</string>
+    <string name="aurora_pc_extdisp_preset_mirror">镜像</string>
+    <string name="aurora_pc_extdisp_preset_extend">扩展</string>
+    <string name="aurora_pc_extdisp_preset_desktop">桌面模式</string>
+
     <!-- Aurora Hub -->
     <string name="aurora_ff_hub_header_title">AuroraAOSP 扩展中心</string>
     <string name="aurora_ff_hub_header_subtitle">Prism 设计引擎、交互动效与系统增强功能</string>

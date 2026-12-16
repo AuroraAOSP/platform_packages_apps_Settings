@@ -4,6 +4,7 @@ package com.android.settings.homepage
 import android.app.ActivityOptions
 import android.app.settings.SettingsEnums
 import android.database.ContentObserver
+import android.graphics.drawable.Drawable
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
@@ -40,7 +41,10 @@ import androidx.preference.PreferenceScreen
 import androidx.recyclerview.widget.RecyclerView
 import com.android.settings.R
 import com.android.settings.activityembedding.ActivityEmbeddingUtils
+import com.android.settings.aurora.AuroraSettingsSyncStore
 import com.android.settings.overlay.FeatureFactory
+import java.util.WeakHashMap
+import kotlinx.coroutines.delay
 import org.prismengine.core.BaselineMd3eArchetype
 import org.prismengine.core.CollectionRole
 import org.prismengine.core.CollectionTopology
@@ -65,19 +69,22 @@ import org.prismengine.runtime.archetype
 /**
  * Unified PrismEngine host for the Settings homepage.
  *
+ * - Guards against duplicate [ComposeView] attachments via [TAG_PRISM_HOST_VIEW].
  * - Always renders through [PrismHost] (using the active `.prism` theme's real shell, bottom bar,
  *   floating liquid-glass capsule or Win10 Panorama Pivot, typography, icon font, text transforms,
  *   AGSL shaders, and 48-role color scheme) whenever FreeFlow (`aurora_settings_freeflow_enabled`,
  *   default `1`), a non-MD3E topology `.prism` pack, or `prism_settings_force_host=1` is active.
- * - Mutually excludes the stock XML homepage views (`app_bar` & `main_content_scrollable_container`)
- *   by hiding them (`View.GONE`) and clearing `android.R.id.content` system-bar padding while the
- *   Prism host is active, preventing stock Settings from stacking underneath or bleeding through
- *   behind the gesture navigation pill.
- * - Cleanly restores stock XML views and stock `WindowInsets` padding if disabled via
- *   `aurora_settings_freeflow_enabled=0` under the default MD3E baseline (or in two-pane mode).
+ * - Mutually excludes stock XML homepage views (`View.GONE`) while preserving their pre-hide
+ *   visibility, original window/container backgrounds, and status/nav bar icon polarity so
+ *   switching to two-pane mode or disabling FreeFlow restores stock chrome cleanly.
+ * - Tracks asynchronous [PreferenceController] summary updates even while stock views are
+ *   [View.GONE] via a combined `AdapterDataObserver` + [PreferenceScreen] fingerprint watcher.
+ * - Organizes "All settings" into the 6 Aurora domains with cross-page synchronized
+ *   progressive-disclosure cards backed by [AuroraSettingsSyncStore].
  */
 object PrismTopLevelHomepageHost {
 
+    private const val TAG_PRISM_HOST_VIEW = "aurora_prism_homepage_host_view"
     private const val SECURE_FREEFLOW_ENABLED = "aurora_settings_freeflow_enabled"
     private const val SECURE_FORCE_HOST = "prism_settings_force_host"
 
@@ -100,10 +107,22 @@ object PrismTopLevelHomepageHost {
         private val composeView: ComposeView,
     ) {
         private val contentView: View? = activity.findViewById(android.R.id.content)
+        private val savedChildVisibilities = WeakHashMap<View, Int>()
+        private val originalDecorBg: Drawable? = activity.window.decorView.background
+        private val originalContentBg: Drawable? = contentView?.background
+        private val originalContainerBg: Drawable? = container.background
+        private val originalLightStatusBars: Boolean
+        private val originalLightNavBars: Boolean
+        private var backdropOverridden: Boolean = false
+
         var active: Boolean = false
             private set
 
         init {
+            val controller = WindowInsetsControllerCompat(activity.window, activity.window.decorView)
+            originalLightStatusBars = controller.isAppearanceLightStatusBars
+            originalLightNavBars = controller.isAppearanceLightNavigationBars
+
             contentView?.let { content ->
                 ViewCompat.setOnApplyWindowInsetsListener(content) { v, windowInsets ->
                     if (active) {
@@ -141,7 +160,18 @@ object PrismTopLevelHomepageHost {
             for (i in 0 until container.childCount) {
                 val child = container.getChildAt(i)
                 if (child === composeView) continue
-                child.visibility = if (enabled) View.GONE else View.VISIBLE
+                if (enabled) {
+                    if (!savedChildVisibilities.containsKey(child)) {
+                        savedChildVisibilities[child] = child.visibility
+                    }
+                    child.visibility = View.GONE
+                } else {
+                    val prev = savedChildVisibilities.remove(child) ?: View.VISIBLE
+                    child.visibility = prev
+                }
+            }
+            if (!enabled && backdropOverridden) {
+                restoreWindowBackdrop()
             }
             contentView?.let { content ->
                 if (enabled) {
@@ -153,6 +183,7 @@ object PrismTopLevelHomepageHost {
 
         fun applyWindowBackdrop(bgArgb: Int, lightStatusBar: Boolean, lightNavBar: Boolean) {
             if (!active) return
+            backdropOverridden = true
             activity.window.decorView.setBackgroundColor(bgArgb)
             contentView?.setBackgroundColor(bgArgb)
             container.setBackgroundColor(bgArgb)
@@ -160,25 +191,48 @@ object PrismTopLevelHomepageHost {
             controller.isAppearanceLightStatusBars = lightStatusBar
             controller.isAppearanceLightNavigationBars = lightNavBar
         }
+
+        private fun restoreWindowBackdrop() {
+            backdropOverridden = false
+            activity.window.decorView.background = originalDecorBg
+            contentView?.background = originalContentBg
+            container.background = originalContainerBg
+            val controller = WindowInsetsControllerCompat(activity.window, activity.window.decorView)
+            controller.isAppearanceLightStatusBars = originalLightStatusBars
+            controller.isAppearanceLightNavigationBars = originalLightNavBars
+        }
+
+        fun detach() {
+            if (active) {
+                setActive(false, force = true)
+            } else if (backdropOverridden) {
+                restoreWindowBackdrop()
+            }
+            contentView?.let { ViewCompat.setOnApplyWindowInsetsListener(it, null) }
+        }
     }
 
     @JvmStatic
     fun attach(
         activity: SettingsHomepageActivity,
-        container: ViewGroup,
         mainFragmentProvider: () -> TopLevelSettings?,
     ) {
-        val composeView = ComposeView(activity).apply {
-            visibility = View.GONE
+        val container = activity.findViewById<ViewGroup>(R.id.settings_homepage_container) ?: return
+
+        // Guard against duplicate ComposeView attachment across re-invocations or config changes.
+        val existing = container.findViewWithTag<ComposeView?>(TAG_PRISM_HOST_VIEW)
+        val composeView = existing ?: ComposeView(activity).apply {
+            tag = TAG_PRISM_HOST_VIEW
             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
+            container.addView(
+                this,
+                ViewGroup.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                ),
+            )
         }
-        container.addView(
-            composeView,
-            ViewGroup.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.MATCH_PARENT,
-            ),
-        )
+
         val chrome = HostChromeController(activity, container, composeView)
         val initialActive = !ActivityEmbeddingUtils.isAlreadyEmbedded(activity) &&
             (isFreeFlowEnabled(activity) || isForcePrismHostEnabled(activity))
@@ -291,6 +345,9 @@ object PrismTopLevelHomepageHost {
                 activity.lifecycle.removeObserver(lifecycleObserver)
                 activity.supportFragmentManager.unregisterFragmentLifecycleCallbacks(fmCallback)
                 runCatching { activity.contentResolver.unregisterContentObserver(settingsObserver) }
+                if (activity.isFinishing || activity.isDestroyed) {
+                    chrome.detach()
+                }
             }
         }
 
@@ -338,10 +395,29 @@ object PrismTopLevelHomepageHost {
             hasCustomPrismTopology(archetype, snapshot.pack?.manifest?.id)
         val hostActive = !isTwoPane && (freeFlowEnabled || forceHost || customPackActive)
 
-        LaunchedEffect(hostActive) {
+        LaunchedEffect(hostActive, configuration) {
             chrome.setActive(hostActive)
         }
         if (!hostActive) return
+
+        // Async PreferenceController summary watcher: when stock RecyclerView is View.GONE,
+        // some controllers finish loading summaries asynchronously without triggering an
+        // adapter layout pass. Poll the lightweight PreferenceScreen fingerprint briefly after
+        // lifecycle/config triggers so summaries stay live with near-zero idle cost.
+        val screen = fragment?.preferenceScreen
+        LaunchedEffect(screen, toggleTick, configuration) {
+            if (screen == null) return@LaunchedEffect
+            var lastHash = PrismPreferenceScreenBridge.computeScreenFingerprint(screen)
+            val delaysMs = longArrayOf(120L, 250L, 500L, 1000L, 2000L)
+            for (waitMs in delaysMs) {
+                delay(waitMs)
+                val nextHash = PrismPreferenceScreenBridge.computeScreenFingerprint(screen)
+                if (nextHash != lastHash) {
+                    lastHash = nextHash
+                    refreshTick++
+                }
+            }
+        }
 
         SideEffect {
             val winAppearance = PrismWindowAppearance.of(resolvedColors.copy(surface = pageBackground))
@@ -352,7 +428,6 @@ object PrismTopLevelHomepageHost {
             )
         }
 
-        val screen = fragment?.preferenceScreen
         val groups = remember(screen, refreshTick) {
             PrismPreferenceScreenBridge.snapshotGroups(screen)
         }
@@ -367,6 +442,7 @@ object PrismTopLevelHomepageHost {
             return
         }
 
+        val syncState = AuroraSettingsSyncStore.rememberState()
         val telemetry = rememberDeviceTelemetry(refreshTick)
         var selectedSection by rememberSaveable { mutableStateOf(SECTION_HOME) }
         var isEditMode by rememberSaveable { mutableStateOf(false) }
@@ -460,10 +536,10 @@ object PrismTopLevelHomepageHost {
         val sections = buildMultiSectionPrismHomepage(
             activity = activity,
             fragment = fragment,
-            screen = screen,
             allItems = allItems,
             itemsByKey = itemsByKey,
             gridSpecs = gridSpecs,
+            syncState = syncState,
             telemetry = telemetry,
             isEditMode = isEditMode,
             isTileGrid = isTileGrid,
@@ -526,10 +602,10 @@ object PrismTopLevelHomepageHost {
     private fun buildMultiSectionPrismHomepage(
         activity: SettingsHomepageActivity,
         fragment: TopLevelSettings,
-        screen: PreferenceScreen?,
         allItems: List<PrismPreferenceScreenBridge.CapturedPreferenceItem>,
         itemsByKey: Map<String, PrismPreferenceScreenBridge.CapturedPreferenceItem>,
         gridSpecs: List<FreeFlowCardSpec>,
+        syncState: AuroraSettingsSyncStore.State,
         telemetry: DeviceTelemetry,
         isEditMode: Boolean,
         isTileGrid: Boolean,
@@ -541,7 +617,15 @@ object PrismTopLevelHomepageHost {
         onRemoveCard: (String) -> Unit,
         onSelectSection: (String) -> Unit,
     ): List<PrismSection> {
-        val allCollections = PrismPreferenceScreenBridge.buildCollections(fragment, screen)
+        // 6-domain Settings Information Architecture with cross-page synced progressive cards.
+        val allCollections = AuroraSettingsDomains.buildSixDomainCollections(
+            context = activity,
+            fragment = fragment,
+            allItems = allItems,
+            itemsByKey = itemsByKey,
+            syncState = syncState,
+            isTileGrid = isTileGrid,
+        )
         if (allCollections.isEmpty()) return emptyList()
 
         val triggerItem: (PrismPreferenceScreenBridge.CapturedPreferenceItem) -> Unit = { item ->
@@ -650,7 +734,7 @@ object PrismTopLevelHomepageHost {
             )
         }
 
-        // 2. Aurora Suite section
+        // 2. Aurora Suite section (Banner + 6-card progressive deck + featured entries)
         val preferredAuroraKeys = listOf(
             "top_level_aurora_settings",
             "top_level_uwu_settings_ext",
@@ -706,6 +790,14 @@ object PrismTopLevelHomepageHost {
                             },
                         ),
                         role = CollectionRole.PrimaryControls,
+                    ),
+                )
+                add(
+                    AuroraSettingsDomains.buildAuroraHubProgressiveCollection(
+                        context = activity,
+                        itemsByKey = itemsByKey,
+                        fragment = fragment,
+                        syncState = syncState,
                     ),
                 )
             }
